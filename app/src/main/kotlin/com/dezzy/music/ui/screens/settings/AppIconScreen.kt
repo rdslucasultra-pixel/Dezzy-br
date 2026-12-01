@@ -62,6 +62,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -135,18 +136,18 @@ fun AppIconScreen(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(vertical = 12.dp),
         ) {
-            DezzyAppIcon(Modifier.size(84.dp).semantics { contentDescription = "Icono actual" }, style, corner = 0.5f)
+            DezzyAppIcon(Modifier.size(84.dp).semantics { contentDescription = stringResource(R.string.appicon_current) }, style, corner = 0.5f)
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 val pal = style.paletteIndex
                 Text(
-                    style.shape.label + " · " + (if (pal >= 0) AppIcon.PALETTES[pal].name else "Personalizada"),
+                    appIconShapeLabel(style.shape) + " · " + (if (pal >= 0) AppIcon.PALETTES[pal].name else stringResource(R.string.appicon_custom)),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    "Se ve así en toda la app al momento.",
+                    stringResource(R.string.appicon_in_app_preview),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -166,7 +167,7 @@ fun AppIconScreen(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            "Launcher: «${AppIcon.PALETTES[style.nearestPalette].name}»",
+                            stringResource(R.string.appicon_launcher_palette, AppIcon.PALETTES[style.nearestPalette].name),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -247,18 +248,18 @@ fun AppIconScreen(
                 ) {
                     Icon(painterResource(R.drawable.palette), null, Modifier.size(20.dp))
                     Spacer(Modifier.width(10.dp))
-                    Text("Colores propios", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.appicon_custom_colors), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                     Icon(painterResource(if (customOpen) R.drawable.expand_less else R.drawable.expand_more), null)
                 }
                 AnimatedVisibility(customOpen) {
                     Column {
                         val isD = style.shape == AppIconShape.D_PLAY
-                        ColorEditor("Fondo", style.bg) { update(style.copy(bg = it, finish = com.dezzy.music.appicon.AppIconFinish.SOLID)) }
-                        ColorEditor(if (isD) "Letra" else "Estrella", style.fg) { update(style.copy(fg = it, finish = com.dezzy.music.appicon.AppIconFinish.SOLID)) }
-                        ColorEditor(if (isD) "Play" else "Centro", style.ac) { update(style.copy(ac = it, finish = com.dezzy.music.appicon.AppIconFinish.SOLID)) }
+                        ColorEditor(stringResource(R.string.appicon_background), style.bg) { update(style.copy(bg = it, finish = com.dezzy.music.appicon.AppIconFinish.SOLID)) }
+                        ColorEditor(stringResource(if (isD) R.string.appicon_letter else R.string.appicon_star), style.fg) { update(style.copy(fg = it, finish = com.dezzy.music.appicon.AppIconFinish.SOLID)) }
+                        ColorEditor(stringResource(if (isD) R.string.appicon_play else R.string.appicon_center), style.ac) { update(style.copy(ac = it, finish = com.dezzy.music.appicon.AppIconFinish.SOLID)) }
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            "En el launcher se usará la paleta más parecida. Dentro de Dezzy, tus colores exactos.",
+                            stringResource(R.string.appicon_launcher_note),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -276,10 +277,10 @@ fun AppIconScreen(
         ) {
             Icon(painterResource(if (applied) R.drawable.check else R.drawable.home_filled), null, Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text(if (applied) "Ya está en el launcher" else "Aplicar al launcher")
+            Text(stringResource(if (applied) R.string.appicon_already else R.string.appicon_apply_launcher))
         }
         Text(
-            "El icono de la pantalla de inicio sólo cambia al pulsar este botón.",
+            stringResource(R.string.appicon_only_on_button),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -294,12 +295,10 @@ fun AppIconScreen(
             icon = {
                 DezzyAppIcon(Modifier.size(56.dp), AppIconStyle(style.shape, p.bg, p.fg, p.ac, p.finish), corner = 0.5f)
             },
-            title = { Text("¿Cambiar el icono del launcher?") },
+            title = { Text(stringResource(R.string.appicon_change_title)) },
             text = {
                 Text(
-                    "Se pondrá «${style.shape.label} · ${p.name}». La app puede cerrarse unos segundos " +
-                        "mientras el sistema cambia el icono, y en algunos launchers tendrás que volver " +
-                        "a poner Dezzy en la pantalla de inicio.",
+                    stringResource(R.string.appicon_confirm_body, appIconShapeLabel(style.shape), p.name),
                 )
             },
             confirmButton = {
@@ -313,18 +312,18 @@ fun AppIconScreen(
                         activeAlias = withContext(Dispatchers.IO) { AppIcon.activeLauncherAlias(context) }
                         Toast.makeText(
                             context,
-                            if (ok) "Icono del launcher cambiado" else "No se pudo cambiar el icono",
+                            if (ok) context.getString(R.string.appicon_changed) else context.getString(R.string.appicon_change_failed),
                             Toast.LENGTH_SHORT,
                         ).show()
                     }
-                }) { Text("Aplicar") }
+                }) { Text(stringResource(R.string.action_apply)) }
             },
-            dismissButton = { TextButton(onClick = { confirmApply = false }) { Text("Cancelar") } },
+            dismissButton = { TextButton(onClick = { confirmApply = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 
     TopAppBar(
-        title = { Text("Icono de la app") },
+        title = { Text(stringResource(R.string.app_icon_title)) },
         navigationIcon = {
             IconButton(onClick = navController::navigateUp, onLongClick = navController::backToMain) {
                 Icon(painterResource(R.drawable.arrow_back), contentDescription = null)
@@ -332,7 +331,7 @@ fun AppIconScreen(
         },
         actions = {
             IconButton(onClick = { update(AppIconStyle.Default) }, onLongClick = {}) {
-                Icon(painterResource(R.drawable.restore), contentDescription = "Restablecer")
+                Icon(painterResource(R.drawable.restore), contentDescription = stringResource(R.string.reset))
             }
         },
         scrollBehavior = scrollBehavior,
@@ -364,7 +363,7 @@ private fun ColorEditor(label: String, color: Int, onChange: (Int) -> Unit) {
         Spacer(Modifier.height(8.dp))
         // Tono. Si el color es gris, darle saturación para que mover el tono se note.
         val hues = remember { (0..6).map { Color.hsl(it * 60f % 360f, 0.85f, 0.55f) } }
-        GradientBar(Brush.horizontalGradient(hues), hsl[0] / 360f, Color(color), "Tono de $label") { f ->
+        GradientBar(Brush.horizontalGradient(hues), hsl[0] / 360f, Color(color), stringResource(R.string.appicon_hue, label)) { f ->
             val s = if (hsl[1] < 0.2f) 0.75f else hsl[1]
             val l = hsl[2].coerceIn(0.12f, 0.9f)
             onChange(ColorUtils.HSLToColor(floatArrayOf(f * 360f, s, l)))
@@ -375,7 +374,7 @@ private fun ColorEditor(label: String, color: Int, onChange: (Int) -> Unit) {
             Brush.horizontalGradient(listOf(Color.Black, Color(mid), Color.White)),
             hsl[2],
             Color(color),
-            "Luz de $label",
+            stringResource(R.string.appicon_light, label),
         ) { f -> onChange(ColorUtils.HSLToColor(floatArrayOf(hsl[0], hsl[1], f))) }
     }
 }
@@ -416,3 +415,7 @@ private fun GradientBar(brush: Brush, fraction: Float, thumb: Color, description
         )
     }
 }
+
+@Composable
+private fun appIconShapeLabel(shape: AppIconShape): String =
+    if (shape.id == "star") stringResource(R.string.appicon_shape_star) else shape.label

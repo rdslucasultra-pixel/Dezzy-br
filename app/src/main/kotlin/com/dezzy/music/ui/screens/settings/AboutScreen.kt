@@ -72,6 +72,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -226,8 +227,8 @@ fun AboutScreen(
                     BoardIcon(R.drawable.about_back, "Volver", 22.dp)
                 }
                 Column(Modifier.weight(1f)) {
-                    Text("ACERCA DE", style = mono(13.sp), color = edge)
-                    Text("05 / AJUSTES", style = mono(10.sp, FontWeight.Normal), color = edge.copy(alpha = 0.6f))
+                    Text(stringResource(R.string.about_about), style = mono(13.sp), color = edge)
+                    Text(stringResource(R.string.about_settings), style = mono(10.sp, FontWeight.Normal), color = edge.copy(alpha = 0.6f))
                 }
                 BrutalBlock(
                     fill = surface,
@@ -278,7 +279,7 @@ fun AboutScreen(
                         .border(EdgeWidth, Ink)
                         .padding(horizontal = 10.dp, vertical = 5.dp),
                 ) {
-                    Text("GPL-3.0 ✕ GRATIS", style = mono(10.sp), color = Ink)
+                    Text(stringResource(R.string.about_license), style = mono(10.sp), color = Ink)
                 }
             }
 
@@ -346,7 +347,7 @@ fun AboutScreen(
                                 lineHeight = 19.sp,
                             )
                             Spacer(Modifier.height(4.dp))
-                            Text("LEAD DEVELOPER", style = mono(10.sp))
+                            Text(stringResource(R.string.about_lead_dev), style = mono(10.sp))
                         }
                     }
                 }
@@ -389,7 +390,7 @@ fun AboutScreen(
                                 overflow = TextOverflow.Ellipsis,
                             )
                             Spacer(Modifier.height(4.dp))
-                            Text("${contributor.role.uppercase()} · NUEVO", style = mono(10.sp))
+                            Text("${contributor.role.uppercase()} ${stringResource(R.string.about_new)}", style = mono(10.sp))
                         }
                         BoardIcon(R.drawable.about_arrow, null, 24.dp)
                     }
@@ -422,7 +423,7 @@ fun AboutScreen(
                             fontSize = 19.sp,
                         )
                         Spacer(Modifier.height(2.dp))
-                        Text("Jhonny Hernández · Donar", style = mono(10.sp))
+                        Text("Jhonny Hernández · ${stringResource(R.string.about_donate)}", style = mono(10.sp))
                     }
                     BoardIcon(R.drawable.about_arrow, null, 22.dp)
                 }
