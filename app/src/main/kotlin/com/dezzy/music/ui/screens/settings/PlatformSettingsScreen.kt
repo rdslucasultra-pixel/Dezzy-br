@@ -153,11 +153,11 @@ fun PlatformSettingsScreen(
             },
         )
 
-        PreferenceGroupTitle(title = "Opciones")
+        PreferenceGroupTitle(title = stringResource(R.string.options))
 
         SwitchPreference(
-            title = { Text("Habilitar ${platform.displayName}") },
-            description = "Sincroniza tus gustos y playlists",
+            title = { Text(stringResource(R.string.platform_enable, platform.displayName)) },
+            description = stringResource(R.string.platform_sync_desc),
             checked = state.enabled,
             onCheckedChange = { viewModel.setEnabled(platform, it) },
             isEnabled = state.connected,
@@ -165,23 +165,23 @@ fun PlatformSettingsScreen(
 
         if (state.connected && state.enabled) {
             SwitchPreference(
-                title = { Text("Usar para búsquedas") },
-                description = "Habilitar coincidencia e integración desde ${platform.displayName}",
+                title = { Text(stringResource(R.string.use_for_search)) },
+                description = stringResource(R.string.platform_search_desc, platform.displayName),
                 checked = state.useForSearch,
                 onCheckedChange = { viewModel.setUseForSearch(platform, it) },
             )
 
             SwitchPreference(
-                title = { Text("Sincronizar automáticamente") },
-                description = "Importar favoritos y playlists de ${platform.displayName} al iniciar la app",
+                title = { Text(stringResource(R.string.platform_auto_sync)) },
+                description = stringResource(R.string.platform_auto_sync_desc, platform.displayName),
                 icon = { Icon(painterResource(R.drawable.sync), null) },
                 checked = state.autoSync,
                 onCheckedChange = { viewModel.setAutoSync(platform, it) },
             )
 
             SwitchPreference(
-                title = { Text("Sincronizar Me Gusta") },
-                description = "Sincronizar tus pistas favoritas de ${platform.displayName} automáticamente",
+                title = { Text(stringResource(R.string.sync_likes)) },
+                description = stringResource(R.string.platform_sync_likes_desc, platform.displayName),
                 checked = state.syncLikes,
                 onCheckedChange = { viewModel.setSyncLikes(platform, it) },
                 isEnabled = !isSyncing,
@@ -198,9 +198,9 @@ fun PlatformSettingsScreen(
                             Spacer(Modifier.size(12.dp))
                             Text(
                                 text = if (syncProgress.second > 0) {
-                                    "Sincronizando: ${syncProgress.first} / ${syncProgress.second}"
+                                    stringResource(R.string.platform_syncing, syncProgress.first, syncProgress.second)
                                 } else {
-                                    "Obteniendo biblioteca de ${platform.displayName}…"
+                                    stringResource(R.string.platform_fetching, platform.displayName)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                             )
@@ -212,11 +212,11 @@ fun PlatformSettingsScreen(
             }
 
             // Bifurcación idéntica a Spotify para Me gusta globales vs playlist dedicada
-            PreferenceGroupTitle(title = "Destino de tus Me Gusta")
+            PreferenceGroupTitle(title = stringResource(R.string.platform_likes_dest))
 
             Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)) {
                 Text(
-                    text = "¿Dónde guardar tus me gusta de ${platform.displayName}?",
+                    text = stringResource(R.string.platform_likes_question, platform.displayName),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -225,42 +225,42 @@ fun PlatformSettingsScreen(
                     FilterChip(
                         selected = state.likedAsPlaylistOnly,
                         onClick = { viewModel.setLikedAsPlaylistOnly(platform, true) },
-                        label = { Text("Solo playlist \"Me gusta de ${platform.displayName}\"") },
+                        label = { Text(stringResource(R.string.platform_only_playlist, platform.displayName)) },
                         modifier = Modifier.weight(1f),
                     )
                     Spacer(Modifier.width(8.dp))
                     FilterChip(
                         selected = !state.likedAsPlaylistOnly,
                         onClick = { viewModel.setLikedAsPlaylistOnly(platform, false) },
-                        label = { Text("También en Me gusta de la app") },
+                        label = { Text(stringResource(R.string.preload_also_app_likes)) },
                         modifier = Modifier.weight(1f),
                     )
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = if (state.likedAsPlaylistOnly) {
-                        "Se crea una playlist aparte; tus me gusta de la app (YouTube Music) quedan intactos, sin duplicados."
+                        stringResource(R.string.platform_likes_note_playlist)
                     } else {
-                        "Además de la playlist, cada canción se marca como Me gusta en la app (se mezclan con los de YouTube Music)."
+                        stringResource(R.string.platform_likes_note_mixed)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
-            PreferenceGroupTitle(title = "Sincronizar y precargar")
+            PreferenceGroupTitle(title = stringResource(R.string.platform_sync_section))
 
             val syncSubtitle = when {
-                isSyncing -> "Importando canciones y playlists a tu biblioteca…"
+                isSyncing -> stringResource(R.string.platform_importing)
                 state.lastSummary.isNotBlank() && state.lastSyncedAtMs > 0L -> {
                     val rel = DateUtils.getRelativeTimeSpanString(state.lastSyncedAtMs)
                     "${state.lastSummary} ($rel)"
                 }
-                else -> "Importa tus playlists y canciones ahora"
+                else -> stringResource(R.string.platform_import_now)
             }
 
             PreferenceEntry(
-                title = { Text("Sincronizar biblioteca ahora") },
+                title = { Text(stringResource(R.string.platform_sync_now)) },
                 description = syncSubtitle,
                 icon = { Icon(painterResource(R.drawable.library_music), null) },
                 trailingContent = {
@@ -268,7 +268,7 @@ fun PlatformSettingsScreen(
                         onClick = { viewModel.syncNow(platform) },
                         enabled = !isSyncing,
                     ) {
-                        Text(if (isSyncing) "Sincronizando" else "Sincronizar")
+                        Text(stringResource(if (isSyncing) R.string.platform_syncing_btn else R.string.platform_sync_btn))
                     }
                 },
                 isEnabled = !isSyncing,
@@ -276,27 +276,27 @@ fun PlatformSettingsScreen(
             )
 
             PreferenceEntry(
-                title = { Text("Elegir playlists e importar") },
-                description = "Selecciona exactamente qué playlists o favoritos quieres traer",
+                title = { Text(stringResource(R.string.platform_choose_import)) },
+                description = stringResource(R.string.platform_choose_import_desc),
                 icon = { Icon(painterResource(R.drawable.playlist_add), null) },
                 trailingContent = {
                     OutlinedButton(
                         onClick = { viewModel.openPlaylistPicker(platform) },
                         enabled = !isSyncing,
                     ) {
-                        Text("Elegir")
+                        Text(stringResource(R.string.action_choose))
                     }
                 },
                 isEnabled = !isSyncing,
                 onClick = { viewModel.openPlaylistPicker(platform) },
             )
 
-            PreferenceGroupTitle(title = "Información")
+            PreferenceGroupTitle(title = stringResource(R.string.information))
 
             PreferenceEntry(
                 title = {
                     Text(
-                        text = "Tus pistas de ${platform.displayName} se emparejan automáticamente con la mejor coincidencia en YouTube Music.",
+                        text = stringResource(R.string.platform_match_note, platform.displayName),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -315,7 +315,7 @@ fun PlatformSettingsScreen(
 
     val isStyledTopBar = isCustomStyledTheme()
     TopAppBar(
-        title = { Text("Integración de ${platform.displayName}") },
+        title = { Text(stringResource(R.string.platform_integration, platform.displayName)) },
         colors = if (isStyledTopBar) {
             TopAppBarDefaults.topAppBarColors(
                 containerColor = Color.Transparent,
@@ -350,7 +350,7 @@ private fun PlatformImportPickerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Importar de ${platform.displayName}") },
+        title = { Text(stringResource(R.string.platform_import_title, platform.displayName)) },
         text = {
             when (state) {
                 PlatformImportPickerState.Closed -> Unit
@@ -363,7 +363,7 @@ private fun PlatformImportPickerDialog(
                     ) {
                         CircularProgressIndicator()
                         Spacer(Modifier.height(14.dp))
-                        Text("Buscando tus playlists y favoritos…")
+                        Text(stringResource(R.string.platform_searching))
                     }
                 }
                 is PlatformImportPickerState.Error -> {
@@ -379,8 +379,8 @@ private fun PlatformImportPickerDialog(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            TextButton(onClick = { onSelectAll(true) }) { Text("Todo") }
-                            TextButton(onClick = { onSelectAll(false) }) { Text("Nada") }
+                            TextButton(onClick = { onSelectAll(true) }) { Text(stringResource(R.string.preload_all)) }
+                            TextButton(onClick = { onSelectAll(false) }) { Text(stringResource(R.string.preload_none)) }
                             Spacer(Modifier.weight(1f))
                             Text(
                                 "$chosenCount de $totalItems",
@@ -424,7 +424,7 @@ private fun PlatformImportPickerDialog(
                                         }
                                         Spacer(Modifier.width(10.dp))
                                         Column {
-                                            Text("Tus me gusta de ${platform.displayName}", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                            Text(stringResource(R.string.platform_your_likes, platform.displayName), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                             Text(
                                                 "${snap.likedTracks.size} canciones",
                                                 style = MaterialTheme.typography.labelSmall,
@@ -495,7 +495,7 @@ private fun PlatformImportPickerDialog(
                                 FilterChip(
                                     selected = likedAsPlaylistOnly,
                                     onClick = { onToggleLikedAsPlaylistOnly(true) },
-                                    label = { Text("Solo playlist", maxLines = 1) },
+                                    label = { Text(stringResource(R.string.platform_only_playlist_short), maxLines = 1) },
                                     modifier = Modifier.weight(1f),
                                 )
                                 FilterChip(
