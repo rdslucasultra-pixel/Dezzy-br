@@ -54,6 +54,7 @@ import androidx.compose.ui.draw.clip
 import com.dezzy.music.ui.component.glass.DezzyTextButton as TextButton
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -87,7 +88,7 @@ fun SocialScreen(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Amigos", fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(R.string.social_friends), fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
                         Icon(painterResource(R.drawable.arrow_back), contentDescription = null)
@@ -97,12 +98,12 @@ fun SocialScreen(navController: NavController) {
                     // Bandeja de mensajes (estilo Instagram): la lista de
                     // conversaciones, en vez de tener que entrar amigo por amigo.
                     IconButton(onClick = { navController.navigate("messages") }) {
-                        Icon(painterResource(R.drawable.social_chat), contentDescription = "Mensajes")
+                        Icon(painterResource(R.drawable.social_chat), contentDescription = stringResource(R.string.messages))
                     }
                     // El feed musical (actividad + música compartida) sustituye al
                     // antiguo feed de fotos, que sigue accesible en la ruta "feed".
                     IconButton(onClick = { navController.navigate("community") }) {
-                        Icon(painterResource(R.drawable.social_feed), contentDescription = "Comunidad")
+                        Icon(painterResource(R.drawable.social_feed), contentDescription = stringResource(R.string.social_community))
                     }
                 },
             )
@@ -232,7 +233,7 @@ private fun SocialHub(navController: NavController) {
                 ) {
                     Icon(painterResource(R.drawable.social_friends), contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Conectar contactos para encontrar amigos")
+                    Text(stringResource(R.string.connect_contacts))
                 }
             }
         }
@@ -257,19 +258,19 @@ private fun SocialHub(navController: NavController) {
         }
 
         if (contactsToInvite.isNotEmpty()) {
-            item { SectionTitle("Invitar a Dezzy") }
+            item { SectionTitle(stringResource(R.string.social_invite_to_dezzy)) }
             items(contactsToInvite, key = { "i_${it.name}" }) { contact ->
-                UserRow(name = contact.name, subtitle = "No está en Dezzy aún", avatar = null) {
+                UserRow(name = contact.name, subtitle = stringResource(R.string.not_on_dezzy), avatar = null) {
                     OutlinedButton(
                         onClick = {
                             val intent = ContactsRepository.buildInviteIntent(contact.name, inviterId)
-                            context.startActivity(android.content.Intent.createChooser(intent, "Invitar a Dezzy"))
+                            context.startActivity(android.content.Intent.createChooser(intent, context.getString(R.string.social_invite_to_dezzy)))
                         },
                         shape = RoundedCornerShape(14.dp),
                     ) {
                         Icon(painterResource(R.drawable.social_invite), contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Invitar")
+                        Text(stringResource(R.string.invite))
                     }
                 }
             }
@@ -290,7 +291,7 @@ private fun SocialHub(navController: NavController) {
                         else -> AddButton {
                             scope.launch {
                                 status = when (val r = SocialRepository.sendFriendRequest(user.id)) {
-                                    is SocialResult.Success -> "Solicitud enviada"
+                                    is SocialResult.Success -> stringResource(R.string.social_request_sent)
                                     is SocialResult.Error -> r.message
                                 }
                                 results = SocialRepository.searchUsers(query.trim())
@@ -302,23 +303,23 @@ private fun SocialHub(navController: NavController) {
         }
 
         if (requests.isNotEmpty()) {
-            item { SectionTitle("Solicitudes") }
+            item { SectionTitle(stringResource(R.string.social_requests)) }
             items(requests, key = { it.requestId }) { req ->
-                UserRow(name = req.name, subtitle = "Quiere ser tu amigo", avatar = req.avatarUrl) {
+                UserRow(name = req.name, subtitle = stringResource(R.string.wants_friend), avatar = req.avatarUrl) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         FilledTonalButton(
                             onClick = { scope.launch { SocialRepository.respondFriendRequest(req.requestId, true); reload() } },
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                             shape = RoundedCornerShape(14.dp),
                         ) {
-                            Icon(painterResource(R.drawable.social_check), contentDescription = "Aceptar", modifier = Modifier.size(18.dp))
+                            Icon(painterResource(R.drawable.social_check), contentDescription = stringResource(R.string.accept), modifier = Modifier.size(18.dp))
                         }
                         OutlinedButton(
                             onClick = { scope.launch { SocialRepository.respondFriendRequest(req.requestId, false); reload() } },
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                             shape = RoundedCornerShape(14.dp),
                         ) {
-                            Icon(painterResource(R.drawable.social_close), contentDescription = "Rechazar", modifier = Modifier.size(18.dp))
+                            Icon(painterResource(R.drawable.social_close), contentDescription = stringResource(R.string.reject), modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -349,7 +350,7 @@ private fun SocialHub(navController: NavController) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 painterResource(R.drawable.social_chat),
-                                contentDescription = "Chatear",
+                                contentDescription = stringResource(R.string.chat),
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.size(20.dp),
                             )
@@ -413,7 +414,7 @@ private fun ProfileHeaderCard(profile: MyProfile?, onClick: () -> Unit) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         painterResource(R.drawable.social_edit),
-                        contentDescription = "Editar perfil",
+                        contentDescription = stringResource(R.string.edit_profile),
                         tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(18.dp),
                     )
@@ -478,7 +479,7 @@ private fun GoogleConnectBanner(onClick: () -> Unit) {
             }
             Spacer(Modifier.width(10.dp))
             Text(
-                "Conectar",
+                stringResource(R.string.social_connect),
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.primary,
@@ -526,7 +527,7 @@ private fun AddButton(onClick: () -> Unit) {
     ) {
         Icon(painterResource(R.drawable.social_add), contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
-        Text("Agregar")
+        Text(stringResource(R.string.add))
     }
 }
 
@@ -625,7 +626,7 @@ private fun AutoConnectView() {
         if (connecting) {
             CircularProgressIndicator()
             Spacer(Modifier.height(16.dp))
-            Text("Conectando tu cuenta…", fontSize = 14.sp)
+            Text(stringResource(R.string.connecting_account), fontSize = 14.sp)
             return@Column
         }
 
@@ -644,7 +645,7 @@ private fun AutoConnectView() {
             }
         }
         Spacer(Modifier.height(20.dp))
-        Text("Únete a la red social", fontWeight = FontWeight.Bold, fontSize = 20.sp)
+        Text(stringResource(R.string.join_social), fontWeight = FontWeight.Bold, fontSize = 20.sp)
         Spacer(Modifier.height(8.dp))
         Text(
             "Conéctate con tu cuenta de Google para tener la misma identidad, amigos y chats en todos tus dispositivos.",
@@ -658,7 +659,7 @@ private fun AutoConnectView() {
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("Continuar con Google", fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.continue_google), fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.height(4.dp))
         TextButton(
@@ -672,7 +673,7 @@ private fun AutoConnectView() {
                 }
             },
         ) {
-            Text("Usar solo en este dispositivo", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.device_only), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (failed) {
             Spacer(Modifier.height(8.dp))

@@ -55,6 +55,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -155,7 +156,7 @@ private fun WelcomeIntro(
     ) {
         if (onBack != null) {
             IconButton(onClick = onBack, modifier = Modifier.padding(top = 4.dp)) {
-                Icon(painterResource(R.drawable.arrow_back), contentDescription = "Volver")
+                Icon(painterResource(R.drawable.arrow_back), contentDescription = stringResource(R.string.action_back))
             }
         } else {
             Spacer(Modifier.height(24.dp))
@@ -195,10 +196,10 @@ private fun WelcomeIntro(
         OutlinedTextField(
             value = name,
             onValueChange = onNameChange,
-            label = { Text("Tu nombre") },
+            label = { Text(stringResource(R.string.your_name)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
-            supportingText = { Text("Así te verán tus amigos. Puedes cambiarlo luego.") },
+            supportingText = { Text(stringResource(R.string.name_hint)) },
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(24.dp))
@@ -212,7 +213,7 @@ private fun WelcomeIntro(
             if (busy) {
                 CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = scheme.onPrimary)
             } else {
-                Text("Crear mi identidad")
+                Text(stringResource(R.string.create_identity))
             }
         }
         TextButton(
@@ -222,7 +223,7 @@ private fun WelcomeIntro(
                 .fillMaxWidth()
                 .padding(bottom = 16.dp),
         ) {
-            Text("Ya tengo 12 palabras")
+            Text(stringResource(R.string.have_12_words))
         }
     }
 }
@@ -367,7 +368,7 @@ private fun RestoreContent(busy: Boolean, onBack: () -> Unit, onRestore: (String
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         IconButton(onClick = onBack, modifier = Modifier.padding(top = 4.dp)) {
-            Icon(painterResource(R.drawable.arrow_back), contentDescription = "Volver")
+            Icon(painterResource(R.drawable.arrow_back), contentDescription = stringResource(R.string.action_back))
         }
         Text(
             "Recuperar mi cuenta",
@@ -386,7 +387,7 @@ private fun RestoreContent(busy: Boolean, onBack: () -> Unit, onRestore: (String
                 input = it
                 error = false
             },
-            label = { Text("12 palabras o nsec…") },
+            label = { Text(stringResource(R.string.words_hint)) },
             isError = error,
             supportingText = {
                 Text(
@@ -405,9 +406,9 @@ private fun RestoreContent(busy: Boolean, onBack: () -> Unit, onRestore: (String
                 .fillMaxWidth()
                 .heightIn(min = 52.dp),
         ) {
-            if (busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = scheme.onPrimary) else Text("Recuperar")
+            if (busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = scheme.onPrimary) else Text(stringResource(R.string.recover))
         }
-        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Crear una cuenta nueva") }
+        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.create_new_account)) }
         Text(
             "Las palabras se comprueban en tu teléfono; no se envían a ningún sitio.",
             style = MaterialTheme.typography.bodySmall,

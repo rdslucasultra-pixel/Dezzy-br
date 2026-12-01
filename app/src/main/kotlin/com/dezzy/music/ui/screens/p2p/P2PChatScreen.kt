@@ -56,6 +56,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -130,7 +131,7 @@ fun P2PChatScreen(navController: NavController, peer: String) {
             TopAppBar(
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(painterResource(R.drawable.arrow_back), contentDescription = "Volver")
+                        Icon(painterResource(R.drawable.arrow_back), contentDescription = stringResource(R.string.action_back))
                     }
                 },
                 title = {
@@ -146,7 +147,7 @@ fun P2PChatScreen(navController: NavController, peer: String) {
                             Text(user.displayName, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Icon(painterResource(R.drawable.lock), null, Modifier.size(12.dp), tint = MaterialTheme.colorScheme.primary)
-                                Text("Cifrado de extremo a extremo", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(stringResource(R.string.e2e_encrypted), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -161,7 +162,7 @@ fun P2PChatScreen(navController: NavController, peer: String) {
                             navController.navigate(Screens.Together.route)
                         }
                     }) {
-                        Icon(painterResource(R.drawable.headphones), contentDescription = "Invitar a escuchar juntos")
+                        Icon(painterResource(R.drawable.headphones), contentDescription = stringResource(R.string.invite_listen_together))
                     }
                 },
             )
@@ -193,14 +194,14 @@ fun P2PChatScreen(navController: NavController, peer: String) {
                         ) {
                             Icon(
                                 painterResource(R.drawable.music_note),
-                                contentDescription = if (attachSong) "Quitar canción que suena" else "Adjuntar canción que suena",
+                                contentDescription = stringResource(if (attachSong) R.string.chat_remove_attached_song else R.string.chat_attach_song),
                                 tint = if (attachSong) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                         OutlinedTextField(
                             value = input,
                             onValueChange = { input = it.take(4000) },
-                            placeholder = { Text("Mensaje") },
+                            placeholder = { Text(stringResource(R.string.message_placeholder)) },
                             maxLines = 5,
                             shape = RoundedCornerShape(24.dp),
                             modifier = Modifier.weight(1f),
@@ -214,7 +215,7 @@ fun P2PChatScreen(navController: NavController, peer: String) {
                                 attachSong = false
                             },
                         ) {
-                            Icon(painterResource(R.drawable.send), contentDescription = "Enviar")
+                            Icon(painterResource(R.drawable.send), contentDescription = stringResource(R.string.action_send))
                         }
                     }
                 }
@@ -277,7 +278,7 @@ fun P2PChatScreen(navController: NavController, peer: String) {
         AlertDialog(
             onDismissRequest = { showSafety = false },
             icon = { Icon(painterResource(R.drawable.security), null) },
-            title = { Text("Código de seguridad") },
+            title = { Text(stringResource(R.string.safety_code)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
@@ -294,7 +295,7 @@ fun P2PChatScreen(navController: NavController, peer: String) {
                     Text("${user.displayName}: ${user.fingerprint}", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
                 }
             },
-            confirmButton = { TextButton(onClick = { showSafety = false }) { Text("Listo") } },
+            confirmButton = { TextButton(onClick = { showSafety = false }) { Text(stringResource(R.string.action_done)) } },
         )
     }
 }
@@ -323,11 +324,11 @@ private fun MessageBubble(message: P2PMessage, onPlay: (P2PSong) -> Unit, onJoin
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Icon(painterResource(R.drawable.headphones), null, tint = scheme.primary)
                                 Column {
-                                    Text("Escuchar juntos", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                                    Text("Sala privada", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+                                    Text(stringResource(R.string.listen_together), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                                    Text(stringResource(R.string.private_room), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                                 }
                             }
-                            if (!mine) FilledTonalButton(onClick = { onJoin(link) }) { Text("¿Te unes?") }
+                            if (!mine) FilledTonalButton(onClick = { onJoin(link) }) { Text(stringResource(R.string.join_q)) }
                         }
                     }
                 }
@@ -338,7 +339,7 @@ private fun MessageBubble(message: P2PMessage, onPlay: (P2PSong) -> Unit, onJoin
                     Text(messageTime(message.createdAt), style = MaterialTheme.typography.labelSmall, color = textColor.copy(alpha = 0.7f))
                     if (mine) {
                         Spacer(Modifier.width(4.dp))
-                        Icon(painterResource(R.drawable.done), contentDescription = "Enviado", modifier = Modifier.size(14.dp), tint = textColor.copy(alpha = 0.7f))
+                        Icon(painterResource(R.drawable.done), contentDescription = stringResource(R.string.sent), modifier = Modifier.size(14.dp), tint = textColor.copy(alpha = 0.7f))
                     }
                 }
             }
