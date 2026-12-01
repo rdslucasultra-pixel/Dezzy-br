@@ -56,6 +56,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -223,7 +224,7 @@ fun ConnectDeviceBottomSheet(
                     modifier = Modifier.padding(start = 24.dp, end = 12.dp),
                 ) {
                     Text(
-                        text = "Conectar a un dispositivo",
+                        text = stringResource(R.string.cast_connect_device),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier
@@ -238,7 +239,7 @@ fun ConnectDeviceBottomSheet(
                         },
                         enabled = !isScanning && !dzSearching && !wifiScanning,
                     ) {
-                        Icon(painterResource(R.drawable.cached), contentDescription = "Buscar de nuevo")
+                        Icon(painterResource(R.drawable.cached), contentDescription = stringResource(R.string.search_again))
                     }
                 }
                 ScanStatusLine(
@@ -299,10 +300,10 @@ fun ConnectDeviceBottomSheet(
                     NowPlayingOnCard(
                         icon = R.drawable.cast_connected,
                         title = castRoute.name,
-                        subtitle = "Google Cast · modo ${castDisplayModeLabel(castDisplayMode)}",
+                        subtitle = stringResource(R.string.google_cast_mode, castDisplayModeLabel(castDisplayMode)),
                         trailing = {
                             IconButton(onClick = { cast.stop() }) {
-                                Icon(painterResource(R.drawable.close), contentDescription = "Detener transmisión")
+                                Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.stop_cast))
                             }
                         },
                         output = null,
@@ -314,10 +315,10 @@ fun ConnectDeviceBottomSheet(
                     NowPlayingOnCard(
                         icon = R.drawable.tv,
                         title = wifiCastLabel ?: "Pantalla Wi-Fi",
-                        subtitle = "Wi-Fi Cast · modo ${castDisplayModeLabel(castDisplayMode)}",
+                        subtitle = stringResource(R.string.wifi_cast_mode, castDisplayModeLabel(castDisplayMode)),
                         trailing = {
                             IconButton(onClick = { playerConnection?.stopWifiCasting() }) {
-                                Icon(painterResource(R.drawable.close), contentDescription = "Detener Wi-Fi Cast")
+                                Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.stop_wifi_cast))
                             }
                         },
                         output = null,
@@ -338,10 +339,10 @@ fun ConnectDeviceBottomSheet(
                     NowPlayingOnCard(
                         icon = R.drawable.desktop_windows,
                         title = connectedDeviceName ?: linerManager.lastDeviceName,
-                        subtitle = "Dezzy para PC · controlas desde aquí",
+                        subtitle = stringResource(R.string.dezzy_pc),
                         trailing = {
                             IconButton(onClick = { bringBackToPhone() }) {
-                                Icon(painterResource(R.drawable.close), contentDescription = "Desconectar")
+                                Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.disconnect))
                             }
                         },
                         output = null,
@@ -384,7 +385,7 @@ fun ConnectDeviceBottomSheet(
                     DeviceRow(
                         icon = R.drawable.smartphone,
                         title = exactPhoneName,
-                        subtitle = "Toca para traer la música aquí",
+                        subtitle = stringResource(R.string.tap_bring_music),
                         state = DeviceRowState.Idle,
                         onClick = { bringBackToPhone() },
                     )
@@ -496,11 +497,11 @@ fun ConnectDeviceBottomSheet(
                                 )
                                 Box {
                                     IconButton(onClick = { menuOpen = true }) {
-                                        Icon(painterResource(R.drawable.more_vert), contentDescription = "Opciones de ${device.name}")
+                                        Icon(painterResource(R.drawable.more_vert), contentDescription = stringResource(R.string.device_options, device.name))
                                     }
                                     DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                         DropdownMenuItem(
-                                            text = { Text("Olvidar este dispositivo") },
+                                            text = { Text(stringResource(R.string.forget_device)) },
                                             leadingIcon = { Icon(painterResource(R.drawable.delete), contentDescription = null) },
                                             onClick = {
                                                 menuOpen = false
@@ -525,7 +526,7 @@ fun ConnectDeviceBottomSheet(
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                                 modifier = Modifier.height(32.dp),
                             ) {
-                                Text("Controlar", style = MaterialTheme.typography.labelMedium)
+                                Text(stringResource(R.string.control), style = MaterialTheme.typography.labelMedium)
                             }
                             FilledTonalButton(
                                 onClick = { DezzyConnectSession.pullFrom(device.id) },
@@ -533,7 +534,7 @@ fun ConnectDeviceBottomSheet(
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                                 modifier = Modifier.height(32.dp),
                             ) {
-                                Text("Reproducir aquí", style = MaterialTheme.typography.labelMedium)
+                                Text(stringResource(R.string.play_here), style = MaterialTheme.typography.labelMedium)
                             }
                             if (localLive) {
                                 OutlinedButton(
@@ -542,7 +543,7 @@ fun ConnectDeviceBottomSheet(
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                                     modifier = Modifier.height(32.dp),
                                 ) {
-                                    Text("Pasar la mía", style = MaterialTheme.typography.labelMedium)
+                                    Text(stringResource(R.string.transfer_mine), style = MaterialTheme.typography.labelMedium)
                                 }
                             }
                         }
@@ -574,15 +575,15 @@ fun ConnectDeviceBottomSheet(
                     onClick = { connectTo(device) },
                     trailing = {
                         if (connectingThis) {
-                            TextButton(onClick = { linerManager.cancelConnect() }) { Text("Cancelar") }
+                            TextButton(onClick = { linerManager.cancelConnect() }) { Text(stringResource(R.string.cancel)) }
                         } else {
                             Box {
                                 IconButton(onClick = { menuOpen = true }) {
-                                    Icon(painterResource(R.drawable.more_vert), contentDescription = "Opciones de ${device.name}")
+                                    Icon(painterResource(R.drawable.more_vert), contentDescription = stringResource(R.string.device_options, device.name))
                                 }
                                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                     DropdownMenuItem(
-                                        text = { Text("Olvidar este dispositivo") },
+                                        text = { Text(stringResource(R.string.forget_device)) },
                                         leadingIcon = { Icon(painterResource(R.drawable.delete), contentDescription = null) },
                                         onClick = {
                                             menuOpen = false
@@ -659,19 +660,19 @@ fun ConnectDeviceBottomSheet(
                     TextButton(
                         onClick = { showIpDialog = true },
                         modifier = Modifier.padding(start = 12.dp),
-                    ) { Text("Conectar con la IP") }
+                    ) { Text(stringResource(R.string.connect_ip)) }
                 }
             }
 
             // ── Bluetooth y otras salidas ──
-            item(key = "bt_header") { SectionHeader(R.drawable.bluetooth, "Bluetooth y otras salidas") }
+            item(key = "bt_header") { SectionHeader(R.drawable.bluetooth, stringResource(R.string.cast_bt_other_outputs)) }
             when {
                 bt.unsupported -> Unit
                 bt.needsPermission -> item(key = "bt_permission") {
                     DeviceRow(
                         icon = R.drawable.bluetooth,
-                        title = "Ver tus dispositivos Bluetooth",
-                        subtitle = "Permite el acceso para elegirlos desde aquí",
+                        title = stringResource(R.string.view_bt_devices),
+                        subtitle = stringResource(R.string.allow_bt_access),
                         state = DeviceRowState.Idle,
                         onClick = {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -683,8 +684,8 @@ fun ConnectDeviceBottomSheet(
                 bt.adapterOff -> item(key = "bt_off") {
                     DeviceRow(
                         icon = R.drawable.bluetooth,
-                        title = "Bluetooth apagado",
-                        subtitle = "Toca para encenderlo en Ajustes",
+                        title = stringResource(R.string.bt_off),
+                        subtitle = stringResource(R.string.bt_off_hint),
                         state = DeviceRowState.Idle,
                         onClick = { openBluetoothSettings(context) },
                     )
@@ -709,7 +710,7 @@ fun ConnectDeviceBottomSheet(
             item(key = "bt_row") {
                 DeviceRow(
                     icon = R.drawable.speaker,
-                    title = "Más salidas de audio",
+                    title = stringResource(R.string.more_audio_outputs),
                     subtitle = "Abrir el selector del sistema",
                     state = DeviceRowState.Idle,
                     onClick = { openSystemOutputSwitcher(context) },
@@ -761,10 +762,7 @@ fun ConnectDeviceBottomSheet(
             title = { Text("Chromecast (Beta)") },
             text = {
                 Text(
-                    "La transmisión por Chromecast es una función en beta.\n\n" +
-                        "• Reproduce en tu TV con letras sincronizadas y fondo dinámico.\n" +
-                        "• Controla la reproducción y el volumen desde el teléfono.\n" +
-                        "• Si algo no se ve bien, detén la transmisión y vuelve a conectar."
+                    stringResource(R.string.cast_beta_note)
                 )
             },
             confirmButton = {
@@ -776,7 +774,7 @@ fun ConnectDeviceBottomSheet(
                 }) { Text("Transmitir") }
             },
             dismissButton = {
-                TextButton(onClick = { pendingCastRoute = null }) { Text("Ahora no") }
+                TextButton(onClick = { pendingCastRoute = null }) { Text(stringResource(R.string.action_not_now)) }
             },
         )
     }
@@ -867,10 +865,10 @@ private fun ErrorBanner(
                 modifier = Modifier.weight(1f),
             )
             if (onRetry != null) {
-                TextButton(onClick = onRetry) { Text("Reintentar") }
+                TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
             }
             IconButton(onClick = onDismiss) {
-                Icon(painterResource(R.drawable.close), contentDescription = "Cerrar aviso")
+                Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.video_close_notice))
             }
         }
     }
@@ -1166,7 +1164,7 @@ private fun EmptyNetworkState(onRetry: () -> Unit, onConnectByIp: () -> Unit) {
             Column(Modifier.padding(vertical = 6.dp)) {
                 Tip(R.drawable.wifi, "Los dos en la misma red Wi‑Fi")
                 Tip(R.drawable.desktop_windows, "Dezzy abierto en la PC o la tele")
-                Tip(R.drawable.qr_code_scanner, "Vincula tu PC desde Ajustes → Cuenta → Vincular escritorio")
+                Tip(R.drawable.qr_code_scanner, stringResource(R.string.cast_link_pc))
                 Tip(R.drawable.info, "Las redes de invitados suelen bloquearlo")
             }
         }
@@ -1176,8 +1174,8 @@ private fun EmptyNetworkState(onRetry: () -> Unit, onConnectByIp: () -> Unit) {
                 .padding(top = 16.dp)
                 .fillMaxWidth(),
         ) {
-            Button(onClick = onRetry) { Text("Buscar de nuevo") }
-            OutlinedButton(onClick = onConnectByIp) { Text("Conectar con la IP") }
+            Button(onClick = onRetry) { Text(stringResource(R.string.search_again)) }
+            OutlinedButton(onClick = onConnectByIp) { Text(stringResource(R.string.connect_ip)) }
         }
     }
 }
@@ -1227,9 +1225,9 @@ private fun ListenTogetherEntry(onClick: () -> Unit, modifier: Modifier = Modifi
             }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text("Escuchar juntos", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium)
+                Text(stringResource(R.string.listen_together), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium)
                 Text(
-                    "Crea una sala o únete con un código",
+                    stringResource(R.string.cast_room_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
                 )
@@ -1246,11 +1244,11 @@ private fun ConnectByIpDialog(onDismiss: () -> Unit, onConnect: (String, Int) ->
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(painterResource(R.drawable.desktop_windows), contentDescription = null) },
-        title = { Text("Conectar con la IP") },
+        title = { Text(stringResource(R.string.connect_ip)) },
         text = {
             Column {
                 Text(
-                    "Escribe la dirección que muestra Dezzy en la PC.",
+                    stringResource(R.string.cast_ip_hint),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 OutlinedTextField(
@@ -1273,9 +1271,9 @@ private fun ConnectByIpDialog(onDismiss: () -> Unit, onConnect: (String, Int) ->
             TextButton(
                 enabled = parsed != null,
                 onClick = { parsed?.let { (ip, port) -> onConnect(ip, port) } },
-            ) { Text("Conectar") }
+            ) { Text(stringResource(R.string.action_connect)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -1633,7 +1631,7 @@ private fun DezzyActiveCard(
             TextButton(
                 onClick = { DezzyConnectSession.stopHere() },
                 modifier = Modifier.padding(start = 12.dp),
-            ) { Text("Dejar de sonar en este teléfono") }
+            ) { Text(stringResource(R.string.cast_stop_phone)) }
         }
         DezzyConnectSession.Role.HOST -> {
             val output = rememberAudioOutput()
@@ -1731,7 +1729,7 @@ private fun DezzyMemberRow(member: DezzyConnectSession.Member) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (!member.host) {
                         IconButton(onClick = { showSync = !showSync }) {
-                            Icon(painterResource(R.drawable.sync), contentDescription = "Sincronía con ${member.name}")
+                            Icon(painterResource(R.drawable.sync), contentDescription = stringResource(R.string.cast_sync_with, member.name))
                         }
                     }
                     Checkbox(
@@ -1801,7 +1799,7 @@ private fun DezzyControlSelector(controlAll: Boolean, modifier: Modifier = Modif
                 onClick = { DezzyConnectSession.setControlAll(false) },
                 shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
                 icon = { SegmentedButtonDefaults.Icon(!controlAll) { Icon(painterResource(R.drawable.person), null, Modifier.size(18.dp)) } },
-            ) { Text("Sólo este teléfono") }
+            ) { Text(stringResource(R.string.cast_phone_only)) }
         }
         Text(
             if (controlAll) {
@@ -1861,7 +1859,7 @@ private fun DezzyOffsetCard(member: DezzyConnectSession.Member, modifier: Modifi
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(painterResource(R.drawable.sync), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(12.dp))
-                Text("Sincronía con ${member.name}", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.cast_sync_with, member.name), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 DriftChip(member.drift)
             }
             var value by remember { mutableFloatStateOf(member.offset.toFloat()) }
@@ -1887,7 +1885,7 @@ private fun DezzyOffsetCard(member: DezzyConnectSession.Member, modifier: Modifi
                 )
             }
             Text(
-                "Si oyes eco, mueve el ajuste hasta que desaparezca.",
+                stringResource(R.string.cast_echo_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

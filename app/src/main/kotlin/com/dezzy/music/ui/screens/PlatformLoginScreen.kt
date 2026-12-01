@@ -44,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -447,7 +448,7 @@ fun PlatformLoginScreen(
                                 loadAttempt++
                                 webViewRef?.loadUrl(platform.loginUrl)
                             },
-                        ) { Text("Reintentar") }
+                        ) { Text(stringResource(R.string.retry)) }
                     }
                 }
             }

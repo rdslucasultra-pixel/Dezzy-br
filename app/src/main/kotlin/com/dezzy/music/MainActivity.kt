@@ -20,6 +20,7 @@ import android.os.IBinder
 import android.view.View
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import com.dezzy.music.R
 import com.dezzy.music.ui.component.SystemBarScrims
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.SystemBarStyle

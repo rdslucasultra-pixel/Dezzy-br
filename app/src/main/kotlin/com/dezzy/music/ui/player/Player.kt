@@ -641,15 +641,10 @@ fun BottomSheetPlayer(
                 setPlayerTipsShown(true)
                 showPlayerTips = false
             },
-            title = { Text("Consejos rápidos") },
+            title = { Text(stringResource(R.string.tips_title)) },
             text = {
                 Text(
-                    "• En el estilo Clásico usa el botón Canción/Video sobre la carátula, y en " +
-                        "Moderno, Mínimo, Cinemático y Expresivo el botón de video de arriba, " +
-                        "para ver el video musical.\n\n" +
-                        "• En el estilo Deezer, desliza la carátula para cambiar de canción.\n\n" +
-                        "• Al compartir una canción, toca un color de la paleta para personalizar la tarjeta.\n\n" +
-                        "• Cambia el estilo del reproductor en Ajustes → Apariencia."
+                    stringResource(R.string.tips_body)
                 )
             },
             confirmButton = {
@@ -659,7 +654,7 @@ fun BottomSheetPlayer(
                         showPlayerTips = false
                     },
                 ) {
-                    Text("¡Entendido!")
+                    Text(stringResource(R.string.tips_got_it))
                 }
             },
         )

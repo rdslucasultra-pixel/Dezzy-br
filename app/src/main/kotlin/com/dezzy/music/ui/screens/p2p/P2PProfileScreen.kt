@@ -80,6 +80,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -134,7 +135,7 @@ fun P2PProfileScreen(navController: NavController, pubkey: String?, startEditing
                     R.drawable.person,
                     "Perfil no disponible",
                     "Este enlace era de la red social anterior. Pídele a esa persona su nuevo enlace de Dezzy.",
-                ) { FilledTonalButton(onClick = { navController.navigateUp() }) { Text("Volver") } }
+                ) { FilledTonalButton(onClick = { navController.navigateUp() }) { Text(stringResource(R.string.action_back)) } }
             }
             return
         }
@@ -204,36 +205,36 @@ private fun ProfileContent(navController: NavController, target: String, isMe: B
             TopAppBar(
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(painterResource(R.drawable.arrow_back), contentDescription = "Volver")
+                        Icon(painterResource(R.drawable.arrow_back), contentDescription = stringResource(R.string.action_back))
                     }
                 },
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        if (user.isPrivate) Icon(painterResource(R.drawable.lock), contentDescription = "Cuenta privada", modifier = Modifier.size(18.dp))
+                        if (user.isPrivate) Icon(painterResource(R.drawable.lock), contentDescription = stringResource(R.string.private_account), modifier = Modifier.size(18.dp))
                         Text(user.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 },
                 actions = {
                     if (isMe) {
                         IconButton(onClick = { showSettings = true }) {
-                            Icon(painterResource(R.drawable.settings), contentDescription = "Ajustes de la cuenta")
+                            Icon(painterResource(R.drawable.settings), contentDescription = stringResource(R.string.account_settings))
                         }
                     } else {
                         Box {
                             IconButton(onClick = { menu = true }) {
-                                Icon(painterResource(R.drawable.more_vert), contentDescription = "Más opciones")
+                                Icon(painterResource(R.drawable.more_vert), contentDescription = stringResource(R.string.more_options))
                             }
                             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                                 DropdownMenuItem(
-                                    text = { Text("Compartir perfil") },
+                                    text = { Text(stringResource(R.string.share_profile)) },
                                     leadingIcon = { Icon(painterResource(R.drawable.share), null) },
                                     onClick = {
                                         menu = false
-                                        shareText(context, "${user.displayName} en Dezzy: https://dezzy.space/?npub=${user.npub}", "Compartir perfil")
+                                        shareText(context, context.getString(R.string.p2p_add_me, "https://dezzy.space/?npub=${user.npub}"), context.getString(R.string.share_profile))
                                     },
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Ver código de verificación") },
+                                    text = { Text(stringResource(R.string.view_verification)) },
                                     leadingIcon = { Icon(painterResource(R.drawable.security), null) },
                                     onClick = {
                                         menu = false
@@ -251,7 +252,7 @@ private fun ProfileContent(navController: NavController, target: String, isMe: B
                 ExtendedFloatingActionButton(
                     onClick = { composing = true },
                     icon = { Icon(painterResource(R.drawable.edit), null) },
-                    text = { Text("Publicar") },
+                    text = { Text(stringResource(R.string.publish)) },
                     modifier = Modifier.padding(bottom = bottomInset.calculateBottomPadding()),
                 )
             }
@@ -300,11 +301,11 @@ private fun ProfileContent(navController: NavController, target: String, isMe: B
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     if (isMe) {
-                        FilledTonalButton(onClick = { editing = true }, modifier = Modifier.weight(1f)) { Text("Editar perfil") }
+                        FilledTonalButton(onClick = { editing = true }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.edit_profile)) }
                         OutlinedButton(
-                            onClick = { P2PSocial.myInviteLink()?.let { shareText(context, "Agrégame en Dezzy: $it", "Compartir mi enlace") } },
+                            onClick = { P2PSocial.myInviteLink()?.let { shareText(context, context.getString(R.string.p2p_add_me, it), context.getString(R.string.p2p_share_my_link)) } },
                             modifier = Modifier.weight(1f),
-                        ) { Text("Compartir") }
+                        ) { Text(stringResource(R.string.share)) }
                     } else {
                         val onFollow: () -> Unit = {
                             busyFollow = true
@@ -319,20 +320,20 @@ private fun ProfileContent(navController: NavController, target: String, isMe: B
                         }
                         when (followState) {
                             FollowState.NONE -> Button(onClick = onFollow, enabled = !busyFollow, modifier = Modifier.weight(1f)) {
-                                Text(if (user.isPrivate) "Solicitar seguir" else "Seguir")
+                                Text(stringResource(if (user.isPrivate) R.string.p2p_request_follow else R.string.action_follow))
                             }
 
                             FollowState.REQUESTED -> FilledTonalButton(onClick = onFollow, enabled = !busyFollow, modifier = Modifier.weight(1f)) {
-                                Text("Solicitado")
+                                Text(stringResource(R.string.requested))
                             }
 
                             FollowState.FOLLOWING -> OutlinedButton(onClick = onFollow, enabled = !busyFollow, modifier = Modifier.weight(1f)) {
-                                Text("Siguiendo")
+                                Text(stringResource(R.string.following))
                             }
                         }
                         OutlinedButton(onClick = { navController.openP2PChat(target) }, modifier = Modifier.weight(1f)) {
                             Icon(painterResource(R.drawable.chat_bubble), null, Modifier.size(18.dp))
-                            Text("  Mensaje")
+                            Text("  " + stringResource(R.string.action_message))
                         }
                     }
                 }
@@ -372,7 +373,7 @@ private fun ProfileContent(navController: NavController, target: String, isMe: B
                         if (isMe) "Aún no has publicado" else "Sin publicaciones",
                         if (isMe) "Comparte lo que escuchas: una canción, una foto o lo que sientes." else "${user.displayName} todavía no ha compartido nada.",
                         Modifier.fillMaxWidth(),
-                    ) { if (isMe) FilledTonalButton(onClick = { composing = true }) { Text("Publicar") } }
+                    ) { if (isMe) FilledTonalButton(onClick = { composing = true }) { Text(stringResource(R.string.publish)) } }
                 }
 
                 else -> items(list, key = { it.id }) { post ->
@@ -474,6 +475,8 @@ private fun ProfileHeader(
     onOpenPhoto: (() -> Unit)? = null,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val changePhotoDescription = stringResource(R.string.change_profile_photo)
+    val viewPhotoLabel = stringResource(R.string.view_profile_photo)
     Column {
         Box(Modifier.fillMaxWidth()) {
             P2PProfileBanner(
@@ -501,7 +504,7 @@ private fun ProfileHeader(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Icon(painterResource(R.drawable.image), contentDescription = null, modifier = Modifier.size(18.dp))
-                        Text("Editar portada", style = MaterialTheme.typography.labelLarge)
+                        Text(stringResource(R.string.edit_cover), style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
@@ -513,7 +516,7 @@ private fun ProfileHeader(
                         .background(scheme.surface)
                         .then(
                             if (onOpenPhoto != null) {
-                                Modifier.clickable(onClickLabel = "Ver foto de perfil", onClick = onOpenPhoto)
+                                Modifier.clickable(onClickLabel = viewPhotoLabel, onClick = onOpenPhoto)
                             } else {
                                 Modifier
                             },
@@ -531,7 +534,7 @@ private fun ProfileHeader(
                         border = androidx.compose.foundation.BorderStroke(2.dp, scheme.surface),
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
-                            .semantics { contentDescription = "Cambiar foto de perfil" },
+                            .semantics { contentDescription = changePhotoDescription },
                     ) {
                         Icon(painterResource(R.drawable.edit), contentDescription = null, modifier = Modifier.padding(8.dp).size(18.dp))
                     }
@@ -601,9 +604,9 @@ private fun FollowRequestsSection(onOpenProfile: (String) -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                FilledTonalButton(onClick = { scope.launch { P2PMessaging.approveFollower(request.pubkey) } }) { Text("Aprobar") }
+                FilledTonalButton(onClick = { scope.launch { P2PMessaging.approveFollower(request.pubkey) } }) { Text(stringResource(R.string.approve)) }
                 IconButton(onClick = { scope.launch { P2PMessaging.rejectFollower(request.pubkey) } }) {
-                    Icon(painterResource(R.drawable.close), contentDescription = "Rechazar a ${requester.displayName}")
+                    Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.reject_user, requester.displayName))
                 }
             }
         }
@@ -683,7 +686,7 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("Editar perfil", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.edit_profile), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 P2PProfileBanner(
                     banner,
@@ -696,9 +699,9 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
                 if (bannerBusy) CircularProgressIndicator(color = Color.White)
             }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Portada", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                Text(stringResource(R.string.cover), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(
-                    "Elige un degradado o sube una foto o un video de hasta 15 segundos (se ve sin sonido). Los degradados no suben nada.",
+                    stringResource(R.string.p2p_edit_cover_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -741,7 +744,7 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(painterResource(R.drawable.image), contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text("  Subir foto de portada")
+                    Text("  " + stringResource(R.string.upload_cover_photo))
                 }
                 OutlinedButton(
                     onClick = { bannerVideoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) },
@@ -749,7 +752,7 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(painterResource(R.drawable.image), contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text("  Subir video de portada")
+                    Text("  " + stringResource(R.string.upload_cover_video))
                 }
                 bannerError?.let {
                     Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
@@ -759,15 +762,15 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
                 P2PAvatar(user.copy(name = name, picture = picture), size = 72.dp)
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton(onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
-                        Text("Cambiar foto")
+                        Text(stringResource(R.string.p2p_change_photo))
                     }
-                    if (picture != null) TextButton(onClick = { picture = null }) { Text("Quitar foto") }
+                    if (picture != null) TextButton(onClick = { picture = null }) { Text(stringResource(R.string.remove_photo)) }
                 }
             }
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it.take(40) },
-                label = { Text("Nombre") },
+                label = { Text(stringResource(R.string.label_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -781,7 +784,7 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
             )
             P2PSettingRow(
                 icon = R.drawable.lock,
-                title = "Cuenta privada",
+                title = stringResource(R.string.private_account),
                 subtitle = if (isPrivate) {
                     "Sólo quien apruebes verá tus publicaciones. Se envían cifradas a cada seguidor."
                 } else {
@@ -802,7 +805,7 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
                 enabled = !saving && !bannerBusy && name.isNotBlank(),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                if (saving) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text("Guardar")
+                if (saving) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text(stringResource(R.string.save))
             }
         }
     }
@@ -832,13 +835,13 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
                 .padding(bottom = 8.dp),
         ) {
             Text(
-                "Tu cuenta",
+                stringResource(R.string.your_account),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
             Text(
-                "Vive sólo en este teléfono. No hay servidor con tu contraseña: tus 12 palabras son la única llave.",
+                stringResource(R.string.account_local_note),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp),
@@ -887,7 +890,7 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
             P2PSettingRow(
                 icon = R.drawable.share,
                 title = "Compartir mi enlace",
-                onClick = { P2PSocial.myInviteLink()?.let { shareText(context, "Agrégame en Dezzy: $it", "Compartir mi enlace") } },
+                onClick = { P2PSocial.myInviteLink()?.let { shareText(context, context.getString(R.string.p2p_add_me, it), context.getString(R.string.p2p_share_my_link)) } },
             )
             P2PSectionTitle("Sesión", Modifier.padding(top = 8.dp))
             P2PSettingRow(
@@ -903,8 +906,8 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
         AlertDialog(
             onDismissRequest = { noWords = false },
             icon = { Icon(painterResource(R.drawable.info), null) },
-            title = { Text("Sin palabras guardadas") },
-            text = { Text("Entraste con una clave privada (nsec), así que no hay 12 palabras. Guarda esa clave en un lugar seguro.") },
+            title = { Text(stringResource(R.string.no_saved_words)) },
+            text = { Text(stringResource(R.string.nsec_note)) },
             confirmButton = { TextButton(onClick = { noWords = false }) { Text("Entendido") } },
         )
     }
@@ -912,7 +915,7 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
         AlertDialog(
             onDismissRequest = { confirmSignOut = false },
             icon = { Icon(painterResource(R.drawable.logout), null) },
-            title = { Text("¿Cerrar sesión?") },
+            title = { Text(stringResource(R.string.sign_out_q)) },
             text = {
                 Text(
                     if (backedUp) {
@@ -930,7 +933,7 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
                         P2PSocial.signOut()
                         onSignedOut()
                     }
-                }) { Text("Cerrar sesión", color = MaterialTheme.colorScheme.error) }
+                }) { Text(stringResource(R.string.sign_out), color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text("Cancelar") } },
         )

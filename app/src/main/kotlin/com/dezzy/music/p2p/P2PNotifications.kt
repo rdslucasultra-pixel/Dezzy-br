@@ -132,8 +132,8 @@ object P2PNotifications {
         val name = P2PSocial.user(peer).displayName
         val notification = NotificationCompat.Builder(context, CHANNEL_SOCIAL)
             .setSmallIcon(R.drawable.person_add)
-            .setContentTitle("$name quiere seguirte")
-            .setContentText("Toca para aceptar o rechazar la solicitud.")
+            .setContentTitle(context.getString(R.string.p2p_follow_request_title, name))
+            .setContentText(context.getString(R.string.p2p_follow_request_text))
             .setCategory(NotificationCompat.CATEGORY_SOCIAL)
             .setAutoCancel(true)
             .setContentIntent(openIntent(context, ACTION_OPEN_SOCIAL, peer))

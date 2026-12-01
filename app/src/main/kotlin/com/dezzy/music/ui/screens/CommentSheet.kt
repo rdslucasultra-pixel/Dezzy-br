@@ -330,7 +330,7 @@ fun CommentSheet(
                         error = null
                         comments.clear()
                     }) {
-                        Text("Reintentar")
+                        Text(stringResource(R.string.retry))
                     }
                 }
             } else if (visibleComments.isEmpty()) {

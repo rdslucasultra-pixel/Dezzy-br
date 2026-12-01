@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -79,7 +80,7 @@ fun P2PShareSongSheet(song: P2PSong, onDismiss: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                "Enviar a un amigo",
+                stringResource(R.string.p2p_send_friend),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(horizontal = 16.dp),
@@ -106,7 +107,7 @@ fun P2PShareSongSheet(song: P2PSong, onDismiss: () -> Unit) {
                     Modifier.fillMaxWidth(),
                 ) {
                     FilledTonalButton(onClick = { shareText(context, "${song.title} · ${song.artist}\n${song.url}", "Compartir canción") }) {
-                        Text("Compartir fuera de Dezzy")
+                        Text(stringResource(R.string.p2p_share_outside))
                     }
                 }
 
@@ -114,7 +115,7 @@ fun P2PShareSongSheet(song: P2PSong, onDismiss: () -> Unit) {
                     OutlinedTextField(
                         value = note,
                         onValueChange = { note = it.take(500) },
-                        placeholder = { Text("Añade un mensaje (opcional)") },
+                        placeholder = { Text(stringResource(R.string.p2p_add_message)) },
                         maxLines = 3,
                         shape = RoundedCornerShape(24.dp),
                         modifier = Modifier

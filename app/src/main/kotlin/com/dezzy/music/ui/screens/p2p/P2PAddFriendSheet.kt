@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -97,7 +98,7 @@ fun P2PAddFriendSheet(onDismiss: () -> Unit, onOpenProfile: (String) -> Unit, on
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                "Añadir amigo",
+                stringResource(R.string.add_friend_title),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(horizontal = 16.dp),
@@ -123,17 +124,17 @@ fun P2PAddFriendSheet(onDismiss: () -> Unit, onOpenProfile: (String) -> Unit, on
                         }
                     }
                     Text(
-                        "Comparte tu enlace: quien lo abra con Dezzy te verá y podrá escribirte cifrado.",
+                        stringResource(R.string.p2p_share_link_hint),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilledTonalButton(
-                            onClick = { P2PSocial.myInviteLink()?.let { shareText(context, "Agrégame en Dezzy: $it", "Compartir mi enlace") } },
+                            onClick = { P2PSocial.myInviteLink()?.let { shareText(context, context.getString(R.string.p2p_add_me, it), context.getString(R.string.p2p_share_my_link)) } },
                             modifier = Modifier.weight(1f),
                         ) {
                             Icon(painterResource(R.drawable.share), null, Modifier.size(18.dp))
-                            Text("  Compartir enlace")
+                            Text("  " + stringResource(R.string.share_link))
                         }
                         OutlinedButton(
                             onClick = {
@@ -151,7 +152,7 @@ fun P2PAddFriendSheet(onDismiss: () -> Unit, onOpenProfile: (String) -> Unit, on
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                placeholder = { Text("Nombre, enlace o ID (npub…)") },
+                placeholder = { Text(stringResource(R.string.friend_search_hint)) },
                 leadingIcon = { Icon(painterResource(R.drawable.search), null) },
                 singleLine = true,
                 shape = RoundedCornerShape(28.dp),
@@ -171,7 +172,7 @@ fun P2PAddFriendSheet(onDismiss: () -> Unit, onOpenProfile: (String) -> Unit, on
                 ) { CircularProgressIndicator() }
 
                 list != null && list.isEmpty() -> Text(
-                    "No encontramos a nadie con «${query.trim()}». Prueba con su enlace o su ID.",
+                    stringResource(R.string.p2p_not_found, query.trim()),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -205,18 +206,18 @@ fun P2PAddFriendSheet(onDismiss: () -> Unit, onOpenProfile: (String) -> Unit, on
                                 )
                             }
                             IconButton(onClick = { onMessage(found.pubkey) }) {
-                                Icon(painterResource(R.drawable.chat_bubble), contentDescription = "Mensaje a ${user.displayName}")
+                                Icon(painterResource(R.drawable.chat_bubble), contentDescription = stringResource(R.string.message_user, user.displayName))
                             }
                             if (isFollowing) {
                                 Icon(
                                     painterResource(R.drawable.check),
-                                    contentDescription = "Ya la sigues",
+                                    contentDescription = stringResource(R.string.already_follow),
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.padding(12.dp),
                                 )
                             } else {
                                 IconButton(onClick = { scope.launch { P2PSocial.setFollowing(found.pubkey, true) } }) {
-                                    Icon(painterResource(R.drawable.person_add), contentDescription = "Seguir a ${user.displayName}")
+                                    Icon(painterResource(R.drawable.person_add), contentDescription = stringResource(R.string.follow_user, user.displayName))
                                 }
                             }
                         }
@@ -224,7 +225,7 @@ fun P2PAddFriendSheet(onDismiss: () -> Unit, onOpenProfile: (String) -> Unit, on
                 }
 
                 else -> Text(
-                    "Los perfiles se comprueban por su clave: nadie puede hacerse pasar por otra persona.",
+                    stringResource(R.string.p2p_profiles_verified),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp),

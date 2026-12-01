@@ -102,6 +102,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -468,7 +469,7 @@ fun PublicRoomsScreen(
                         androidx.compose.material3.OutlinedTextField(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
-                            placeholder = { Text("Buscar salas por anfitrión, código o tema...", style = MaterialTheme.typography.bodyMedium) },
+                            placeholder = { Text(stringResource(R.string.public_rooms_search), style = MaterialTheme.typography.bodyMedium) },
                             leadingIcon = {
                                 Icon(painter = painterResource(R.drawable.search), contentDescription = null, modifier = Modifier.size(18.dp))
                             },
@@ -605,7 +606,7 @@ fun PublicRoomsScreen(
                     .fillMaxSize()
                     .padding(20.dp)
                     // El mini reproductor cubre la parte inferior: sin este
-                    // padding el botón "Conectarse a la sesión" y la tarjeta
+                    // padding el botón stringResource(R.string.public_rooms_connect) y la tarjeta
                     // de anfitrión quedaban debajo de él y no se podían pulsar.
                     .windowInsetsPadding(
                         LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Bottom)
@@ -737,7 +738,7 @@ fun PublicRoomsScreen(
                 ) {
                     Icon(painterResource(R.drawable.login), null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Conectarse a la sesión", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(stringResource(R.string.public_rooms_connect), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 }
 
                 Spacer(Modifier.height(16.dp))
@@ -923,7 +924,7 @@ fun PublicRoomCard(
                     ),
                     shape = RoundedCornerShape(10.dp),
                 ) {
-                    Text("Unirse a la sala", fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.public_rooms_join), fontWeight = FontWeight.SemiBold)
                 }
             }
         }

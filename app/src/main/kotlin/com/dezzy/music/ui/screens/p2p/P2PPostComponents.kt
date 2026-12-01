@@ -67,6 +67,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -125,7 +127,7 @@ fun P2PPostCard(
                         if (post.isPrivate) {
                             Icon(
                                 painterResource(R.drawable.lock),
-                                contentDescription = "Sólo seguidores",
+                                contentDescription = stringResource(R.string.followers_only),
                                 modifier = Modifier.size(14.dp),
                                 tint = scheme.onSurfaceVariant,
                             )
@@ -136,11 +138,11 @@ fun P2PPostCard(
             }
             Box {
                 IconButton(onClick = { menu = true }) {
-                    Icon(painterResource(R.drawable.more_vert), contentDescription = "Más opciones")
+                    Icon(painterResource(R.drawable.more_vert), contentDescription = stringResource(R.string.more_options))
                 }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(
-                        text = { Text("Ver perfil") },
+                        text = { Text(stringResource(R.string.view_profile)) },
                         leadingIcon = { Icon(painterResource(R.drawable.person), null) },
                         onClick = {
                             menu = false
@@ -149,7 +151,7 @@ fun P2PPostCard(
                     )
                     if (post.text.isNotBlank()) {
                         DropdownMenuItem(
-                            text = { Text("Compartir texto") },
+                            text = { Text(stringResource(R.string.share_text)) },
                             leadingIcon = { Icon(painterResource(R.drawable.share), null) },
                             onClick = {
                                 menu = false
@@ -159,7 +161,7 @@ fun P2PPostCard(
                     }
                     if (onDelete != null) {
                         DropdownMenuItem(
-                            text = { Text("Borrar publicación") },
+                            text = { Text(stringResource(R.string.delete_post)) },
                             leadingIcon = { Icon(painterResource(R.drawable.delete), null) },
                             onClick = {
                                 menu = false
@@ -181,7 +183,7 @@ fun P2PPostCard(
             post.imageUrl?.let { url ->
                 AsyncImage(
                     model = url,
-                    contentDescription = "Foto de la publicación",
+                    contentDescription = stringResource(R.string.post_photo),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .padding(top = 8.dp)
@@ -211,7 +213,7 @@ fun P2PPostCard(
             Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 ReactionAction(post = post, onReact = onReact)
                 PostAction(R.drawable.chat_bubble, post.comments, "Comentarios", false, onComments)
-                PostAction(R.drawable.share, 0, "Compartir", false) {
+                PostAction(R.drawable.share, 0, stringResource(R.string.share), false) {
                     val link = post.song?.url
                     shareText(context, listOfNotNull(post.text.takeIf { it.isNotBlank() }, link).joinToString("\n"))
                 }
@@ -229,23 +231,28 @@ fun P2PPostCard(
 private fun ReactionAction(post: P2PPost, onReact: (String?) -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
+    val reactionsDescription = stringResource(R.string.reactions)
+    val removeYours = stringResource(R.string.reactions_remove_yours)
+    val reactWith = stringResource(R.string.reactions_react_with, P2PSocial.DEFAULT_REACTION)
+    val chooseReaction = stringResource(R.string.reactions_choose)
     var picker by remember { mutableStateOf(false) }
     val mine = post.myReaction
     val tint = if (mine != null) scheme.primary else scheme.onSurfaceVariant
     val others = post.topReactions.filter { it != mine }.take(2)
     val summary = if (post.likes > 0) {
-        "${post.likes} " + (if (post.likes == 1) "reacción" else "reacciones") +
-            (mine?.let { ", la tuya $it" } ?: "")
+        pluralStringResource(R.plurals.reactions_count, post.likes, post.likes) +
+            (mine?.let { stringResource(R.string.reactions_yours, it) } ?: "")
     } else {
-        "Sin reacciones"
+        stringResource(R.string.reactions_none)
     }
     Box {
         Row(
             Modifier
                 .clip(RoundedCornerShape(50))
                 .combinedClickable(
-                    onClickLabel = if (mine != null) "Quitar tu reacción" else "Reaccionar con ${P2PSocial.DEFAULT_REACTION}",
-                    onLongClickLabel = "Elegir reacción",
+                    onClickLabel = if (mine != null) removeYours else reactWith,
+                    onLongClickLabel = chooseReaction,
                     onLongClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         picker = true
@@ -255,10 +262,10 @@ private fun ReactionAction(post: P2PPost, onReact: (String?) -> Unit) {
                 .heightIn(min = 48.dp)
                 .padding(horizontal = 10.dp)
                 .semantics {
-                    contentDescription = "Reacciones"
+                    contentDescription = reactionsDescription
                     stateDescription = summary
                     customActions = P2PSocial.REACTIONS.map { emoji ->
-                        CustomAccessibilityAction(if (emoji == mine) "Quitar $emoji" else "Reaccionar con $emoji") {
+                        CustomAccessibilityAction(if (emoji == mine) context.getString(R.string.reactions_remove_emoji, emoji) else context.getString(R.string.reactions_react_with, emoji)) {
                             onReact(if (emoji == mine) null else emoji)
                             true
                         }
@@ -349,7 +356,7 @@ fun P2PCommentsSheet(post: P2PPost, onDismiss: () -> Unit, onOpenProfile: (Strin
             )
             if (post.isPrivate) {
                 Text(
-                    "Cifrados: sólo los ves tú y quien publicó.",
+                    stringResource(R.string.p2p_encrypted_post),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp),
@@ -408,7 +415,7 @@ fun P2PCommentsSheet(post: P2PPost, onDismiss: () -> Unit, onOpenProfile: (Strin
                                     onClick = { replyingTo = c },
                                     contentPadding = PaddingValues(horizontal = 0.dp),
                                 ) {
-                                    Text("Responder", style = MaterialTheme.typography.labelLarge)
+                                    Text(stringResource(R.string.action_reply), style = MaterialTheme.typography.labelLarge)
                                 }
                             }
                         }
@@ -432,7 +439,7 @@ fun P2PCommentsSheet(post: P2PPost, onDismiss: () -> Unit, onOpenProfile: (Strin
                         modifier = Modifier.weight(1f),
                     )
                     IconButton(onClick = { replyingTo = null }) {
-                        Icon(painterResource(R.drawable.close), contentDescription = "Cancelar respuesta")
+                        Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.cancel_reply))
                     }
                 }
             }
@@ -470,7 +477,7 @@ fun P2PCommentsSheet(post: P2PPost, onDismiss: () -> Unit, onOpenProfile: (Strin
                     },
                 ) {
                     if (sending) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                    else Icon(painterResource(R.drawable.send), contentDescription = "Enviar comentario")
+                    else Icon(painterResource(R.drawable.send), contentDescription = stringResource(R.string.send_comment))
                 }
             }
         }
@@ -503,15 +510,15 @@ fun P2PComposerSheet(onDismiss: () -> Unit, onPosted: () -> Unit, initialSong: P
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Nueva publicación", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                TextButton(onClick = onDismiss) { Text("Cancelar") }
+                Text(stringResource(R.string.new_post), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
             }
             if (isPrivate) {
                 Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
                     Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(painterResource(R.drawable.lock), null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
                         Text(
-                            "Cuenta privada: se cifra sólo para tus seguidores aprobados." + if (photo != null) " La foto sí queda en un servidor público por su enlace." else "",
+                            stringResource(R.string.post_private_note),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                         )
@@ -521,7 +528,7 @@ fun P2PComposerSheet(onDismiss: () -> Unit, onPosted: () -> Unit, initialSong: P
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it.take(2000) },
-                placeholder = { Text("¿Qué estás escuchando?") },
+                placeholder = { Text(stringResource(R.string.what_listening)) },
                 minLines = 3,
                 maxLines = 8,
                 modifier = Modifier.fillMaxWidth(),
@@ -532,12 +539,12 @@ fun P2PComposerSheet(onDismiss: () -> Unit, onPosted: () -> Unit, initialSong: P
                     onClick = { song = null },
                     label = { Text("${s.title} · ${s.artist}", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     leadingIcon = { Icon(painterResource(R.drawable.music_note), null, Modifier.size(18.dp)) },
-                    trailingIcon = { Icon(painterResource(R.drawable.close), contentDescription = "Quitar canción", modifier = Modifier.size(18.dp)) },
+                    trailingIcon = { Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.remove_song), modifier = Modifier.size(18.dp)) },
                 )
             } ?: nowPlaying?.let { meta ->
                 AssistChip(
                     onClick = { song = meta.toP2PSong() },
-                    label = { Text("Añadir «${meta.title}»", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = { Text(stringResource(R.string.add_song, meta.title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     leadingIcon = { Icon(painterResource(R.drawable.music_note), null, Modifier.size(18.dp)) },
                 )
             }
@@ -545,7 +552,7 @@ fun P2PComposerSheet(onDismiss: () -> Unit, onPosted: () -> Unit, initialSong: P
                 Box {
                     AsyncImage(
                         model = uri,
-                        contentDescription = "Foto elegida",
+                        contentDescription = stringResource(R.string.chosen_photo),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -554,7 +561,7 @@ fun P2PComposerSheet(onDismiss: () -> Unit, onPosted: () -> Unit, initialSong: P
                     )
                     IconButton(onClick = { photo = null }, modifier = Modifier.align(Alignment.TopEnd)) {
                         Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)) {
-                            Icon(painterResource(R.drawable.close), contentDescription = "Quitar foto", modifier = Modifier.padding(6.dp))
+                            Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.remove_photo), modifier = Modifier.padding(6.dp))
                         }
                     }
                 }
@@ -562,7 +569,7 @@ fun P2PComposerSheet(onDismiss: () -> Unit, onPosted: () -> Unit, initialSong: P
             error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
-                    Icon(painterResource(R.drawable.image), contentDescription = "Añadir foto")
+                    Icon(painterResource(R.drawable.image), contentDescription = stringResource(R.string.add_photo))
                 }
                 Spacer(Modifier.weight(1f))
                 Button(
@@ -580,7 +587,7 @@ fun P2PComposerSheet(onDismiss: () -> Unit, onPosted: () -> Unit, initialSong: P
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     if (posting) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
-                    else Text("Publicar")
+                    else Text(stringResource(R.string.publish))
                 }
             }
             Spacer(Modifier.size(8.dp))

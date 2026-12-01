@@ -44,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -469,7 +470,7 @@ internal fun MapSearchResults(
                 ) {
                     CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                     Spacer(Modifier.width(12.dp))
-                    Text("Buscando en toda la música…", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.map_search_all_loading), style = MaterialTheme.typography.bodyLarge)
                 }
             }
         } else if (search.isEmpty) {
@@ -483,7 +484,7 @@ internal fun MapSearchResults(
                     TextButton(onClick = onSearchEverywhere, modifier = Modifier.padding(top = 4.dp)) {
                         Icon(painterResource(R.drawable.search), contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Buscar en toda la música")
+                        Text(stringResource(R.string.map_search_all))
                     }
                 }
             }
@@ -574,7 +575,7 @@ internal fun MapSearchResults(
                             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
                         ) {
                             Text(
-                                "En toda la música",
+                                stringResource(R.string.map_in_all_music),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = scheme.onSurfaceVariant,
                                 modifier = Modifier.weight(1f).semantics { heading() },
@@ -669,7 +670,7 @@ private fun SectionLabel(text: String, onShowOnMap: () -> Unit) {
                 .weight(1f)
                 .semantics { heading() },
         )
-        TextButton(onClick = onShowOnMap) { Text("Ver en el mapa") }
+        TextButton(onClick = onShowOnMap) { Text(stringResource(R.string.map_view_on_map)) }
     }
 }
 

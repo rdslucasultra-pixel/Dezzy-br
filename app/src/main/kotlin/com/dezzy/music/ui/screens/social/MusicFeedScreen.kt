@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -283,7 +284,7 @@ private fun ComposerRow(avatarUrl: String?, enabled: Boolean, onClick: () -> Uni
                 enabled = enabled,
                 contentPadding = PaddingValues(horizontal = 16.dp),
             ) {
-                Text("Publicar", fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.publish), fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -301,7 +302,7 @@ private fun ShareCurrentSongDialog(
     var caption by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Compartir en Comunidad") },
+        title = { Text(stringResource(R.string.share_to_community)) },
         text = {
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -340,7 +341,7 @@ private fun ShareCurrentSongDialog(
         },
         confirmButton = {
             TextButton(enabled = title != null, onClick = { onPublish(caption.trim()) }) {
-                Text("Publicar")
+                Text(stringResource(R.string.publish))
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
@@ -375,7 +376,7 @@ private fun CommentsSheet(post: MusicPost, onDismiss: () -> Unit) {
                     CircularProgressIndicator()
                 }
                 comments.isEmpty() -> Text(
-                    "Sé el primero en comentar.",
+                    stringResource(R.string.first_to_comment),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 16.dp),
                 )

@@ -543,7 +543,7 @@ fun YearInMusicScreen(
                     ) {
                         Icon(painterResource(R.drawable.download), contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Guardar")
+                        Text(stringResource(R.string.save))
                     }
                 } else {
                     Button(
@@ -565,7 +565,7 @@ fun YearInMusicScreen(
                         ),
                         modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                     ) {
-                        Text("Siguiente")
+                        Text(stringResource(R.string.next))
                         Spacer(Modifier.width(8.dp))
                         Icon(painterResource(R.drawable.arrow_forward), contentDescription = null, modifier = Modifier.size(18.dp))
                     }
@@ -1356,7 +1356,7 @@ private fun ShareLabel(isGenerating: Boolean, tint: Color) {
         Icon(painterResource(R.drawable.share), contentDescription = null, modifier = Modifier.size(18.dp))
     }
     Spacer(Modifier.width(8.dp))
-    Text("Compartir")
+    Text(stringResource(R.string.share))
 }
 
 @Composable
@@ -1368,7 +1368,7 @@ private fun InsightYearPickerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Elige un año") },
+        title = { Text(stringResource(R.string.choose_year)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 availableYears.forEach { year ->
@@ -1391,7 +1391,7 @@ private fun InsightYearPickerDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cerrar")
+                Text(stringResource(R.string.close_dialog))
             }
         }
     )

@@ -383,7 +383,7 @@ private fun PlatformImportPickerDialog(
                             TextButton(onClick = { onSelectAll(false) }) { Text(stringResource(R.string.preload_none)) }
                             Spacer(Modifier.weight(1f))
                             Text(
-                                "$chosenCount de $totalItems",
+                                stringResource(R.string.platform_selected_count, chosenCount, totalItems),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -484,7 +484,7 @@ private fun PlatformImportPickerDialog(
                         if (state.includeLiked) {
                             Spacer(Modifier.height(10.dp))
                             Text(
-                                "¿Dónde guardar tus me gusta?",
+                                stringResource(R.string.likes_question_generic),
                                 style = MaterialTheme.typography.labelMedium,
                             )
                             Spacer(Modifier.height(6.dp))
@@ -519,7 +519,7 @@ private fun PlatformImportPickerDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cerrar") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.close_dialog)) }
         },
     )
 }

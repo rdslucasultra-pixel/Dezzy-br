@@ -1117,7 +1117,7 @@ fun AutoPlaylistScreen(
                                 onDismissRequest = { showImportMenu = false }
                             ) {
                                 androidx.compose.material3.DropdownMenuItem(
-                                    text = { Text("Importar música de IA") },
+                                    text = { Text(stringResource(R.string.auto_playlist_ai_import)) },
                                     leadingIcon = {
                                         Icon(
                                             painter = painterResource(R.drawable.cloud_upload),

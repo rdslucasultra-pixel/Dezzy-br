@@ -1127,7 +1127,7 @@ fun AccountsServicesScreen(
     if (showLogoutDialog) {
         AlertDialog(
             onDismissRequest = { showLogoutDialog = false },
-            title = { Text("¿Cerrar sesión de YouTube?") },
+            title = { Text(stringResource(R.string.sign_out_youtube_q)) },
             text = {
                 Text(
                     text = "Tu biblioteca descargada se queda en el dispositivo. Dejarás de sincronizar con YouTube Music.",
@@ -1142,7 +1142,7 @@ fun AccountsServicesScreen(
                         SessionCrypto.getSecurePreferences(context).edit().clear().apply()
                         forgetAccount(context)
                     },
-                ) { Text("Cerrar sesión") }
+                ) { Text(stringResource(R.string.sign_out)) }
             },
             dismissButton = {
                 TextButton(onClick = { showLogoutDialog = false }) {

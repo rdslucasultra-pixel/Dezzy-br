@@ -303,7 +303,7 @@ private fun ChatMessageRow(
                     )
                     if (isMe) {
                         DropdownMenuItem(
-                            text = { Text("Editar mensaje") },
+                            text = { Text(stringResource(R.string.lt_edit_message)) },
                             onClick = {
                                 showMenu = false
                                 onEdit()
@@ -639,7 +639,7 @@ private fun ChatInputArea(
                         Spacer(modifier = Modifier.width(8.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = if (editingMessage != null) "Editar mensaje" else "Responder",
+                                text = if (editingMessage != null) stringResource(R.string.lt_edit_message) else "Responder",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold
@@ -709,7 +709,7 @@ private fun ChatInputArea(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(24.dp)),
-                        placeholder = { Text("Escribe un mensaje...") },
+                        placeholder = { Text(stringResource(R.string.lt_message_hint)) },
                         colors = TextFieldDefaults.colors(
                             focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                             unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),

@@ -59,6 +59,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -599,7 +600,7 @@ private fun WelcomeHero(tiles: List<WelcomeTile>, lyricLabel: String?) {
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(painterResource(R.drawable.favorite), null, tint = WelcomeAccent, modifier = Modifier.size(16.dp))
-            Text("Tus me gusta, siempre", color = WelcomeText, fontSize = 12.sp)
+            Text(stringResource(R.string.welcome_likes_always), color = WelcomeText, fontSize = 12.sp)
         }
     }
 }
@@ -739,7 +740,7 @@ private fun AccountCard(
                         modifier = Modifier.size(19.dp),
                     )
                     Spacer(Modifier.size(8.dp))
-                    Text("Continuar con ${platform.displayName}", maxLines = 1, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.continue_with, platform.displayName), maxLines = 1, fontWeight = FontWeight.Bold)
                 }
             }
         }

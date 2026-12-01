@@ -66,6 +66,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -131,27 +132,27 @@ internal fun NearbyTab(navController: NavController, bottomPadding: PaddingValue
                 P2PEmptyState(
                     R.drawable.bluetooth,
                     "Activa el radar",
-                    "Dezzy usa Bluetooth para encontrar a quien escucha música a unos metros. No se comparte tu ubicación.",
+                    stringResource(R.string.nearby_bt_explainer),
                     Modifier.fillMaxWidth(),
-                ) { Button(onClick = { permissionLauncher.launch(P2PNearby.requiredPermissions()) }) { Text("Permitir Bluetooth") } }
+                ) { Button(onClick = { permissionLauncher.launch(P2PNearby.requiredPermissions()) }) { Text(stringResource(R.string.allow_bluetooth)) } }
             }
 
             P2PNearby.Status.BLUETOOTH_OFF -> item(key = "off") {
                 P2PEmptyState(
                     R.drawable.bluetooth,
-                    "El Bluetooth está apagado",
+                    stringResource(R.string.nearby_bt_off),
                     "Enciéndelo para ver quién está cerca.",
                     Modifier.fillMaxWidth(),
                 ) {
                     Button(onClick = {
                         runCatching { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                    }) { Text("Abrir ajustes de Bluetooth") }
-                    FilledTonalButton(onClick = { restartKey++ }) { Text("Reintentar") }
+                    }) { Text(stringResource(R.string.open_bluetooth_settings)) }
+                    FilledTonalButton(onClick = { restartKey++ }) { Text(stringResource(R.string.retry)) }
                 }
             }
 
             P2PNearby.Status.UNSUPPORTED -> item(key = "unsupported") {
-                P2PEmptyState(R.drawable.bluetooth, "Sin Bluetooth", "Este dispositivo no permite el radar cercano.", Modifier.fillMaxWidth())
+                P2PEmptyState(R.drawable.bluetooth, stringResource(R.string.nearby_no_bt), stringResource(R.string.nearby_no_radar), Modifier.fillMaxWidth())
             }
 
             else -> {
@@ -198,9 +199,9 @@ internal fun NearbyTab(navController: NavController, bottomPadding: PaddingValue
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Que me vean cerca", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.visible_nearby), style = MaterialTheme.typography.bodyLarge)
                     Text(
-                        "Sólo se anuncia tu ID público mientras esta pestaña está abierta. Nunca tu ubicación.",
+                        stringResource(R.string.p2p_nearby_privacy),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -353,15 +354,15 @@ private fun NearbyRow(
         }
         val song = listening?.song
         when {
-            song != null -> FilledTonalButton(onClick = { onPlay(song) }) { Text("Escuchar") }
+            song != null -> FilledTonalButton(onClick = { onPlay(song) }) { Text(stringResource(R.string.listen)) }
             !isFollowing -> IconButton(onClick = onFollow) {
-                Icon(painterResource(R.drawable.person_add), contentDescription = "Seguir a ${user.displayName}")
+                Icon(painterResource(R.drawable.person_add), contentDescription = stringResource(R.string.follow_user, user.displayName))
             }
             else -> Box(
                 Modifier
                     .clip(RoundedCornerShape(50))
                     .padding(8.dp),
-            ) { Icon(painterResource(R.drawable.check), contentDescription = "Ya la sigues", tint = scheme.primary) }
+            ) { Icon(painterResource(R.drawable.check), contentDescription = stringResource(R.string.already_follow), tint = scheme.primary) }
         }
     }
 }
@@ -411,7 +412,7 @@ private fun NearbyPersonSheet(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                if (user.isPrivate) "Cuenta privada · está cerca de ti" else "Está cerca de ti",
+                stringResource(if (user.isPrivate) R.string.nearby_private_near else R.string.nearby_near),
                 style = MaterialTheme.typography.bodyMedium,
                 color = scheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -437,11 +438,11 @@ private fun NearbyPersonSheet(
                     ) {
                         Icon(painterResource(R.drawable.graphic_eq), null, tint = scheme.primary)
                         Column(Modifier.weight(1f)) {
-                            Text("Escuchando ahora", style = MaterialTheme.typography.labelMedium, color = scheme.primary)
+                            Text(stringResource(R.string.listening_now), style = MaterialTheme.typography.labelMedium, color = scheme.primary)
                             Text(nowText, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
                         if (song != null) {
-                            FilledTonalButton(onClick = { onPlay(song) }) { Text("Escuchar") }
+                            FilledTonalButton(onClick = { onPlay(song) }) { Text(stringResource(R.string.listen)) }
                         }
                     }
                 }
@@ -477,37 +478,37 @@ private fun NearbyPersonSheet(
                 }
 
                 FollowState.REQUESTED -> OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
-                    Text("Solicitud enviada · esperando respuesta")
+                    Text(stringResource(R.string.request_sent))
                 }
 
                 FollowState.FOLLOWING -> OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
                     Icon(painterResource(R.drawable.check), null, Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text("Ya está en tus amigos")
+                    Text(stringResource(R.string.already_friends))
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 FilledTonalButton(onClick = onChat, modifier = Modifier.weight(1f)) {
                     Icon(painterResource(R.drawable.nav_messages_outlined), null, Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text("Escribir")
+                    Text(stringResource(R.string.write))
                 }
                 OutlinedButton(onClick = onProfile, modifier = Modifier.weight(1f)) {
                     Icon(painterResource(R.drawable.person), null, Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text("Ver perfil")
+                    Text(stringResource(R.string.view_profile))
                 }
             }
             if (failed) {
                 Text(
-                    "No hay conexión con los relés. Inténtalo de nuevo.",
+                    stringResource(R.string.p2p_relay_offline),
                     style = MaterialTheme.typography.bodySmall,
                     color = scheme.error,
                     textAlign = TextAlign.Center,
                 )
             }
             Text(
-                "Los mensajes van cifrados de extremo a extremo.",
+                stringResource(R.string.p2p_e2e_short),
                 style = MaterialTheme.typography.bodySmall,
                 color = scheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

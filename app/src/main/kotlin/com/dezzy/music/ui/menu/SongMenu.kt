@@ -357,7 +357,7 @@ fun SongMenu(
                 OutlinedTextField(
                     value = commentText,
                     onValueChange = { commentText = it },
-                    placeholder = { Text("Escribe tu comentario") },
+                    placeholder = { Text(stringResource(R.string.comment_hint)) },
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = 4,
                 )
@@ -385,7 +385,7 @@ fun SongMenu(
                         }
                         onDismiss()
                     },
-                ) { Text("Publicar") }
+                ) { Text(stringResource(R.string.publish)) }
             },
             dismissButton = {
                 TextButton(onClick = { showCommentDialog = false }) { Text("Cancelar") }

@@ -63,6 +63,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -175,11 +176,11 @@ private fun SocialHubContent(navController: NavController, initialTab: SocialTab
             SocialTab.FRIENDS -> ExtendedFloatingActionButton(
                 onClick = { showAddFriend = true },
                 icon = { Icon(painterResource(R.drawable.person_add), null) },
-                text = { Text("Añadir amigo") },
+                text = { Text(stringResource(R.string.add_friend_title)) },
                 modifier = fabModifier,
             )
             SocialTab.COMMUNITY -> FloatingActionButton(onClick = { showComposer = true }, modifier = fabModifier) {
-                Icon(painterResource(R.drawable.edit), contentDescription = "Publicar")
+                Icon(painterResource(R.drawable.edit), contentDescription = stringResource(R.string.publish))
             }
             SocialTab.NEARBY, SocialTab.MAP -> Unit
         }
@@ -314,7 +315,7 @@ private fun FriendsTab(navController: NavController, bottomPadding: PaddingValue
                     "Añade a tus amigos con tu enlace o encuéntralos cerca. Los mensajes se cifran en tu teléfono.",
                     Modifier.fillMaxWidth(),
                 ) {
-                    FilledTonalButton(onClick = onAddFriend) { Text("Añadir amigo") }
+                    FilledTonalButton(onClick = onAddFriend) { Text(stringResource(R.string.add_friend_title)) }
                 }
             }
 
@@ -491,7 +492,7 @@ private fun CommunityTab(navController: NavController, bottomPadding: PaddingVal
                                 .background(MaterialTheme.colorScheme.primary)
                                 .padding(horizontal = 14.dp, vertical = 8.dp),
                         ) {
-                            Text("Publicar", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimary)
+                            Text(stringResource(R.string.publish), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimary)
                         }
                     }
                 }
@@ -521,7 +522,7 @@ private fun CommunityTab(navController: NavController, bottomPadding: PaddingVal
                             "Todavía no hay publicaciones",
                             "Sé la primera persona en compartir lo que escucha.",
                             Modifier.fillMaxWidth(),
-                        ) { FilledTonalButton(onClick = onCompose) { Text("Publicar") } }
+                        ) { FilledTonalButton(onClick = onCompose) { Text(stringResource(R.string.publish)) } }
                     }
                 }
 

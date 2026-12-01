@@ -238,7 +238,7 @@ fun ChartsScreen(
                         } else if (catalog.songs.isEmpty() && catalog.query.length >= 2) {
                             item(key = "rk_empty") {
                                 Text(
-                                    "No encontré canciones para «${catalog.query}».",
+                                    stringResource(R.string.charts_no_results, catalog.query),
                                     style = MaterialTheme.typography.bodyLarge,
                                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
                                 )

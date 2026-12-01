@@ -82,6 +82,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -549,7 +550,7 @@ private fun HelixCard(
                 Button(onClick = onPlayMix, enabled = hasSongs) {
                     Icon(painterResource(R.drawable.play), contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Reproducir mezcla")
+                    Text(stringResource(R.string.song_dna_play_mix))
                 }
                 OutlinedButton(
                     onClick = onSave,
@@ -560,7 +561,7 @@ private fun HelixCard(
                 ) {
                     Icon(painterResource(R.drawable.playlist_add), contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Guardar")
+                    Text(stringResource(R.string.save))
                 }
             }
         }

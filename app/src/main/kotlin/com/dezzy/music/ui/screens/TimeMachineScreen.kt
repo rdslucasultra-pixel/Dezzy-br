@@ -79,6 +79,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -263,7 +264,7 @@ fun TimeMachineScreen(
             TopAppBar(
                 title = {
                     if (activeYear == null || activeEra == null) {
-                        Text("Máquina del tiempo")
+                        Text(stringResource(R.string.time_machine_title))
                     } else {
                         Column {
                             Text(activeYear.toString())
@@ -360,7 +361,7 @@ fun TimeMachineScreen(
                                 .semantics { heading() },
                         )
                         TextButton(onClick = { saveTrip(year) }, enabled = songs.isNotEmpty()) {
-                            Text("Guardar lista")
+                            Text(stringResource(R.string.save_list))
                         }
                     }
                 }

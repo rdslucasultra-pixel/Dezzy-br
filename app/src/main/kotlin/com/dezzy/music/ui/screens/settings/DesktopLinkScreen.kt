@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -206,7 +207,7 @@ fun DesktopLinkScreen(navController: NavController) {
                         input = value.uppercase().filter { it.isLetterOrDigit() || it == '-' }.take(9)
                         inputError = null
                     },
-                    label = { Text("O escribe el código") },
+                    label = { Text(stringResource(R.string.desktop_or_code)) },
                     placeholder = { Text("XXXX-XXXX") },
                     singleLine = true,
                     enabled = canSend,
@@ -228,7 +229,7 @@ fun DesktopLinkScreen(navController: NavController) {
                     enabled = canSend && input.isNotBlank(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 ) {
-                    Text("Vincular con el código")
+                    Text(stringResource(R.string.desktop_link_code))
                 }
 
                 when (state) {
@@ -349,7 +350,7 @@ private fun DoneCard(onAnother: () -> Unit) {
                 )
             }
             Text(
-                "Tu biblioteca ya está en Dezzy para ordenador.",
+                stringResource(R.string.desktop_library_ready),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.padding(top = 8.dp),
