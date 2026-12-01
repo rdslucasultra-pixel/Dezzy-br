@@ -149,12 +149,12 @@ fun SpotifySettings(
         )
 
         PreferenceGroupTitle(
-            title = "Opciones",
+            title = stringResource(R.string.options),
         )
 
         SwitchPreference(
-            title = { Text("Habilitar Spotify") },
-            description = "Sincroniza tus gustos y recomendaciones",
+            title = { Text(stringResource(R.string.spotify_enable)) },
+            description = stringResource(R.string.sync_tastes),
             checked = enableSpotify,
             onCheckedChange = onEnableSpotifyChange,
             isEnabled = isLoggedIn,
@@ -175,23 +175,23 @@ fun SpotifySettings(
             )
 
             SwitchPreference(
-                title = { Text("Usar para búsquedas") },
-                description = "Habilitar búsqueda mediante la base de datos de Spotify",
+                title = { Text(stringResource(R.string.use_for_search)) },
+                description = stringResource(R.string.search_db),
                 checked = useSpotifySearch,
                 onCheckedChange = onUseSpotifySearchChange,
             )
 
             SwitchPreference(
-                title = { Text("Usar para la pantalla de inicio") },
-                description = "Mostrar recomendaciones basadas en Spotify",
+                title = { Text(stringResource(R.string.use_for_home)) },
+                description = stringResource(R.string.home_recommendations),
                 checked = useSpotifyHome,
                 onCheckedChange = onUseSpotifyHomeChange,
             )
 
             if (useSpotifyHome) {
                 SwitchPreference(
-                    title = { Text("Exclusivo de inicio") },
-                    description = "Mostrar solo recomendaciones de Spotify",
+                    title = { Text(stringResource(R.string.home_only)) },
+                    description = stringResource(R.string.home_only_desc),
                     checked = spotifyHomeOnly,
                     onCheckedChange = onSpotifyHomeOnlyChange,
                 )
@@ -209,8 +209,8 @@ fun SpotifySettings(
             val isSyncing by SpotifyLikeSyncState.isSyncing.collectAsState()
 
             SwitchPreference(
-                title = { Text("Sincronizar Me Gusta") },
-                description = "Sincronizar tus pistas favoritas de Spotify automáticamente",
+                title = { Text(stringResource(R.string.sync_likes)) },
+                description = stringResource(R.string.sync_likes_desc),
                 checked = syncLikes,
                 onCheckedChange = { enabled ->
                     onSyncLikesChange(enabled)
@@ -261,12 +261,12 @@ fun SpotifySettings(
             }
 
             PreferenceGroupTitle(
-                title = "Precargar canciones",
+                title = stringResource(R.string.preload_songs),
             )
 
             PreferenceEntry(
-                title = { Text("Precargar canciones") },
-                description = "Precarga en caché tus pistas de Spotify en la base de datos",
+                title = { Text(stringResource(R.string.preload_songs)) },
+                description = stringResource(R.string.preload_songs_desc),
                 icon = {
                     Icon(
                         painterResource(R.drawable.ic_brand_spotify),
@@ -277,13 +277,13 @@ fun SpotifySettings(
                     OutlinedButton(
                         onClick = { navController.navigate("settings/spotify/preload") },
                     ) {
-                        Text("Iniciar precarga")
+                        Text(stringResource(R.string.start_preload))
                     }
                 },
             )
 
             PreferenceGroupTitle(
-                title = "Información",
+                title = stringResource(R.string.information),
             )
 
             PreferenceEntry(
@@ -307,7 +307,7 @@ fun SpotifySettings(
     }
 
     TopAppBar(
-        title = { Text("Integración de Spotify") },
+        title = { Text(stringResource(R.string.spotify_integration)) },
         colors = if (isCustomStyledTheme()) {
             TopAppBarDefaults.topAppBarColors(
                 containerColor = Color.Transparent,

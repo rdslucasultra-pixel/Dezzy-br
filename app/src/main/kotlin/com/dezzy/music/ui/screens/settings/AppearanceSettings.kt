@@ -605,7 +605,7 @@ fun AppearanceSettings(
         }
 
         PreferenceEntry(
-            title = { Text("Icono de la app") },
+            title = { Text(stringResource(R.string.app_icon_title)) },
             description = "Forma y colores del icono, en la app y en el launcher",
             icon = {
                 com.dezzy.music.appicon.DezzyAppIcon(
@@ -617,7 +617,7 @@ fun AppearanceSettings(
         )
 
         // Visualizador (boceto B «Carrusel»): se elige aquí con su vista previa animada.
-        PreferenceGroupTitle(title = "Visualizador")
+        PreferenceGroupTitle(title = stringResource(R.string.visualizer_title))
         com.dezzy.music.ui.player.VisualizerCarousel(
             selected = com.dezzy.music.ui.player.VisualizerStyle.entries
                 .firstOrNull { it.name == visualizerStyleName }
@@ -626,8 +626,8 @@ fun AppearanceSettings(
             modifier = Modifier.padding(bottom = 12.dp),
         )
         SwitchPreference(
-            title = { Text("Deslizar para cambiar") },
-            description = "En la pantalla del visualizador",
+            title = { Text(stringResource(R.string.visualizer_swipe)) },
+            description = stringResource(R.string.visualizer_swipe_desc),
             icon = { Icon(painterResource(R.drawable.swipe), null) },
             checked = visualizerSwipe,
             onCheckedChange = onVisualizerSwipeChange,
@@ -682,7 +682,7 @@ fun AppearanceSettings(
                         "SF_PRO" -> "SF Pro Display (Premium)"
                         "SERIF" -> "Serif"
                         "MONOSPACE" -> "Monospace"
-                        "SYSTEM" -> "Sistema"
+                        "SYSTEM" -> stringResource(R.string.visualizer_system)
                         "MATERIAL3" -> "Material 3"
                         "INTER" -> "Inter"
                         "ROBOTO" -> "Roboto"
@@ -814,8 +814,8 @@ fun AppearanceSettings(
         )
 
         SwitchPreference(
-            title = { Text("Dock inteligente") },
-            description = "Integra el mini reproductor en la barra de navegación y se contrae al deslizar",
+            title = { Text(stringResource(R.string.smart_dock)) },
+            description = stringResource(R.string.smart_dock_desc),
             icon = { Icon(painterResource(R.drawable.nav_bar), null) },
             checked = useUnifiedDock,
             onCheckedChange = onUseUnifiedDockChange,
@@ -1125,7 +1125,7 @@ fun AppearanceSettings(
         )
 
         SwitchPreference(
-            title = { Text("Lyrics V2 (Experimental)") },
+            title = { Text(stringResource(R.string.lyrics_v2_title)) },
             description = "Use the new fluid word-synced lyrics engine",
             icon = { Icon(painterResource(R.drawable.lyrics), null) },
             checked = useLyricsV2,
@@ -1170,7 +1170,7 @@ fun AppearanceSettings(
         )
 
         EnumListPreference(
-            title = { Text("Lyrics Animation Style") },
+            title = { Text(stringResource(R.string.lyrics_animation_style)) },
             icon = { Icon(painterResource(R.drawable.lyrics), null) },
             selectedValue = lyricsAnimation,
             onValueSelected = onLyricsAnimationChange,
@@ -1367,21 +1367,21 @@ fun AppearanceSettings(
         )
 
         EditTextPreference(
-            title = { Text("Nombre del DJ") },
+            title = { Text(stringResource(R.string.dj_settings_name)) },
             icon = { Icon(painterResource(R.drawable.person), null) },
             value = djName,
             onValueChange = onDjNameChange
         )
 
         EditTextPreference(
-            title = { Text("Tu Nombre (Usuario)") },
+            title = { Text(stringResource(R.string.user_name)) },
             icon = { Icon(painterResource(R.drawable.person), null) },
             value = username,
             onValueChange = onUsernameChange
         )
 
         ListPreference(
-            title = { Text("Idioma del DJ") },
+            title = { Text(stringResource(R.string.dj_settings_language)) },
             icon = { Icon(painterResource(R.drawable.language), null) },
             selectedValue = djLanguage,
             values = listOf("auto", "es", "en"),
@@ -1432,8 +1432,8 @@ fun AppearanceSettings(
 
 
         PreferenceEntry(
-            title = { Text("Always On Display") },
-            description = "Estilos, formas y opciones de personalización",
+            title = { Text(stringResource(R.string.aod_screen_title)) },
+            description = stringResource(R.string.aod_desc),
             icon = { Icon(painterResource(R.drawable.dark_mode), null) },
             onClick = { navController.navigate("settings/appearance/always_on_display") }
         )
@@ -1839,9 +1839,9 @@ private fun WallpaperPreviewCard(
         ) {
             Text(
                 text = if (isLandscape) {
-                    if (horizontalSet) "Horizontal: imagen puesta" else "Horizontal: sin imagen"
+                    stringResource(if (horizontalSet) R.string.wallpaper_image_set_h else R.string.wallpaper_image_none_h)
                 } else {
-                    if (verticalSet) "Vertical: imagen puesta" else "Vertical: sin imagen"
+                    stringResource(if (verticalSet) R.string.wallpaper_image_set_v else R.string.wallpaper_image_none_v)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
@@ -1850,7 +1850,7 @@ private fun WallpaperPreviewCard(
                 TextButton(onClick = {
                     if (isLandscape) onClearHorizontal() else onClearVertical()
                 }) {
-                    Text("Quitar")
+                    Text(stringResource(R.string.remove))
                 }
             }
         }
@@ -1921,16 +1921,16 @@ private fun VideoWallpaperPreviewCard(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = if (selectedUri.isNotEmpty()) {
-                        if (isLandscape) "Video horizontal puesto" else "Video vertical puesto"
+                        stringResource(if (isLandscape) R.string.wallpaper_video_h_set else R.string.wallpaper_video_v_set)
                     } else {
-                        "Elige un video para tu fondo"
+                        stringResource(R.string.choose_background_video)
                     },
                     color = Color.White,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
-                    text = if (isLandscape) "Horizontal" else "Vertical",
+                    text = if (isLandscape) stringResource(R.string.orientation_horizontal) else stringResource(R.string.orientation_vertical),
                     color = Color.White.copy(alpha = 0.6f),
                     fontSize = 12.sp,
                 )
@@ -1959,9 +1959,9 @@ private fun VideoWallpaperPreviewCard(
         ) {
             Text(
                 text = if (isLandscape) {
-                    if (horizontalSet) "Horizontal: video puesto" else "Horizontal: sin video"
+                    stringResource(if (horizontalSet) R.string.wallpaper_video_set_h else R.string.wallpaper_video_none_h)
                 } else {
-                    if (verticalSet) "Vertical: video puesto" else "Vertical: sin video"
+                    stringResource(if (verticalSet) R.string.wallpaper_video_set_v else R.string.wallpaper_video_none_v)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
@@ -1970,7 +1970,7 @@ private fun VideoWallpaperPreviewCard(
                 TextButton(onClick = {
                     if (isLandscape) onClearHorizontal() else onClearVertical()
                 }) {
-                    Text("Quitar")
+                    Text(stringResource(R.string.remove))
                 }
             }
         }
@@ -2032,7 +2032,7 @@ private fun WallpaperDualButton(
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    text = "Vertical",
+                    text = stringResource(R.string.orientation_vertical),
                     color = if (verticalSelected) Color.White
                     else MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.SemiBold,
@@ -2042,7 +2042,7 @@ private fun WallpaperDualButton(
                     Spacer(Modifier.width(6.dp))
                     Icon(
                         painter = painterResource(R.drawable.check),
-                        contentDescription = "Puesta",
+                        contentDescription = stringResource(R.string.wallpaper_set),
                         tint = if (verticalSelected) Color.White
                         else MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(16.dp),
@@ -2077,7 +2077,7 @@ private fun WallpaperDualButton(
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    text = "Horizontal",
+                    text = stringResource(R.string.orientation_horizontal),
                     color = if (horizontalSelected) Color.White
                     else MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.SemiBold,
@@ -2087,7 +2087,7 @@ private fun WallpaperDualButton(
                     Spacer(Modifier.width(6.dp))
                     Icon(
                         painter = painterResource(R.drawable.check),
-                        contentDescription = "Puesta",
+                        contentDescription = stringResource(R.string.wallpaper_set),
                         tint = if (horizontalSelected) Color.White
                         else MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(16.dp),
@@ -2150,7 +2150,7 @@ private fun HomeWallpaperPreview(
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        text = "Elige una imagen para ver tu home",
+                        text = stringResource(R.string.wallpaper_choose_image),
                         color = Color.White.copy(alpha = 0.7f),
                         fontSize = 13.sp,
                     )
@@ -2276,7 +2276,7 @@ private fun HomeWallpaperPreview(
         }
 
         Text(
-            text = if (isLandscape) "Horizontal" else "Vertical",
+            text = if (isLandscape) stringResource(R.string.orientation_horizontal) else stringResource(R.string.orientation_vertical),
             color = Color.White,
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,

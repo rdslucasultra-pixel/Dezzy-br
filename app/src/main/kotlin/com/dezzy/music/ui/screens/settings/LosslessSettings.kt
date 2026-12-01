@@ -24,6 +24,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.dezzy.music.LocalPlayerAwareWindowInsets
@@ -79,26 +80,26 @@ fun LosslessSettings(
             Modifier.windowInsetsPadding(LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Top)),
         )
 
-        PreferenceGroupTitle(title = "General")
+        PreferenceGroupTitle(title = stringResource(R.string.lossless_general))
 
         SwitchPreference(
-            title = { Text("Habilitar descargas lossless") },
-            description = "Buscar y descargar pistas en FLAC/Opus como archivos locales",
+            title = { Text(stringResource(R.string.lossless_enable)) },
+            description = stringResource(R.string.lossless_enable_desc),
             checked = enabled,
             onCheckedChange = onEnabledChange,
         )
 
         PreferenceEntry(
-            title = { Text("Buscar y descargar") },
-            description = "Abre el buscador de canciones",
+            title = { Text(stringResource(R.string.lossless_search)) },
+            description = stringResource(R.string.lossless_search_desc),
             icon = { Icon(painterResource(R.drawable.search), null) },
             onClick = { navController.navigate("lossless") },
             isEnabled = enabled,
         )
 
         PreferenceEntry(
-            title = { Text("Cola de descargas") },
-            description = "Ver el progreso y limpiar terminadas",
+            title = { Text(stringResource(R.string.download_queue)) },
+            description = stringResource(R.string.lossless_view_progress),
             icon = { Icon(painterResource(R.drawable.downloading), null) },
             onClick = { navController.navigate("lossless/downloads") },
             isEnabled = enabled,
@@ -107,7 +108,7 @@ fun LosslessSettings(
         PreferenceGroupTitle(title = "Resolver")
 
         EditTextPreference(
-            title = { Text("URL del resolver") },
+            title = { Text(stringResource(R.string.lossless_resolver_url)) },
             icon = { Icon(painterResource(R.drawable.link), null) },
             value = resolverUrl,
             onValueChange = onResolverUrlChange,
@@ -115,15 +116,15 @@ fun LosslessSettings(
         )
 
         SwitchPreference(
-            title = { Text("Solo por Wi-Fi") },
-            description = "No descargar con datos móviles",
+            title = { Text(stringResource(R.string.lossless_wifi_only)) },
+            description = stringResource(R.string.lossless_wifi_only_desc),
             checked = wifiOnly,
             onCheckedChange = onWifiOnlyChange,
         )
 
         SwitchPreference(
-            title = { Text("Copiar a Música/Dezzy") },
-            description = "Guarda también una copia en la carpeta pública, visible en otras apps",
+            title = { Text(stringResource(R.string.lossless_copy_public)) },
+            description = stringResource(R.string.lossless_copy_public_desc),
             checked = exportToPublic,
             onCheckedChange = onExportToPublicChange,
         )
@@ -134,11 +135,11 @@ fun LosslessSettings(
                 "enlace directo del archivo lossless. La búsqueda funciona sin resolver.",
         )
 
-        PreferenceGroupTitle(title = "Extensiones")
+        PreferenceGroupTitle(title = stringResource(R.string.lossless_extensions))
 
         if (isLoadingExtensions && extensions.isEmpty()) {
             PreferenceEntry(
-                title = { Text("Cargando extensiones…") },
+                title = { Text(stringResource(R.string.lossless_loading_extensions)) },
                 description = null,
                 icon = { Icon(painterResource(R.drawable.sync), null) },
             )
@@ -161,7 +162,7 @@ fun LosslessSettings(
     }
 
     TopAppBar(
-        title = { Text("Descarga lossless") },
+        title = { Text(stringResource(R.string.lossless_title)) },
         navigationIcon = {
             IconButton(
                 onClick = navController::navigateUp,

@@ -43,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -73,7 +74,7 @@ fun SpotifyPreloadScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text("Precargar canciones de Spotify") },
+            title = { Text(stringResource(R.string.preload_title)) },
             navigationIcon = {
                 IconButton(
                     onClick = navController::navigateUp,
@@ -142,7 +143,7 @@ fun SpotifyPreloadScreen(
                         }
                         Spacer(Modifier.height(24.dp))
                         Button(onClick = { viewModel.loadPlaylists() }) {
-                            Text("Elegir qué precargar")
+                            Text(stringResource(R.string.preload_choose))
                         }
                     }
 
@@ -151,17 +152,17 @@ fun SpotifyPreloadScreen(
                     is SpotifyPreloadState.FetchingPlaylists -> {
                         CircularProgressIndicator()
                         Spacer(Modifier.height(16.dp))
-                        Text("Buscando tus playlists y canciones…")
+                        Text(stringResource(R.string.preload_searching))
                         Spacer(Modifier.height(24.dp))
-                        OutlinedButton(onClick = { viewModel.cancel() }) { Text("Cancelar") }
+                        OutlinedButton(onClick = { viewModel.cancel() }) { Text(stringResource(R.string.cancel)) }
                     }
 
                     is SpotifyPreloadState.Counting -> {
                         CircularProgressIndicator()
                         Spacer(Modifier.height(16.dp))
-                        Text("${s.total} canciones encontradas, preparando…")
+                        Text(stringResource(R.string.preload_found, s.total))
                         Spacer(Modifier.height(24.dp))
-                        OutlinedButton(onClick = { viewModel.cancel() }) { Text("Cancelar") }
+                        OutlinedButton(onClick = { viewModel.cancel() }) { Text(stringResource(R.string.cancel)) }
                     }
 
                     is SpotifyPreloadState.Converting -> {
@@ -173,7 +174,7 @@ fun SpotifyPreloadScreen(
                                 .height(6.dp),
                         )
                         Spacer(Modifier.height(16.dp))
-                        Text("${s.current} / ${s.total} canciones")
+                        Text(stringResource(R.string.preload_progress, s.current, s.total))
                         Spacer(Modifier.height(8.dp))
                         Text(
                             "Puedes salir de esta pantalla: la precarga sigue en " +
@@ -183,7 +184,7 @@ fun SpotifyPreloadScreen(
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                         )
                         Spacer(Modifier.height(24.dp))
-                        OutlinedButton(onClick = { viewModel.cancel() }) { Text("Cancelar") }
+                        OutlinedButton(onClick = { viewModel.cancel() }) { Text(stringResource(R.string.cancel)) }
                     }
 
                     is SpotifyPreloadState.Completed -> {
@@ -194,15 +195,15 @@ fun SpotifyPreloadScreen(
                             modifier = Modifier.size(48.dp),
                         )
                         Spacer(Modifier.height(16.dp))
-                        Text("Precarga completada")
+                        Text(stringResource(R.string.preload_done))
                         Spacer(Modifier.height(24.dp))
-                        OutlinedButton(onClick = { viewModel.resetToIdle() }) { Text("Volver a empezar") }
+                        OutlinedButton(onClick = { viewModel.resetToIdle() }) { Text(stringResource(R.string.preload_restart)) }
                     }
 
                     is SpotifyPreloadState.Cancelled -> {
-                        Text("Precarga cancelada")
+                        Text(stringResource(R.string.preload_cancelled))
                         Spacer(Modifier.height(24.dp))
-                        Button(onClick = { viewModel.resetToIdle() }) { Text("Reintentar") }
+                        Button(onClick = { viewModel.resetToIdle() }) { Text(stringResource(R.string.retry)) }
                     }
 
                     is SpotifyPreloadState.Error -> {
@@ -212,7 +213,7 @@ fun SpotifyPreloadScreen(
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                         )
                         Spacer(Modifier.height(24.dp))
-                        Button(onClick = { viewModel.resetToIdle() }) { Text("Reintentar") }
+                        Button(onClick = { viewModel.resetToIdle() }) { Text(stringResource(R.string.retry)) }
                     }
                 }
             }
@@ -253,7 +254,7 @@ private fun PlaylistSelectionContent(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(6.dp))
-                Text("Todo")
+                Text(stringResource(R.string.preload_all))
             }
             TextButton(onClick = { viewModel.selectNone() }) {
                 Icon(
@@ -262,7 +263,7 @@ private fun PlaylistSelectionContent(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(6.dp))
-                Text("Nada")
+                Text(stringResource(R.string.preload_none))
             }
             Spacer(Modifier.weight(1f))
             Text(
@@ -380,14 +381,14 @@ private fun PlaylistSelectionContent(
                     FilterChip(
                         selected = likedAsPlaylist,
                         onClick = { onLikedAsPlaylistChange(true) },
-                        label = { Text("Solo playlist \"Me gusta de Spotify\"") },
+                        label = { Text(stringResource(R.string.preload_only_spotify_likes)) },
                         modifier = Modifier.weight(1f),
                     )
                     Spacer(Modifier.width(8.dp))
                     FilterChip(
                         selected = !likedAsPlaylist,
                         onClick = { onLikedAsPlaylistChange(false) },
-                        label = { Text("También en Me gusta de la app") },
+                        label = { Text(stringResource(R.string.preload_also_app_likes)) },
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -407,7 +408,7 @@ private fun PlaylistSelectionContent(
                     onClick = { viewModel.resetToIdle() },
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("Cancelar")
+                    Text(stringResource(R.string.cancel))
                 }
                 Spacer(Modifier.width(12.dp))
                 Button(

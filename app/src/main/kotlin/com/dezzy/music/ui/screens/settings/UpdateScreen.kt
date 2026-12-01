@@ -461,13 +461,13 @@ fun UpdateScreen(
                         )
                     ) {
                         Column(Modifier.padding(16.dp)) {
-                            Text("Canal Estable oficial", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.update_stable_channel), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.height(6.dp))
                             Text(
                                 if (hasNewerStable) {
-                                    "Nueva versión estable Dezzy $targetVer disponible lista para descargar e instalar dentro de la app."
+                                    stringResource(R.string.update_stable_new, targetVer)
                                 } else {
-                                    "Estás en la última compilación estable ($targetVer). Puedes volver a descargar e instalar este APK si lo necesitas."
+                                    stringResource(R.string.update_stable_current, targetVer)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -492,7 +492,7 @@ fun UpdateScreen(
                             ) {
                                 Icon(painterResource(R.drawable.download), null, Modifier.size(18.dp))
                                 Spacer(Modifier.width(8.dp))
-                                Text(if (hasNewerStable) "Descargar e instalar v$targetVer" else "Reinstalar APK estable (v$targetVer)")
+                                Text(stringResource(if (hasNewerStable) R.string.update_download_install else R.string.update_reinstall, targetVer))
                             }
                         }
                     }
@@ -510,10 +510,10 @@ fun UpdateScreen(
                         )
                     ) {
                         Column(Modifier.padding(16.dp)) {
-                            Text("Nightly Builds", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.update_nightly), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.height(6.dp))
                             Text(
-                                "Latest features and fixes from the development branch. May contain experimental features and occasional bugs",
+                                stringResource(R.string.update_nightly_desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -530,7 +530,7 @@ fun UpdateScreen(
                                 },
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                Text("Install")
+                                Text(stringResource(R.string.update_install))
                             }
                         }
                     }
@@ -621,20 +621,20 @@ private fun UpdateCheckButton(
                     UpdateCheckState.Loading -> {
                         CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
                         Spacer(Modifier.width(8.dp))
-                        Text("Comprobando…")
+                        Text(stringResource(R.string.update_checking))
                     }
                     UpdateCheckState.UpToDate -> {
                         Icon(painterResource(R.drawable.done), null, Modifier.size(16.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Al día")
+                        Text(stringResource(R.string.update_up_to_date))
                     }
                     is UpdateCheckState.UpdateAvailable -> {
                         Icon(painterResource(R.drawable.update), null, Modifier.size(16.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Ver actualización (${s.info.versionName})")
+                        Text(stringResource(R.string.update_view_update, s.info.versionName))
                     }
                     is UpdateCheckState.Error -> {
-                        Text("Reintentar")
+                        Text(stringResource(R.string.retry))
                     }
                     else -> {
                         Icon(painterResource(R.drawable.update), null, Modifier.size(16.dp))
@@ -659,22 +659,22 @@ private fun UpdateAvailableDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(painterResource(R.drawable.update), null, tint = MaterialTheme.colorScheme.primary) },
-        title = { Text("Nueva versión disponible") },
+        title = { Text(stringResource(R.string.update_new_version)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     Column {
-                        Text("Instalada", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.update_installed), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(BuildConfig.VERSION_NAME, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                     }
                     Column {
-                        Text("Disponible", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.update_available), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(info.versionName, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                     }
                 }
                 if (!info.releaseNotes.isNullOrBlank()) {
                     HorizontalDivider()
-                    Text("Novedades", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.update_whats_new), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                     val notes = info.releaseNotes.let { if (it.length > 300) it.take(300) + "…" else it }
                     Text(
                         text = notes,
@@ -689,13 +689,13 @@ private fun UpdateAvailableDialog(
             Button(onClick = onDownload) {
                 Icon(painterResource(R.drawable.download), null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Descargar APK")
+                Text(stringResource(R.string.update_download_apk))
             }
         },
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = onViewRelease) { Text("Ver release") }
-                TextButton(onClick = onDismiss)    { Text("Ahora no") }
+                TextButton(onClick = onViewRelease) { Text(stringResource(R.string.update_view_release)) }
+                TextButton(onClick = onDismiss)    { Text(stringResource(R.string.update_not_now)) }
             }
         }
     )
@@ -714,18 +714,18 @@ private fun BuildChannelInfoDialog(
         title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                Text("Dezzy provides two download channels for builds:", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.update_channel_intro), style = MaterialTheme.typography.bodyMedium)
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("• Stable builds", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    Text("Distributed via official GitHub Releases.", style = MaterialTheme.typography.bodySmall)
-                    Text("These versions are tested and recommended for most users.", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.update_stable_builds), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.update_stable_desc1), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.update_stable_desc2), style = MaterialTheme.typography.bodySmall)
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("• Nightly builds", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    Text("Automatically generated development builds hosted via nightly.link.", style = MaterialTheme.typography.bodySmall)
-                    Text("Nightly builds may include experimental features, unfinished changes, or temporary regressions.", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.update_nightly_builds), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.update_nightly_desc1), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.update_nightly_desc2), style = MaterialTheme.typography.bodySmall)
                 }
-                Text("By continuing, you acknowledge that nightly builds may be unstable and use them at your own risk.", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.update_risk_note), style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(android.R.string.ok)) } },
