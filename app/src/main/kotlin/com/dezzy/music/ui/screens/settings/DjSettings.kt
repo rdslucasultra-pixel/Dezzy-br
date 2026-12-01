@@ -47,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -119,33 +120,39 @@ fun DjSettings(
             )
         }
 
-        PreferenceGroupTitle(title = "Tu DJ")
+        PreferenceGroupTitle(title = stringResource(R.string.dj_settings_title))
 
         PreferenceEntry(
-            title = { Text("Cerebro") },
-            description = if (hasBrain) "Gemini · clave guardada" else "Sin clave: el DJ usa frases fijas",
+            title = { Text(stringResource(R.string.dj_settings_brain)) },
+            description = stringResource(
+                if (hasBrain) R.string.dj_settings_brain_saved else R.string.dj_settings_brain_missing,
+            ),
             icon = { Icon(painterResource(R.drawable.auto_awesome), null) },
             trailingContent = {
                 if (hasBrain) {
                     Icon(painterResource(R.drawable.check), null, tint = MaterialTheme.colorScheme.primary)
                 } else {
-                    Text("Conectar", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(
+                        stringResource(R.string.dj_settings_connect),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
                 }
             },
             onClick = { navController.navigate("settings/dj/setup") },
         )
 
         PreferenceEntry(
-            title = { Text("Voz") },
+            title = { Text(stringResource(R.string.dj_settings_voice)) },
             description = if (hasPaidVoice) {
-                listOf(DjVoice.providerName(provider), voiceName).filter { it.isNotBlank() }.joinToString(" · ")
+                listOf(providerLabel(provider), voiceName).filter { it.isNotBlank() }.joinToString(" · ")
             } else {
-                "Voz gratuita · Básica, sin clave"
+                stringResource(R.string.dj_settings_voice_free)
             },
             icon = { Icon(painterResource(R.drawable.mic), null) },
             trailingContent = {
                 Text(
-                    if (hasPaidVoice) "Cambiar" else "Configurar",
+                    stringResource(if (hasPaidVoice) R.string.dj_settings_change else R.string.dj_settings_configure),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -155,8 +162,8 @@ fun DjSettings(
 
         if (hasPaidVoice) {
             PreferenceEntry(
-                title = { Text("Clave de ${DjVoice.providerName(provider)}") },
-                description = "Guardada y cifrada en este móvil",
+                title = { Text(stringResource(R.string.dj_settings_key_of, providerLabel(provider))) },
+                description = stringResource(R.string.dj_settings_key_saved),
                 icon = { Icon(painterResource(R.drawable.key), null) },
                 trailingContent = {
                     Icon(
@@ -169,8 +176,10 @@ fun DjSettings(
         }
 
         PreferenceEntry(
-            title = { Text("Probar voz") },
-            description = if (hasPaidVoice) "Escucha cómo suena tu DJ" else "Configura una voz para probarla",
+            title = { Text(stringResource(R.string.dj_settings_test_voice)) },
+            description = stringResource(
+                if (hasPaidVoice) R.string.dj_settings_test_voice_desc else R.string.dj_settings_test_voice_configure,
+            ),
             icon = {
                 if (testing) {
                     CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
@@ -186,7 +195,13 @@ fun DjSettings(
                     val name = djName.ifBlank { "Dezzy" }
                     DjVoice.synthesize(context, sampleLine(name, language), out)
                         .onSuccess { player.play(out.absolutePath) }
-                        .onFailure { Toast.makeText(context, "No se pudo probar: ${it.message}", Toast.LENGTH_SHORT).show() }
+                        .onFailure {
+                            Toast.makeText(
+                                context,
+                                context.getString(R.string.dj_settings_test_failed, it.message),
+                                Toast.LENGTH_SHORT,
+                            ).show()
+                        }
                     testing = false
                 }
             },
@@ -194,8 +209,13 @@ fun DjSettings(
 
         if (hasPaidVoice) {
             PreferenceEntry(
-                title = { Text("Borrar clave de voz", color = MaterialTheme.colorScheme.error) },
-                description = "El DJ vuelve a la voz gratuita",
+                title = {
+                    Text(
+                        stringResource(R.string.dj_settings_delete_voice),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                },
+                description = stringResource(R.string.dj_settings_delete_voice_desc),
                 icon = { Icon(painterResource(R.drawable.delete), null, tint = MaterialTheme.colorScheme.error) },
                 onClick = { confirmForget = true },
             )
@@ -203,17 +223,22 @@ fun DjSettings(
 
         if (hasBrain) {
             PreferenceEntry(
-                title = { Text("Borrar clave de Gemini", color = MaterialTheme.colorScheme.error) },
-                description = "El DJ vuelve a las frases fijas",
+                title = {
+                    Text(
+                        stringResource(R.string.dj_settings_delete_gemini),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                },
+                description = stringResource(R.string.dj_settings_delete_gemini_desc),
                 icon = { Icon(painterResource(R.drawable.delete), null, tint = MaterialTheme.colorScheme.error) },
                 onClick = { confirmForgetBrain = true },
             )
         }
 
-        PreferenceGroupTitle(title = "Personalidad")
+        PreferenceGroupTitle(title = stringResource(R.string.dj_settings_personality))
 
         EditTextPreference(
-            title = { Text("Nombre del DJ") },
+            title = { Text(stringResource(R.string.dj_settings_name)) },
             icon = { Icon(painterResource(R.drawable.person), null) },
             value = djName,
             onValueChange = { onDjNameChange(it.trim().take(24)) },
@@ -221,55 +246,53 @@ fun DjSettings(
         )
 
         ListPreference(
-            title = { Text("Idioma") },
+            title = { Text(stringResource(R.string.dj_settings_language)) },
             icon = { Icon(painterResource(R.drawable.translate), null) },
             selectedValue = language,
-            values = listOf("auto", "es", "en"),
+            values = listOf("auto", "es", "en", "pt"),
             valueText = {
                 when (it) {
-                    "es" -> "Español"
-                    "en" -> "Inglés"
-                    else -> "Automático (el de la canción)"
+                    "es" -> stringResource(R.string.dj_settings_lang_es)
+                    "en" -> stringResource(R.string.dj_settings_lang_en)
+                    "pt" -> stringResource(R.string.dj_settings_lang_pt)
+                    else -> stringResource(R.string.dj_settings_lang_auto)
                 }
             },
             onValueSelected = onLanguageChange,
         )
 
         ListPreference(
-            title = { Text("Estilo") },
+            title = { Text(stringResource(R.string.dj_settings_style)) },
             icon = { Icon(painterResource(R.drawable.mood), null) },
             selectedValue = style,
             values = listOf("radio", "party", "chill"),
             valueText = {
                 when (it) {
-                    "party" -> "Fiesta · mucha energía"
-                    "chill" -> "Tranquilo · cálido y pausado"
-                    else -> "Radio · cercano y con ritmo"
+                    "party" -> stringResource(R.string.dj_settings_style_party)
+                    "chill" -> stringResource(R.string.dj_settings_style_chill)
+                    else -> stringResource(R.string.dj_settings_style_radio)
                 }
             },
             onValueSelected = onStyleChange,
         )
 
         ListPreference(
-            title = { Text("Cada cuánto habla") },
+            title = { Text(stringResource(R.string.dj_settings_talk)) },
             icon = { Icon(painterResource(R.drawable.timer), null) },
             selectedValue = talk,
             values = listOf("start", "blocks", "often"),
             valueText = {
                 when (it) {
-                    "start" -> "Sólo al empezar"
-                    "often" -> "A menudo · cada 2 canciones"
-                    else -> "Al cambiar de bloque"
+                    "start" -> stringResource(R.string.dj_settings_talk_start)
+                    "often" -> stringResource(R.string.dj_settings_talk_often)
+                    else -> stringResource(R.string.dj_settings_talk_blocks)
                 }
             },
             onValueSelected = onTalkChange,
         )
 
         Spacer(Modifier.height(8.dp))
-        InfoLabel(
-            text = "Tus claves se guardan cifradas en este móvil y sólo se envían a Google y al proveedor de voz que elijas. " +
-                "Dezzy no las ve ni las guarda en ningún servidor.",
-        )
+        InfoLabel(text = stringResource(R.string.dj_settings_privacy))
         Spacer(Modifier.height(16.dp))
     }
 
@@ -287,15 +310,15 @@ fun DjSettings(
         AlertDialog(
             onDismissRequest = { confirmForgetBrain = false },
             icon = { Icon(painterResource(R.drawable.key), null) },
-            title = { Text("¿Borrar la clave de Gemini?") },
-            text = { Text("Se borra de este móvil y el DJ vuelve a sus frases fijas.") },
+            title = { Text(stringResource(R.string.dj_settings_confirm_gemini_title)) },
+            text = { Text(stringResource(R.string.dj_settings_confirm_gemini_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmForgetBrain = false
                     scope.launch { DjVoice.saveGeminiKey(context, "") }
-                }) { Text("Borrar", color = MaterialTheme.colorScheme.error) }
+                }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmForgetBrain = false }) { Text("Cancelar") } },
+            dismissButton = { TextButton(onClick = { confirmForgetBrain = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 
@@ -303,15 +326,15 @@ fun DjSettings(
         AlertDialog(
             onDismissRequest = { confirmForget = false },
             icon = { Icon(painterResource(R.drawable.key), null) },
-            title = { Text("¿Borrar la clave?") },
-            text = { Text("Se borra de este móvil y el DJ vuelve a la voz gratuita. Podrás ponerla otra vez cuando quieras.") },
+            title = { Text(stringResource(R.string.dj_settings_confirm_voice_title)) },
+            text = { Text(stringResource(R.string.dj_settings_confirm_voice_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmForget = false
                     scope.launch { DjVoice.forget(context) }
-                }) { Text("Borrar", color = MaterialTheme.colorScheme.error) }
+                }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text("Cancelar") } },
+            dismissButton = { TextButton(onClick = { confirmForget = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -341,9 +364,9 @@ private fun SetupBanner(brainMissing: Boolean, voiceMissing: Boolean, onClick: (
             Column(Modifier.weight(1f)) {
                 Text(
                     when {
-                        brainMissing && voiceMissing -> "Completa tu DJ"
-                        brainMissing -> "Dale un cerebro a tu DJ"
-                        else -> "Dale una voz de verdad a tu DJ"
+                        brainMissing && voiceMissing -> stringResource(R.string.dj_settings_setup_missing_both_title)
+                        brainMissing -> stringResource(R.string.dj_settings_setup_missing_brain_title)
+                        else -> stringResource(R.string.dj_settings_setup_missing_voice_title)
                     },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
@@ -351,9 +374,9 @@ private fun SetupBanner(brainMissing: Boolean, voiceMissing: Boolean, onClick: (
                 )
                 Text(
                     when {
-                        brainMissing && voiceMissing -> "Gemini para lo que dice y ElevenLabs u OpenAI para la voz. Tarda un par de minutos."
-                        brainMissing -> "Con Gemini (gratis) cuenta curiosidades de cada canción."
-                        else -> "Usa tu clave de ElevenLabs u OpenAI. Tarda un minuto."
+                        brainMissing && voiceMissing -> stringResource(R.string.dj_settings_setup_missing_both_desc)
+                        brainMissing -> stringResource(R.string.dj_settings_setup_missing_brain_desc)
+                        else -> stringResource(R.string.dj_settings_setup_missing_voice_desc)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
@@ -362,18 +385,25 @@ private fun SetupBanner(brainMissing: Boolean, voiceMissing: Boolean, onClick: (
         }
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            Button(onClick = onClick) { Text("Configurar") }
+            Button(onClick = onClick) { Text(stringResource(R.string.dj_settings_configure)) }
         }
     }
 }
 
+/** Etiqueta visible del proveedor de voz (la marca no se traduce). */
+@Composable
+internal fun providerLabel(provider: String): String = when (provider) {
+    DjVoice.ELEVENLABS -> "ElevenLabs"
+    DjVoice.OPENAI -> "OpenAI"
+    else -> stringResource(R.string.dj_provider_free)
+}
+
 /** Frase corta para «Probar» y «Escuchar», en el idioma del DJ. */
-internal fun sampleLine(djName: String, language: String): String =
-    if (language == "en") {
-        "Hey! I'm DJ $djName. Turn it up, because this next one is a gem."
-    } else {
-        "¡Hola! Soy DJ $djName. Sube el volumen, que lo que viene ahora es una joya."
-    }
+internal fun sampleLine(djName: String, language: String): String = when (language) {
+    "en" -> "Hey! I'm DJ $djName. Turn it up, because this next one is a gem."
+    "pt" -> "Oi! Eu sou o DJ $djName. Aumente o volume, porque a próxima é uma joia."
+    else -> "¡Hola! Soy DJ $djName. Sube el volumen, que lo que viene ahora es una joya."
+}
 
 /** Un MediaPlayer para las muestras de voz; se libera al salir de la pantalla. */
 internal class DjPreviewPlayer(private val context: Context) {

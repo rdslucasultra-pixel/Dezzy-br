@@ -61,7 +61,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.ContentScale
+import androidx.annotation.StringRes
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -129,7 +131,7 @@ fun DJDezzyScreen(
 
     val (customDjName) = com.dezzy.music.utils.rememberPreference(com.dezzy.music.constants.DjNameKey, "")
     val djName = if (customDjName.isNotBlank()) "DJ $customDjName" else "DJ"
-    val isDjTalking = mediaMetadata?.artists?.any { it.name == "Mezcla Especial" } == true ||
+    val isDjTalking = mediaMetadata?.artists?.any { it.name == com.dezzy.music.ai.DjMix.ARTIST } == true ||
                       mediaMetadata?.title == djName ||
                       uiState == DJUiState.SPEAKING
 
@@ -161,8 +163,13 @@ fun DJDezzyScreen(
         }
     }
 
-    val startDictation = rememberDjDictation(if (customDjName.isNotBlank()) "DJ $customDjName" else "DJ Dezzy") { askDj(it) }
+    val (djLanguage) = com.dezzy.music.utils.rememberPreference(com.dezzy.music.constants.DjLanguageKey, "auto")
+    val startDictation = rememberDjDictation(
+        if (customDjName.isNotBlank()) "DJ $customDjName" else "DJ Dezzy",
+        djLanguage,
+    ) { askDj(it) }
     val daypart = remember { currentDaypart() }
+    val pickVibeRequest = stringResource(R.string.dj_pick_vibe_request)
 
     Box(
         modifier = Modifier
@@ -177,7 +184,7 @@ fun DJDezzyScreen(
                 .imePadding()
         ) {
             DjTopBar(
-                subtitle = if (sessionActive) daypart.sessionLabel else null,
+                subtitle = if (sessionActive) stringResource(daypart.sessionLabel) else null,
                 onClose = { navController.popBackStack() },
                 onSettings = { navController.navigate("settings/dj") },
             )
@@ -212,7 +219,7 @@ fun DJDezzyScreen(
                         size = 220.dp,
                         color = MaterialTheme.colorScheme.primary,
                         lively = false,
-                        actionLabel = "Empezar sesión con el DJ",
+                        actionLabel = stringResource(R.string.dj_start_session_action),
                         onClick = { startSession(playerConnection) },
                     ) {
                         Icon(
@@ -223,7 +230,7 @@ fun DJDezzyScreen(
                         )
                     }
                     Text(
-                        text = "${daypart.greeting},\nsoy tu $djName",
+                        text = stringResource(R.string.dj_greeting_line, stringResource(daypart.greeting), djName),
                         style = MaterialTheme.typography.headlineLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -233,14 +240,14 @@ fun DJDezzyScreen(
                             .semantics { heading() },
                     )
                     Text(
-                        text = "${daypart.pitch} Toca la forma para empezar.",
+                        text = stringResource(R.string.dj_tap_shape_hint, stringResource(daypart.pitch)),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 6.dp),
                     )
                     Button(
-                        onClick = { askDj("Elige tú una vibra fresca y variada que me sorprenda") },
+                        onClick = { askDj(pickVibeRequest) },
                         enabled = playerConnection != null,
                         contentPadding = PaddingValues(horizontal = 28.dp),
                         modifier = Modifier
@@ -249,27 +256,31 @@ fun DJDezzyScreen(
                     ) {
                         Icon(painterResource(R.drawable.auto_awesome), contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(10.dp))
-                        Text("Elige tú, ${customDjName.ifBlank { "Dezzy" }}", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            stringResource(R.string.dj_pick_vibe_button, customDjName.ifBlank { "Dezzy" }),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
                     }
 
-                    SectionLabel("Empieza por un ambiente", topPadding = 24.dp)
+                    SectionLabel(stringResource(R.string.dj_start_with_mood), topPadding = 24.dp)
                     LazyRow(
                         contentPadding = PaddingValues(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        items(DjMoods, key = { it.label }) { mood ->
+                        items(DjMoods, key = { it.id }) { mood ->
+                            val moodRequest = stringResource(mood.requestRes)
                             MoodChip(
                                 mood = mood,
-                                suggested = mood.label == daypart.suggestedMood,
+                                suggested = mood.id == daypart.suggestedMood,
                                 enabled = playerConnection != null,
-                                onClick = { askDj(mood.request) },
+                                onClick = { askDj(moodRequest) },
                             )
                         }
                     }
 
                     if (recentSongs.isNotEmpty()) {
-                        SectionLabel("Lo que has estado escuchando", topPadding = 24.dp)
+                        SectionLabel(stringResource(R.string.dj_listening_history), topPadding = 24.dp)
                         LazyRow(
                             contentPadding = PaddingValues(horizontal = 16.dp),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -277,6 +288,11 @@ fun DJDezzyScreen(
                         ) {
                             items(recentSongs, key = { it.song.id }) { song ->
                                 val artist = song.artists.firstOrNull()?.name
+                                val similarRequest = if (artist != null) {
+                                    stringResource(R.string.dj_similar_with_artist, song.song.title, artist)
+                                } else {
+                                    stringResource(R.string.dj_similar_no_artist, song.song.title)
+                                }
                                 AsyncImage(
                                     model = song.song.thumbnailUrl,
                                     contentDescription = null,
@@ -287,12 +303,9 @@ fun DJDezzyScreen(
                                         .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                                         .clickable(
                                             role = Role.Button,
-                                            onClickLabel = "Pedir algo parecido",
+                                            onClickLabel = stringResource(R.string.dj_ask_similar_label),
                                         ) {
-                                            askDj(
-                                                if (artist != null) "Pon algo parecido a ${song.song.title} de $artist"
-                                                else "Pon algo parecido a ${song.song.title}"
-                                            )
+                                            askDj(similarRequest)
                                         }
                                         .semantics {
                                             contentDescription = listOfNotNull(song.song.title, artist).joinToString(", ")
@@ -315,7 +328,7 @@ fun DJDezzyScreen(
                             else -> MaterialTheme.colorScheme.secondaryContainer
                         },
                         lively = isDjTalking || generating,
-                        actionLabel = if (isPlaying) "Pausar" else "Reproducir",
+                        actionLabel = stringResource(if (isPlaying) R.string.dj_pause else R.string.play),
                         onClick = { playerConnection?.player?.togglePlayPause() },
                     ) {
                         val tint = when {
@@ -339,10 +352,11 @@ fun DJDezzyScreen(
                     Spacer(Modifier.size(12.dp))
 
                     val (stateLabel, stateDetail) = when {
-                        generating -> "Generando" to statusText.takeUnless { it.startsWith("Error", ignoreCase = true) }
-                        isDjTalking -> "Hablando" to null
-                        isPlaying -> "Reproduciendo" to null
-                        else -> "En pausa" to null
+                        generating -> stringResource(R.string.dj_status_generating) to
+                            statusText.takeUnless { it.startsWith("Error", ignoreCase = true) }
+                        isDjTalking -> stringResource(R.string.dj_status_talking) to null
+                        isPlaying -> stringResource(R.string.dj_status_playing) to null
+                        else -> stringResource(R.string.dj_status_paused) to null
                     }
                     DjStatePill(label = stateLabel, active = generating || isDjTalking)
                     if (!stateDetail.isNullOrBlank()) {
@@ -413,7 +427,7 @@ private fun DjKeysNeeded(djName: String, onSetup: () -> Unit) {
         size = 180.dp,
         color = MaterialTheme.colorScheme.surfaceContainerHighest,
         lively = false,
-        actionLabel = "Configurar el DJ",
+        actionLabel = stringResource(R.string.dj_setup_action),
         onClick = onSetup,
     ) {
         Icon(
@@ -424,7 +438,7 @@ private fun DjKeysNeeded(djName: String, onSetup: () -> Unit) {
         )
     }
     Text(
-        text = "Primero, conecta tus claves",
+        text = stringResource(R.string.dj_keys_title),
         style = MaterialTheme.typography.headlineSmall,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface,
@@ -434,8 +448,7 @@ private fun DjKeysNeeded(djName: String, onSetup: () -> Unit) {
             .semantics { heading() },
     )
     Text(
-        text = "DJ $djName usa tu propia clave de Gemini (gratis) para elegir la música y hablarte. " +
-            "Sin ella no puede empezar a mezclar. Tarda un minuto.",
+        text = stringResource(R.string.dj_keys_body, djName),
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
@@ -450,7 +463,7 @@ private fun DjKeysNeeded(djName: String, onSetup: () -> Unit) {
     ) {
         Icon(painterResource(R.drawable.key), contentDescription = null, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
-        Text("Configurar el DJ", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.dj_setup_action), style = MaterialTheme.typography.titleMedium)
     }
     Spacer(Modifier.size(16.dp))
 }
@@ -470,7 +483,7 @@ private fun DjTasteQuestion(
         size = 160.dp,
         color = MaterialTheme.colorScheme.primaryContainer,
         lively = talking,
-        actionLabel = "DJ hablando",
+        actionLabel = stringResource(R.string.dj_talking_action),
         onClick = {},
     ) {
         Icon(
@@ -480,12 +493,12 @@ private fun DjTasteQuestion(
             modifier = Modifier.size(44.dp),
         )
     }
-    DjSpeechBubble(text = question ?: "Cuéntame qué te gusta y te pongo una estación basada en eso.")
+    DjSpeechBubble(text = question ?: stringResource(R.string.dj_question_fallback))
     androidx.compose.material3.OutlinedTextField(
         value = answer,
         onValueChange = { if (it.length <= 300) answer = it },
-        placeholder = { Text("Artistas, géneros, para qué momento…") },
-        label = { Text("Lo que te gusta") },
+        placeholder = { Text(stringResource(R.string.dj_likes_hint)) },
+        label = { Text(stringResource(R.string.dj_likes_label)) },
         minLines = 2,
         maxLines = 4,
         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Send),
@@ -500,7 +513,7 @@ private fun DjTasteQuestion(
         modifier = Modifier.padding(top = 12.dp),
     ) {
         androidx.compose.material3.TextButton(onClick = onCancel, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Ahora no")
+            Text(stringResource(R.string.dj_not_now))
         }
         Button(
             onClick = send,
@@ -510,7 +523,7 @@ private fun DjTasteQuestion(
         ) {
             Icon(painterResource(R.drawable.auto_awesome), contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))
-            Text("Crear mi estación", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.dj_create_station), style = MaterialTheme.typography.titleMedium)
         }
     }
     Spacer(Modifier.size(16.dp))
@@ -518,41 +531,46 @@ private fun DjTasteQuestion(
 
 /** Momento del día: saludo, frase de contexto, etiqueta de sesión y ambiente sugerido. */
 private data class Daypart(
-    val greeting: String,
-    val pitch: String,
-    val sessionLabel: String,
+    @StringRes val greeting: Int,
+    @StringRes val pitch: Int,
+    @StringRes val sessionLabel: Int,
     val suggestedMood: String,
 )
 
 private fun currentDaypart(): Daypart = when (LocalTime.now().hour) {
     in 6..11 -> Daypart(
-        greeting = "Buenos días",
-        pitch = "Te pongo algo con energía para arrancar el día.",
-        sessionLabel = "Sesión de mañana",
-        suggestedMood = "Con energía",
+        greeting = R.string.dj_daypart_morning,
+        pitch = R.string.dj_daypart_morning_pitch,
+        sessionLabel = R.string.dj_daypart_morning_session,
+        suggestedMood = "energy",
     )
     in 12..19 -> Daypart(
-        greeting = "Buenas tardes",
-        pitch = "Te acompaño con algo a tu medida esta tarde.",
-        sessionLabel = "Sesión de tarde",
-        suggestedMood = "Para estudiar",
+        greeting = R.string.dj_daypart_afternoon,
+        pitch = R.string.dj_daypart_afternoon_pitch,
+        sessionLabel = R.string.dj_daypart_afternoon_session,
+        suggestedMood = "study",
     )
     else -> Daypart(
-        greeting = "Buenas noches",
-        pitch = "Hoy te pongo algo tranquilo para cerrar el día.",
-        sessionLabel = "Sesión de noche",
-        suggestedMood = "Tranquilo",
+        greeting = R.string.dj_daypart_evening,
+        pitch = R.string.dj_daypart_evening_pitch,
+        sessionLabel = R.string.dj_daypart_evening_session,
+        suggestedMood = "chill",
     )
 }
 
-private data class DjMood(val label: String, val iconRes: Int, val request: String)
+private data class DjMood(
+    val id: String,
+    @StringRes val labelRes: Int,
+    val iconRes: Int,
+    @StringRes val requestRes: Int,
+)
 
 private val DjMoods = listOf(
-    DjMood("Tranquilo", R.drawable.ic_mood_relax, "Ponme música tranquila y relajada"),
-    DjMood("Para estudiar", R.drawable.ic_mood_focus, "Ponme música para concentrarme y estudiar, sin distracciones"),
-    DjMood("Fiesta", R.drawable.ic_mood_party, "Ponme música de fiesta para bailar"),
-    DjMood("Con energía", R.drawable.ic_mood_energy, "Ponme música con mucha energía para entrenar"),
-    DjMood("Para dormir", R.drawable.bedtime, "Ponme música suave para dormir"),
+    DjMood("chill", R.string.dj_mood_chill, R.drawable.ic_mood_relax, R.string.dj_mood_chill_request),
+    DjMood("study", R.string.dj_mood_study, R.drawable.ic_mood_focus, R.string.dj_mood_study_request),
+    DjMood("party", R.string.dj_mood_party, R.drawable.ic_mood_party, R.string.dj_mood_party_request),
+    DjMood("energy", R.string.dj_mood_energy, R.drawable.ic_mood_energy, R.string.dj_mood_energy_request),
+    DjMood("sleep", R.string.dj_mood_sleep, R.drawable.bedtime, R.string.dj_mood_sleep_request),
 )
 
 @Composable
@@ -575,10 +593,11 @@ private fun MoodChip(
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
+    val suggestedLabel = stringResource(R.string.dj_mood_suggested)
     SuggestionChip(
         onClick = onClick,
         enabled = enabled,
-        label = { Text(mood.label) },
+        label = { Text(stringResource(mood.labelRes)) },
         icon = {
             Icon(
                 painter = painterResource(mood.iconRes),
@@ -601,7 +620,7 @@ private fun MoodChip(
             SuggestionChipDefaults.suggestionChipBorder(enabled = enabled)
         },
         modifier = Modifier.semantics {
-            if (suggested) stateDescription = "Sugerido para ahora"
+            if (suggested) stateDescription = suggestedLabel
         },
     )
 }
@@ -619,14 +638,14 @@ private fun DjTopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onClose) {
-            Icon(painterResource(R.drawable.expand_more), contentDescription = "Cerrar")
+            Icon(painterResource(R.drawable.expand_more), contentDescription = stringResource(R.string.close_dialog))
         }
         Column(
             modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "DJ",
+                text = stringResource(R.string.dj_label),
                 style = if (subtitle == null) MaterialTheme.typography.titleLarge else MaterialTheme.typography.labelMedium,
                 color = if (subtitle == null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.semantics { heading() },
@@ -642,7 +661,7 @@ private fun DjTopBar(
             }
         }
         IconButton(onClick = onSettings) {
-            Icon(painterResource(R.drawable.tune), contentDescription = "Ajustes del DJ")
+            Icon(painterResource(R.drawable.tune), contentDescription = stringResource(R.string.dj_settings_desc))
         }
     }
 }
@@ -661,6 +680,7 @@ private fun DjBlob(
     onClick: () -> Unit,
     content: @Composable () -> Unit,
 ) {
+    val djLabel = stringResource(R.string.dj_label)
     val reduceMotion = rememberReduceMotion()
     val fill by animateColorAsState(targetValue = color, animationSpec = tween(450), label = "djBlobColor")
 
@@ -690,7 +710,7 @@ private fun DjBlob(
             .size(size)
             .clip(CircleShape)
             .clickable(role = Role.Button, onClickLabel = actionLabel, onClick = onClick)
-            .semantics { contentDescription = "DJ" },
+            .semantics { contentDescription = djLabel },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.fillMaxSize()) {
@@ -723,12 +743,13 @@ private fun blobPath(size: Size, rotation: Float, depth: Float): Path {
 
 @Composable
 private fun DjStatePill(label: String, active: Boolean) {
+    val statusDescription = stringResource(R.string.dj_status_desc, label)
     Surface(
         shape = CircleShape,
         color = if (active) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = Modifier.semantics(mergeDescendants = true) {
             liveRegion = LiveRegionMode.Polite
-            contentDescription = "Estado del DJ: $label"
+            contentDescription = statusDescription
         },
     ) {
         Row(
@@ -766,7 +787,7 @@ private fun DjSpeechBubble(text: String) {
     ) {
         Column(Modifier.padding(18.dp)) {
             Text(
-                text = "TU DJ",
+                text = stringResource(R.string.dj_your_dj),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
@@ -790,6 +811,7 @@ private fun NowPlayingCard(
     isLiked: Boolean,
     onToggleLike: () -> Unit,
 ) {
+    val unknownArtist = stringResource(R.string.unknown)
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -820,7 +842,7 @@ private fun NowPlayingCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = metadata.artists.joinToString { it.name }.ifEmpty { "Desconocido" },
+                    text = metadata.artists.joinToString { it.name }.ifEmpty { unknownArtist },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -830,7 +852,9 @@ private fun NowPlayingCard(
             IconToggleButton(checked = isLiked, onCheckedChange = { onToggleLike() }) {
                 Icon(
                     painter = painterResource(if (isLiked) R.drawable.favorite else R.drawable.favorite_border),
-                    contentDescription = if (isLiked) "Quitar de Me gusta" else "Me gusta",
+                    contentDescription = stringResource(
+                        if (isLiked) R.string.action_remove_like else R.string.action_like,
+                    ),
                     tint = if (isLiked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -858,12 +882,18 @@ private fun DjControls(
         IconToggleButton(checked = showCaptions, onCheckedChange = onToggleCaptions) {
             Icon(
                 painter = painterResource(R.drawable.closed_caption),
-                contentDescription = if (showCaptions) "Ocultar subtítulos" else "Mostrar subtítulos",
+                contentDescription = stringResource(
+                    if (showCaptions) R.string.dj_hide_captions else R.string.dj_show_captions,
+                ),
                 tint = if (showCaptions) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         IconButton(onClick = onPrevious) {
-            Icon(painterResource(R.drawable.skip_previous), contentDescription = "Anterior", modifier = Modifier.size(28.dp))
+            Icon(
+                painterResource(R.drawable.skip_previous),
+                contentDescription = stringResource(R.string.dj_previous),
+                modifier = Modifier.size(28.dp),
+            )
         }
         // Botón principal M3 Expressive: cuadrado redondeado grande en vez de círculo.
         FilledIconButton(
@@ -873,15 +903,19 @@ private fun DjControls(
         ) {
             Icon(
                 painter = painterResource(if (isPlaying) R.drawable.pause else R.drawable.play),
-                contentDescription = if (isPlaying) "Pausar" else "Reproducir",
+                contentDescription = stringResource(if (isPlaying) R.string.dj_pause else R.string.play),
                 modifier = Modifier.size(32.dp),
             )
         }
         IconButton(onClick = onNext) {
-            Icon(painterResource(R.drawable.skip_next), contentDescription = "Siguiente", modifier = Modifier.size(28.dp))
+            Icon(
+                painterResource(R.drawable.skip_next),
+                contentDescription = stringResource(R.string.next),
+                modifier = Modifier.size(28.dp),
+            )
         }
         IconButton(onClick = onMore) {
-            Icon(painterResource(R.drawable.more_vert), contentDescription = "Más opciones del DJ")
+            Icon(painterResource(R.drawable.more_vert), contentDescription = stringResource(R.string.dj_more_options))
         }
     }
 }
@@ -907,7 +941,7 @@ private fun AskDjBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Pídele algo al DJ",
+                text = stringResource(R.string.dj_ask_placeholder),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f),
@@ -917,7 +951,7 @@ private fun AskDjBar(
                 enabled = enabled,
                 modifier = Modifier.size(48.dp),
             ) {
-                Icon(painterResource(R.drawable.mic), contentDescription = "Dictar petición")
+                Icon(painterResource(R.drawable.mic), contentDescription = stringResource(R.string.dj_dictate))
             }
         }
     }

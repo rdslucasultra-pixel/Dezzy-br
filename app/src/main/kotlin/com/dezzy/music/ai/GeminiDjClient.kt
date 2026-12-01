@@ -37,48 +37,85 @@ class GeminiDjClient(private val client: OkHttpClient, private val apiKey: Strin
         try {
             val modelId = MODEL_ID
             
-            val languageInstruction = when (djLanguage) {
-                "es" -> "Responde en Español."
-                "en" -> "Respond in English."
-                else -> "Responde en el idioma predominante de la canción o español por defecto." // Auto
+            val lang = DjLanguage.promptCode(djLanguage)
+            val languageInstruction = when (lang) {
+                DjLanguage.ENGLISH -> "Respond in English."
+                DjLanguage.PORTUGUESE -> "Responda em português do Brasil."
+                else -> "Responde en Español."
             }
 
-            // Sólo la primera vez se presenta y saluda por su nombre; después ni su nombre ni el del oyente.
-            val identity = if (isFirstSong) {
-                "Eres $djName, el DJ con IA de la app Dezzy." + (if (username.isNotBlank()) " El oyente se llama $username." else "")
+            val basePrompt: String
+            val styleInstruction: String
+            if (lang == DjLanguage.SPANISH) {
+                // Sólo la primera vez se presenta y saluda por su nombre; después ni su nombre ni el del oyente.
+                val identity = if (isFirstSong) {
+                    "Eres $djName, el DJ con IA de la app Dezzy." + (if (username.isNotBlank()) " El oyente se llama $username." else "")
+                } else {
+                    "Eres el DJ con IA de la app Dezzy y ya estás en mitad de la sesión."
+                }
+                val rules = if (isFirstSong) {
+                    "Preséntate por tu nombre y saluda en una sola frase corta."
+                } else {
+                    "REGLAS: ya te presentaste. NO digas tu nombre, NO saludes y NO digas el nombre del oyente. " +
+                        "No empieces con «¡Hola!», «¿Qué tal?» ni «Seguimos»."
+                }
+                val angle = if (isFirstSong) "" else " Enfoque de esta vez: " + listOf(
+                    "un dato curioso y poco conocido de la canción",
+                    "una anécdota de cómo se grabó o se compuso",
+                    "qué detalle escuchar en la canción (un instrumento, la voz, el ritmo)",
+                    "cómo conecta con lo que sonaba antes",
+                    "el momento o ambiente ideal para esta canción",
+                    "algo sobre la trayectoria del artista en ese momento",
+                ).random() + "."
+                val memory = if (recentLines.isEmpty()) "" else
+                    " Lo que ya dijiste antes (no repitas ideas, aperturas ni muletillas): " + recentLines.takeLast(4).joinToString(" | ") { "«$it»" } + "."
+                basePrompt = buildString {
+                    append(identity).append(' ').append(rules)
+                    if (customRequest != null) append(" Contexto: ").append(customRequest)
+                    append(" Va a sonar '$songTitle' de '$artistName'.")
+                    append(angle).append(memory)
+                    append(" Habla natural, como un locutor que conoce al oyente. Máximo 2 frases. ").append(languageInstruction)
+                }
+                styleInstruction = when (style) {
+                    "party" -> "Estilo: fiesta, muy animado, como un DJ de club. Frases cortas."
+                    "chill" -> "Estilo: tranquilo, cálido y pausado, como radio de madrugada. Nada de gritos ni exceso de energía."
+                    else -> "Estilo: locutor de radio cercano y con ritmo."
+                }
             } else {
-                "Eres el DJ con IA de la app Dezzy y ya estás en mitad de la sesión."
-            }
-            val rules = if (isFirstSong) {
-                "Preséntate por tu nombre y saluda en una sola frase corta."
-            } else {
-                "REGLAS: ya te presentaste. NO digas tu nombre, NO saludes y NO digas el nombre del oyente. " +
-                    "No empieces con «¡Hola!», «¿Qué tal?» ni «Seguimos»."
-            }
-            // Cada intervención con un enfoque distinto para que no suene a plantilla.
-            val angle = if (isFirstSong) "" else " Enfoque de esta vez: " + listOf(
-                "un dato curioso y poco conocido de la canción",
-                "una anécdota de cómo se grabó o se compuso",
-                "qué detalle escuchar en la canción (un instrumento, la voz, el ritmo)",
-                "cómo conecta con lo que sonaba antes",
-                "el momento o ambiente ideal para esta canción",
-                "algo sobre la trayectoria del artista en ese momento",
-            ).random() + "."
-            val memory = if (recentLines.isEmpty()) "" else
-                " Lo que ya dijiste antes (no repitas ideas, aperturas ni muletillas): " + recentLines.takeLast(4).joinToString(" | ") { "«$it»" } + "."
-
-            val basePrompt = buildString {
-                append(identity).append(' ').append(rules)
-                if (customRequest != null) append(" Contexto: ").append(customRequest)
-                append(" Va a sonar '$songTitle' de '$artistName'.")
-                append(angle).append(memory)
-                append(" Habla natural, como un locutor que conoce al oyente. Máximo 2 frases. ").append(languageInstruction)
-            }
-            // Estilo elegido en Ajustes › DJ.
-            val styleInstruction = when (style) {
-                "party" -> "Estilo: fiesta, muy animado, como un DJ de club. Frases cortas."
-                "chill" -> "Estilo: tranquilo, cálido y pausado, como radio de madrugada. Nada de gritos ni exceso de energía."
-                else -> "Estilo: locutor de radio cercano y con ritmo."
+                // English scaffolding + explicit output language: more reliable than mixing languages.
+                val identity = if (isFirstSong) {
+                    "You are $djName, the AI DJ of the Dezzy music app." + (if (username.isNotBlank()) " The listener is named $username." else "")
+                } else {
+                    "You are the AI DJ of the Dezzy music app and you're already mid-session."
+                }
+                val rules = if (isFirstSong) {
+                    "Introduce yourself by name and greet in one short sentence."
+                } else {
+                    "RULES: you already introduced yourself. Do NOT say your name, do NOT greet and do NOT say the listener's name. " +
+                        "Do not start with \"Hi\", \"Hello\" or \"Let's keep going\"."
+                }
+                val angle = if (isFirstSong) "" else " Angle for this one: " + listOf(
+                    "a curious, little-known fact about the song",
+                    "an anecdote about how it was recorded or written",
+                    "a detail to listen for (an instrument, the voice, the rhythm)",
+                    "how it connects to what played before",
+                    "the ideal moment or mood for this song",
+                    "something about the artist's career at that time",
+                ).random() + "."
+                val memory = if (recentLines.isEmpty()) "" else
+                    " What you already said (don't repeat ideas, openings or filler): " + recentLines.takeLast(4).joinToString(" | ") { "\"$it\"" } + "."
+                basePrompt = buildString {
+                    append(identity).append(' ').append(rules)
+                    if (customRequest != null) append(" Context: ").append(customRequest)
+                    append(" Next up is '$songTitle' by '$artistName'.")
+                    append(angle).append(memory)
+                    append(" Speak naturally, like a host who knows the listener. Two sentences max. ").append(languageInstruction)
+                }
+                styleInstruction = when (style) {
+                    "party" -> "Style: party, high energy, like a club DJ. Short sentences."
+                    "chill" -> "Style: calm, warm and slow, like late-night radio. No shouting or over-the-top energy."
+                    else -> "Style: close, rhythmic radio host."
+                }
             }
             val prompt = "$basePrompt $styleInstruction"
 
@@ -139,16 +176,29 @@ class GeminiDjClient(private val client: OkHttpClient, private val apiKey: Strin
         style: String = "radio",
     ): Result<String> = withContext(Dispatchers.IO) {
         try {
-            val language = if (djLanguage == "en") "Respond in English." else "Responde en español."
-            val who = if (username.isNotBlank()) " El usuario se llama $username." else ""
-            val tone = when (style) {
-                "party" -> "Estilo: fiesta, animado, frases cortas."
-                "chill" -> "Estilo: tranquilo y cálido."
-                else -> "Estilo: locutor de radio cercano."
+            val lang = DjLanguage.promptCode(djLanguage)
+            val prompt = if (lang == DjLanguage.SPANISH) {
+                val who = if (username.isNotBlank()) " El usuario se llama $username." else ""
+                val tone = when (style) {
+                    "party" -> "Estilo: fiesta, animado, frases cortas."
+                    "chill" -> "Estilo: tranquilo y cálido."
+                    else -> "Estilo: locutor de radio cercano."
+                }
+                "Eres $djName, el DJ con IA de la app de música Dezzy.$who Es la primera vez que hablas con él y todavía no conoces sus gustos. " +
+                    "Preséntate en una frase y pídele con naturalidad que te cuente qué música le gusta (artistas, géneros o el momento) para ponerle una estación basada en eso. " +
+                    "Máximo 2 frases, sin listas ni emojis. Responde en español. $tone"
+            } else {
+                val who = if (username.isNotBlank()) " The user is named $username." else ""
+                val tone = when (style) {
+                    "party" -> "Style: party, upbeat, short sentences."
+                    "chill" -> "Style: calm and warm."
+                    else -> "Style: close radio host."
+                }
+                val language = if (lang == DjLanguage.PORTUGUESE) "Responda em português do Brasil." else "Respond in English."
+                "You are $djName, the AI DJ of the Dezzy music app.$who This is the first time you talk to them and you don't know their taste yet. " +
+                    "Introduce yourself in one sentence and naturally ask what music they like (artists, genres or the moment) so you can build a station around it. " +
+                    "Two sentences max, no lists or emojis. $language $tone"
             }
-            val prompt = "Eres $djName, el DJ con IA de la app de música Dezzy.$who Es la primera vez que hablas con él y todavía no conoces sus gustos. " +
-                "Preséntate en una frase y pídele con naturalidad que te cuente qué música le gusta (artistas, géneros o el momento) para ponerle una estación basada en eso. " +
-                "Máximo 2 frases, sin listas ni emojis. $language $tone"
             val jsonBody = JSONObject().apply {
                 put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(JSONObject().put("text", prompt)))))
                 put("generationConfig", JSONObject().apply {
@@ -276,10 +326,17 @@ class GeminiDjClient(private val client: OkHttpClient, private val apiKey: Strin
         val djReply: String
     )
 
-    suspend fun executeAgentTask(userRequest: String, sentiment: String, djName: String): Result<AgentResponse> = withContext(Dispatchers.IO) {
+    suspend fun executeAgentTask(
+        userRequest: String,
+        sentiment: String,
+        djName: String,
+        language: String = DjLanguage.AUTO,
+    ): Result<AgentResponse> = withContext(Dispatchers.IO) {
         try {
             val modelId = MODEL_ID
-            val prompt = """
+            val lang = DjLanguage.promptCode(language)
+            val prompt = if (lang == DjLanguage.SPANISH) {
+                """
                 Eres $djName, un DJ y asistente musical inteligente con pensamiento crítico. 
                 El usuario te ha dicho: '$userRequest'. (Su estado de ánimo es: $sentiment).
                 Tu tarea es actuar como un Agente Autónomo. Decide qué acción realizar en la base de datos o reproductor.
@@ -296,7 +353,33 @@ class GeminiDjClient(private val client: OkHttpClient, private val apiKey: Strin
                   "playlist_name": "nombre de la playlist (solo si action=ADD_TO_PLAYLIST)",
                   "dj_reply": "Tu respuesta hablada corta como locutor de radio anunciando lo que harás"
                 }
-            """.trimIndent()
+                """.trimIndent()
+            } else {
+                val replyLanguage = if (lang == DjLanguage.PORTUGUESE) {
+                    "Write dj_reply in Brazilian Portuguese."
+                } else {
+                    "Write dj_reply in English."
+                }
+                """
+                You are $djName, an intelligent music DJ and assistant with critical thinking.
+                The user said: '$userRequest'. (Their mood is: $sentiment).
+                Act as an autonomous agent and decide which action to take in the database or player.
+                Choose ONE of these actions:
+                1. "PLAY_MUSIC": find music, a mix, or songs to play.
+                2. "ADD_TO_PLAYLIST": add a specific song to a playlist.
+                3. "RESPOND_ONLY": just answer conversationally.
+
+                Return your decision STRICTLY as JSON, without markdown, using this structure:
+                {
+                  "action": "PLAY_MUSIC" or "ADD_TO_PLAYLIST" or "RESPOND_ONLY",
+                  "search_query": "ideal terms to search on YouTube (only if action=PLAY_MUSIC)",
+                  "song_name": "song name (only if action=ADD_TO_PLAYLIST)",
+                  "playlist_name": "playlist name (only if action=ADD_TO_PLAYLIST)",
+                  "dj_reply": "your short spoken reply as a radio host announcing what you'll do"
+                }
+                $replyLanguage
+                """.trimIndent()
+            }
             
             val jsonBody = JSONObject().apply {
                 put("contents", JSONArray().apply {
@@ -338,7 +421,14 @@ class GeminiDjClient(private val client: OkHttpClient, private val apiKey: Strin
                     searchQuery = parsed.optString("search_query").takeIf { it.isNotBlank() },
                     songName = parsed.optString("song_name").takeIf { it.isNotBlank() },
                     playlistName = parsed.optString("playlist_name").takeIf { it.isNotBlank() },
-                    djReply = parsed.optString("dj_reply", "Claro que sí, aquí tienes.")
+                    djReply = parsed.optString(
+                        "dj_reply",
+                        when (lang) {
+                            DjLanguage.ENGLISH -> "Sure, here you go."
+                            DjLanguage.PORTUGUESE -> "Claro, aqui está."
+                            else -> "Claro que sí, aquí tienes."
+                        },
+                    ),
                 ))
             } else {
                 Result.failure(Exception("Error de Gemini: ${response.code} $bodyStr"))
@@ -348,19 +438,45 @@ class GeminiDjClient(private val client: OkHttpClient, private val apiKey: Strin
         }
     }
 
-    suspend fun generateVibeCards(topContext: String): List<String> = withContext(Dispatchers.IO) {
-        val defaultCards = listOf(
-            "Ritmos de power pop para relajarme esta noche",
-            "Canciones de lo-fi house atmosférico",
-            "Alternativo intenso que tienes en tu playlist",
-            "Éxitos de trap y reggaetón para motivar"
-        )
+    suspend fun generateVibeCards(topContext: String, language: String = DjLanguage.AUTO): List<String> =
+        withContext(Dispatchers.IO) {
+        val lang = DjLanguage.promptCode(language)
+        val defaultCards = when (lang) {
+            DjLanguage.ENGLISH -> listOf(
+                "Power pop rhythms to relax tonight",
+                "Atmospheric lo-fi house songs",
+                "Intense alternative from your playlist",
+                "Trap and reggaeton hits to get motivated",
+            )
+            DjLanguage.PORTUGUESE -> listOf(
+                "Ritmos de power pop para relaxar hoje",
+                "Músicas de lo-fi house atmosférico",
+                "Alternativo intenso da sua playlist",
+                "Hits de trap e reggaeton para animar",
+            )
+            else -> listOf(
+                "Ritmos de power pop para relajarme esta noche",
+                "Canciones de lo-fi house atmosférico",
+                "Alternativo intenso que tienes en tu playlist",
+                "Éxitos de trap y reggaetón para motivar",
+            )
+        }
         try {
             val modelId = MODEL_ID
-            val prompt = """
-                Basándote en estos gustos musicales del usuario: "$topContext", genera exactamente 4 sugerencias breves de vibras o estados de ánimo musicales en español, idénticas al estilo de Spotify AI DJ (por ejemplo: "Ritmos de power pop para relajarme esta noche", "Canciones de lo-fi house atmosférico", "Alternativo intenso que tienes en tu playlist", "Éxitos de trap para entrenar").
-                Devuelve un JSON con el campo "vibes": array de 4 strings de máximo 8 palabras cada uno.
-            """.trimIndent()
+            val prompt = when (lang) {
+                DjLanguage.ENGLISH -> """
+                    Based on these musical tastes of the user: "$topContext", generate exactly 4 short suggestions of musical vibes or moods in English, in the style of Spotify AI DJ (for example: "Power pop rhythms to relax tonight", "Atmospheric lo-fi house songs", "Intense alternative from your playlist", "Trap hits for a workout").
+                    Return a JSON with the field "vibes": array of 4 strings of at most 8 words each.
+                """.trimIndent()
+                DjLanguage.PORTUGUESE -> """
+                    Com base nestes gostos musicais do usuário: "$topContext", gere exatamente 4 sugestões curtas de vibes ou climas musicais em português do Brasil, no estilo do Spotify AI DJ (por exemplo: "Ritmos de power pop para relaxar hoje", "Músicas de lo-fi house atmosférico", "Alternativo intenso da sua playlist", "Hits de trap para treinar").
+                    Retorne um JSON com o campo "vibes": array de 4 strings de no máximo 8 palavras cada.
+                """.trimIndent()
+                else -> """
+                    Basándote en estos gustos musicales del usuario: "$topContext", genera exactamente 4 sugerencias breves de vibras o estados de ánimo musicales en español, idénticas al estilo de Spotify AI DJ (por ejemplo: "Ritmos de power pop para relajarme esta noche", "Canciones de lo-fi house atmosférico", "Alternativo intenso que tienes en tu playlist", "Éxitos de trap para entrenar").
+                    Devuelve un JSON con el campo "vibes": array de 4 strings de máximo 8 palabras cada uno.
+                """.trimIndent()
+            }
 
             val jsonBody = JSONObject().apply {
                 put("contents", JSONArray().apply {
