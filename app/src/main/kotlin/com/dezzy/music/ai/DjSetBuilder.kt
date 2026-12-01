@@ -438,42 +438,129 @@ object DjSetBuilder {
     // ── Lo que dice el DJ ────────────────────────────────────────────────────────
 
     /** Lo que el DJ debe contar al empezar [block]. Se pasa a Gemini como contexto. */
-    fun describe(block: Block, title: String, artist: String, first: Boolean): String {
-        val why = when (block.kind) {
-            Kind.FAVORITES -> "Ahora vienen canciones que el oyente tiene en repeat."
-            Kind.THROWBACK -> "Ahora un regreso al pasado: canciones que el oyente escuchaba mucho y no pone desde hace tiempo."
-            Kind.ARTIST_NEW -> "Ahora canciones nuevas para el oyente de artistas que ya le gustan."
-            Kind.DISCOVERY -> "Ahora descubrimientos nuevos para el oyente" + (block.seed?.let { ", parecidos a «$it»" } ?: "") + "."
-            Kind.REQUEST -> "Seguimos con lo que pidió el oyente."
+    fun describe(block: Block, title: String, artist: String, first: Boolean, language: String = DjLanguage.SPANISH): String {
+        val lang = DjLanguage.promptCode(language)
+        val why = when (lang) {
+            DjLanguage.ENGLISH -> when (block.kind) {
+                Kind.FAVORITES -> "Now come songs the listener has on repeat."
+                Kind.THROWBACK -> "Now a trip back in time: songs the listener used to play a lot and hasn't played in a while."
+                Kind.ARTIST_NEW -> "Now new songs for the listener from artists they already like."
+                Kind.DISCOVERY -> "Now new discoveries for the listener" + (block.seed?.let { ", similar to \"$it\"" } ?: "") + "."
+                Kind.REQUEST -> "We continue with what the listener asked for."
+            }
+            DjLanguage.PORTUGUESE -> when (block.kind) {
+                Kind.FAVORITES -> "Agora vêm músicas que o ouvinte tem no repeat."
+                Kind.THROWBACK -> "Agora uma volta ao passado: músicas que o ouvinte ouvia muito e não toca há um tempo."
+                Kind.ARTIST_NEW -> "Agora músicas novas para o ouvinte de artistas que ele já gosta."
+                Kind.DISCOVERY -> "Agora descobertas novas para o ouvinte" + (block.seed?.let { ", parecidas com «$it»" } ?: "") + "."
+                Kind.REQUEST -> "Seguimos com o que o ouvinte pediu."
+            }
+            else -> when (block.kind) {
+                Kind.FAVORITES -> "Ahora vienen canciones que el oyente tiene en repeat."
+                Kind.THROWBACK -> "Ahora un regreso al pasado: canciones que el oyente escuchaba mucho y no pone desde hace tiempo."
+                Kind.ARTIST_NEW -> "Ahora canciones nuevas para el oyente de artistas que ya le gustan."
+                Kind.DISCOVERY -> "Ahora descubrimientos nuevos para el oyente" + (block.seed?.let { ", parecidos a «$it»" } ?: "") + "."
+                Kind.REQUEST -> "Seguimos con lo que pidió el oyente."
+            }
         }
-        val fact = block.reason?.let { " Dato real de su historial (úsalo con naturalidad, sin sonar a estadística): $it" }.orEmpty()
-        return "$why$fact Cuenta en una frase por qué viene «$title» de $artist, con emoción y cercanía."
+        val fact = block.reason?.let {
+            when (lang) {
+                DjLanguage.ENGLISH -> " Real fact from their history (use it naturally, without sounding like a statistic): $it"
+                DjLanguage.PORTUGUESE -> " Dado real do histórico (use com naturalidade, sem soar como estatística): $it"
+                else -> " Dato real de su historial (úsalo con naturalidad, sin sonar a estadística): $it"
+            }
+        }.orEmpty()
+        val ask = when (lang) {
+            DjLanguage.ENGLISH -> "Tell in one sentence why \"$title\" by $artist is coming, with emotion and closeness."
+            DjLanguage.PORTUGUESE -> "Conte em uma frase por que vem «$title» de $artist, com emoção e proximidade."
+            else -> "Cuenta en una frase por qué viene «$title» de $artist, con emoción y cercanía."
+        }
+        return "$why$fact $ask"
     }
 
     /** Frase de respaldo cuando la IA no responde: también explica el motivo del bloque. */
-    fun fallbackLine(block: Block?, title: String, artist: String, username: String, djName: String, first: Boolean): String {
-        val hi = if (first) "¡Hola${username.takeIf { it.isNotBlank() }?.let { " $it" } ?: ""}! Soy $djName. " else ""
-        val body = when (block?.kind) {
-            Kind.FAVORITES -> listOf(
-                "Empezamos con las que no te sacas de la cabeza: aquí va «$title» de $artist.",
-                "Toca un bloque de tus favoritas. Arrancamos con $artist.",
-            )
-            Kind.THROWBACK -> listOf(
-                "Vamos atrás en el tiempo: hace mucho que no ponías «$title».",
-                "Un regreso al pasado con $artist. A ver si te acuerdas de ésta.",
-            )
-            Kind.ARTIST_NEW -> listOf(
-                "Tú ya conoces a $artist, pero ésta todavía no: «$title».",
-                "Algo de $artist que aún no habías escuchado. Creo que te va a gustar.",
-            )
-            Kind.DISCOVERY -> listOf(
-                "Ahora algo nuevo para ti" + (block.seed?.let { ", parecido a «$it»" } ?: "") + ": «$title» de $artist.",
-                "Te traigo descubrimientos. Empezamos con $artist, creo que te va a gustar.",
-            )
-            Kind.REQUEST, null -> listOf(
-                "Va lo que pediste: «$title» de $artist.",
-                "Seguimos con tu petición. Que suene $artist.",
-            )
+    fun fallbackLine(
+        block: Block?,
+        title: String,
+        artist: String,
+        username: String,
+        djName: String,
+        first: Boolean,
+        language: String = DjLanguage.SPANISH,
+    ): String {
+        val lang = DjLanguage.promptCode(language)
+        val hi = if (!first) "" else when (lang) {
+            DjLanguage.ENGLISH -> "Hey${username.takeIf { it.isNotBlank() }?.let { " $it" } ?: ""}! I'm $djName. "
+            DjLanguage.PORTUGUESE -> "Oi${username.takeIf { it.isNotBlank() }?.let { ", $it" } ?: ""}! Eu sou o $djName. "
+            else -> "¡Hola${username.takeIf { it.isNotBlank() }?.let { " $it" } ?: ""}! Soy $djName. "
+        }
+        val body = when (lang) {
+            DjLanguage.ENGLISH -> when (block?.kind) {
+                Kind.FAVORITES -> listOf(
+                    "We start with the ones stuck in your head: here's \"$title\" by $artist.",
+                    "A block of your favorites. We kick off with $artist.",
+                )
+                Kind.THROWBACK -> listOf(
+                    "Going back in time: you haven't played \"$title\" in ages.",
+                    "A trip to the past with $artist. Let's see if you remember this one.",
+                )
+                Kind.ARTIST_NEW -> listOf(
+                    "You know $artist, but not this one yet: \"$title\".",
+                    "Something from $artist you hadn't heard yet. I think you'll like it.",
+                )
+                Kind.DISCOVERY -> listOf(
+                    "Something new for you" + (block.seed?.let { ", similar to \"$it\"" } ?: "") + ": \"$title\" by $artist.",
+                    "Discoveries coming up. We start with $artist, I think you'll like it.",
+                )
+                Kind.REQUEST, null -> listOf(
+                    "Here's what you asked for: \"$title\" by $artist.",
+                    "Back to your request. Let's hear $artist.",
+                )
+            }
+            DjLanguage.PORTUGUESE -> when (block?.kind) {
+                Kind.FAVORITES -> listOf(
+                    "Começamos com as que não saem da sua cabeça: aí vai «$title» de $artist.",
+                    "Um bloco das suas favoritas. Arrancamos com $artist.",
+                )
+                Kind.THROWBACK -> listOf(
+                    "Voltando no tempo: faz tempo que você não tocava «$title».",
+                    "Uma volta ao passado com $artist. Vamos ver se você lembra dessa.",
+                )
+                Kind.ARTIST_NEW -> listOf(
+                    "Você já conhece $artist, mas essa ainda não: «$title».",
+                    "Algo de $artist que você ainda não tinha ouvido. Acho que vai gostar.",
+                )
+                Kind.DISCOVERY -> listOf(
+                    "Agora algo novo para você" + (block.seed?.let { ", parecido com «$it»" } ?: "") + ": «$title» de $artist.",
+                    "Trouxe descobertas. Começamos com $artist, acho que vai gostar.",
+                )
+                Kind.REQUEST, null -> listOf(
+                    "Vai o que você pediu: «$title» de $artist.",
+                    "Seguimos com o seu pedido. Que venha $artist.",
+                )
+            }
+            else -> when (block?.kind) {
+                Kind.FAVORITES -> listOf(
+                    "Empezamos con las que no te sacas de la cabeza: aquí va «$title» de $artist.",
+                    "Toca un bloque de tus favoritas. Arrancamos con $artist.",
+                )
+                Kind.THROWBACK -> listOf(
+                    "Vamos atrás en el tiempo: hace mucho que no ponías «$title».",
+                    "Un regreso al pasado con $artist. A ver si te acuerdas de ésta.",
+                )
+                Kind.ARTIST_NEW -> listOf(
+                    "Tú ya conoces a $artist, pero ésta todavía no: «$title».",
+                    "Algo de $artist que aún no habías escuchado. Creo que te va a gustar.",
+                )
+                Kind.DISCOVERY -> listOf(
+                    "Ahora algo nuevo para ti" + (block.seed?.let { ", parecido a «$it»" } ?: "") + ": «$title» de $artist.",
+                    "Te traigo descubrimientos. Empezamos con $artist, creo que te va a gustar.",
+                )
+                Kind.REQUEST, null -> listOf(
+                    "Va lo que pediste: «$title» de $artist.",
+                    "Seguimos con tu petición. Que suene $artist.",
+                )
+            }
         }
         return hi + body.random()
     }

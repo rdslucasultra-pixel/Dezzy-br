@@ -64,6 +64,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -76,6 +77,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.dezzy.music.LocalPlayerConnection
 import com.dezzy.music.R
+import com.dezzy.music.ai.DjLanguage
+import com.dezzy.music.constants.DjLanguageKey
 import com.dezzy.music.constants.DjNameKey
 import com.dezzy.music.ui.screens.DJDezzyViewModel
 import com.dezzy.music.ui.screens.DJUiState
@@ -83,10 +86,10 @@ import com.dezzy.music.utils.rememberPreference
 
 /** Peticiones rápidas fijas; se suman a las sugerencias que genera el DJ. */
 private val DjQuickRequests = listOf(
-    R.drawable.bolt to "Más energía",
-    R.drawable.ic_mood_relax to "Algo tranquilo",
-    R.drawable.casino to "Sorpréndeme",
-    R.drawable.new_release to "Sólo canciones nuevas",
+    R.drawable.bolt to R.string.dj_quick_energy,
+    R.drawable.ic_mood_relax to R.string.dj_quick_chill,
+    R.drawable.casino to R.string.dj_quick_surprise,
+    R.drawable.new_release to R.string.dj_quick_new,
 )
 
 /**
@@ -108,7 +111,11 @@ fun DJDezzyPlayerSheet(
     val statusText by viewModel.statusText.collectAsState()
     val vibeCards by viewModel.dynamicVibeCards.collectAsState()
     val (customDjName) = rememberPreference(DjNameKey, "")
+    val (djLanguage) = rememberPreference(DjLanguageKey, "auto")
     val djName = if (customDjName.isNotBlank()) "DJ $customDjName" else "DJ Dezzy"
+    val voicePrompt = stringResource(R.string.dj_sheet_voice_prompt, djName)
+    val voiceUnavailable = stringResource(R.string.dj_sheet_voice_unavailable)
+    val speechLanguage = remember(djLanguage) { DjLanguage.bcp47(djLanguage) }
     var inputText by remember { mutableStateOf("") }
 
     fun submit(text: String) {
@@ -131,10 +138,10 @@ fun DJDezzyPlayerSheet(
     }
 
     val stateLabel = when (uiState) {
-        DJUiState.IDLE -> "En pausa"
-        DJUiState.GENERATING -> "Preparando la mezcla"
-        DJUiState.PLAYING -> "Mezclando para ti"
-        DJUiState.SPEAKING -> "El DJ está hablando"
+        DJUiState.IDLE -> stringResource(R.string.dj_status_paused)
+        DJUiState.GENERATING -> stringResource(R.string.dj_player_state_generating)
+        DJUiState.PLAYING -> stringResource(R.string.dj_player_state_playing)
+        DJUiState.SPEAKING -> stringResource(R.string.dj_player_state_speaking)
     }
 
     ModalBottomSheet(
@@ -222,13 +229,13 @@ fun DJDezzyPlayerSheet(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Iniciar DJ con tu música")
+                    Text(stringResource(R.string.dj_player_start))
                 }
             }
 
             // ── Peticiones rápidas ──
             Text(
-                text = "Pídele algo",
+                text = stringResource(R.string.dj_player_ask),
                 style = MaterialTheme.typography.titleSmall,
                 color = colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -241,7 +248,8 @@ fun DJDezzyPlayerSheet(
                     .padding(horizontal = 24.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                DjQuickRequests.forEach { (icon, label) ->
+                DjQuickRequests.forEach { (icon, labelRes) ->
+                    val label = stringResource(labelRes)
                     SuggestionChip(
                         onClick = { submit(label) },
                         label = { Text(label) },
@@ -279,25 +287,25 @@ fun DJDezzyPlayerSheet(
                     inputText = it
                     viewModel.setUserTyping(it.isNotEmpty())
                 },
-                placeholder = { Text("Escribe o dicta lo que quieres oír") },
+                placeholder = { Text(stringResource(R.string.dj_player_input_placeholder)) },
                 singleLine = true,
                 shape = RoundedCornerShape(28.dp),
                 leadingIcon = {
                     IconButton(onClick = {
                         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "es-ES")
-                            putExtra(RecognizerIntent.EXTRA_PROMPT, "Dile a $djName qué quieres escuchar")
+                            putExtra(RecognizerIntent.EXTRA_LANGUAGE, speechLanguage)
+                            putExtra(RecognizerIntent.EXTRA_PROMPT, voicePrompt)
                         }
                         try {
                             speechLauncher.launch(intent)
                         } catch (_: Exception) {
-                            Toast.makeText(context, "Reconocimiento de voz no disponible", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, voiceUnavailable, Toast.LENGTH_SHORT).show()
                         }
                     }) {
                         Icon(
                             painter = painterResource(R.drawable.mic),
-                            contentDescription = "Dictar petición",
+                            contentDescription = stringResource(R.string.dj_dictate),
                             tint = colorScheme.primary,
                         )
                     }
@@ -310,7 +318,7 @@ fun DJDezzyPlayerSheet(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.arrow_upward),
-                            contentDescription = "Enviar petición",
+                            contentDescription = stringResource(R.string.dj_sheet_send),
                         )
                     }
                 },
@@ -331,7 +339,7 @@ fun DJDezzyPlayerSheet(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(8.dp))
-                Text("Abrir el DJ a pantalla completa")
+                Text(stringResource(R.string.dj_player_open_fullscreen))
             }
         }
     }

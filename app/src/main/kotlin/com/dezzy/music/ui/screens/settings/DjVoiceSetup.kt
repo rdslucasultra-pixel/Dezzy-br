@@ -54,6 +54,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -164,7 +165,7 @@ fun DjVoiceSetup(
                 val v = selectedVoice ?: DjVoice.Voice(DjVoice.defaultVoice(provider), "", "")
                 DjVoice.save(context, provider, key, v.id, v.name)
             }
-            Toast.makeText(context, "Voz del DJ guardada", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.dj_setup_voice_saved), Toast.LENGTH_SHORT).show()
             navigateUpSafe(navController)
         }
     }
@@ -236,7 +237,7 @@ fun DjVoiceSetup(
                             return@VoiceStep
                         }
                         val onError = {
-                            Toast.makeText(context, "No se pudo reproducir la muestra", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.dj_setup_sample_failed), Toast.LENGTH_SHORT).show()
                         }
                         if (v.previewUrl != null) {
                             player.play(v.previewUrl, v.id, onError)
@@ -264,10 +265,10 @@ fun DjVoiceSetup(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (step > 1) {
-                OutlinedButton(onClick = { back() }) { Text("Atrás") }
+                OutlinedButton(onClick = { back() }) { Text(stringResource(R.string.dj_setup_back)) }
             } else {
                 // El cerebro es opcional: sin él, el DJ usa frases fijas.
-                OutlinedButton(onClick = { step = 2 }) { Text("Saltar") }
+                OutlinedButton(onClick = { step = 2 }) { Text(stringResource(R.string.dj_setup_skip)) }
             }
             Spacer(Modifier.weight(1f))
             val last = step == 4 || (step == 2 && provider == DjVoice.FREE)
@@ -291,13 +292,13 @@ fun DjVoiceSetup(
                     }
                 },
             ) {
-                Text(if (last) "Guardar" else "Siguiente")
+                Text(stringResource(if (last) R.string.dj_setup_save else R.string.dj_setup_next))
             }
         }
     }
 
     TopAppBar(
-        title = { Text("Configurar DJ") },
+        title = { Text(stringResource(R.string.dj_setup_title)) },
         navigationIcon = {
             IconButton(onClick = { back() }) {
                 Icon(painterResource(R.drawable.arrow_back), contentDescription = null)
@@ -330,12 +331,18 @@ private fun StepBar(step: Int) {
         }
         Spacer(Modifier.height(6.dp))
         Text(
-            "Paso $step de 4 · " + when (step) {
-                1 -> "Cerebro"
-                2 -> "Proveedor de voz"
-                3 -> "Tu clave"
-                else -> "Elige la voz"
-            },
+            stringResource(
+                R.string.dj_setup_step,
+                step,
+                stringResource(
+                    when (step) {
+                        1 -> R.string.dj_setup_step1
+                        2 -> R.string.dj_setup_step2
+                        3 -> R.string.dj_setup_step3
+                        else -> R.string.dj_setup_step4
+                    },
+                ),
+            ),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -365,12 +372,11 @@ private fun BrainStep(
     onOpenSite: () -> Unit,
 ) {
     StepTitle(
-        "Primero, el cerebro del DJ",
-        "Gemini escribe lo que dice entre canciones. Es gratis con tu cuenta de Google. " +
-            "Si lo saltas, el DJ usa frases fijas.",
+        stringResource(R.string.dj_setup_brain_title),
+        stringResource(R.string.dj_setup_brain_desc),
     )
     KeyField(
-        label = "Clave de Gemini",
+        label = stringResource(R.string.dj_setup_gemini_key),
         placeholder = "AIza…",
         key = key,
         showKey = showKey,
@@ -382,13 +388,13 @@ private fun BrainStep(
     )
     Spacer(Modifier.height(16.dp))
     KeyGuide(
-        title = "Cómo conseguirla gratis (1 minuto)",
+        title = stringResource(R.string.dj_setup_how_to_free),
         steps = listOf(
-            "Entra en Google AI Studio con tu cuenta de Google.",
-            "Pulsa «Create API key».",
-            "Cópiala y vuelve aquí: se pega sola con el botón.",
+            stringResource(R.string.dj_setup_how_to_free_1),
+            stringResource(R.string.dj_setup_how_to_free_2),
+            stringResource(R.string.dj_setup_how_to_free_3),
         ),
-        button = "Abrir Google AI Studio",
+        button = stringResource(R.string.dj_setup_open_ai_studio),
         onOpenSite = onOpenSite,
     )
 }
@@ -397,26 +403,29 @@ private fun BrainStep(
 
 @Composable
 private fun ProviderStep(selected: String, onSelect: (String) -> Unit) {
-    StepTitle("¿Qué voz quieres para tu DJ?", "Puedes cambiarla cuando quieras.")
+    StepTitle(
+        stringResource(R.string.dj_setup_voice_title),
+        stringResource(R.string.dj_setup_voice_desc),
+    )
     ProviderCard(
         selected = selected == DjVoice.ELEVENLABS,
         title = "ElevenLabs",
-        badge = "RECOMENDADA",
-        description = "Las voces más naturales. Tiene plan gratuito con unos 10.000 caracteres al mes.",
+        badge = stringResource(R.string.dj_setup_badge_recommended),
+        description = stringResource(R.string.dj_setup_elevenlabs_desc),
         onClick = { onSelect(DjVoice.ELEVENLABS) },
     )
     ProviderCard(
         selected = selected == DjVoice.OPENAI,
         title = "OpenAI",
-        badge = "TU CLAVE",
-        description = "Voces claras y rápidas. Necesita saldo en tu cuenta de OpenAI.",
+        badge = stringResource(R.string.dj_setup_badge_your_key),
+        description = stringResource(R.string.dj_setup_openai_desc),
         onClick = { onSelect(DjVoice.OPENAI) },
     )
     ProviderCard(
         selected = selected == DjVoice.FREE,
-        title = "Voz gratuita",
-        badge = "GRATIS",
-        description = "Sin clave ni cuenta. Suena más básica.",
+        title = stringResource(R.string.dj_provider_free),
+        badge = stringResource(R.string.dj_setup_badge_free),
+        description = stringResource(R.string.dj_setup_free_desc),
         onClick = { onSelect(DjVoice.FREE) },
     )
 }
@@ -484,11 +493,14 @@ private fun KeyStep(
     onPaste: () -> Unit,
     onOpenSite: () -> Unit,
 ) {
-    val name = DjVoice.providerName(provider)
-    StepTitle("Pega tu clave de $name", "La comprobamos al momento. Se guarda cifrada sólo en este móvil.")
+    val name = providerLabel(provider)
+    StepTitle(
+        stringResource(R.string.dj_setup_key_title, name),
+        stringResource(R.string.dj_setup_key_desc),
+    )
 
     KeyField(
-        label = "Clave de API",
+        label = stringResource(R.string.dj_setup_api_key),
         placeholder = if (provider == DjVoice.OPENAI) "sk-…" else "sk_…",
         key = key,
         showKey = showKey,
@@ -500,21 +512,21 @@ private fun KeyStep(
     )
     Spacer(Modifier.height(16.dp))
     KeyGuide(
-        title = "Cómo conseguirla (1 minuto)",
+        title = stringResource(R.string.dj_setup_how_to),
         steps = if (provider == DjVoice.OPENAI) {
             listOf(
-                "Entra en platform.openai.com con tu cuenta.",
-                "Ve a «API keys» y pulsa «Create new secret key».",
-                "Cópiala y vuelve aquí: se pega sola con el botón.",
+                stringResource(R.string.dj_setup_openai_1),
+                stringResource(R.string.dj_setup_openai_2),
+                stringResource(R.string.dj_setup_how_to_free_3),
             )
         } else {
             listOf(
-                "Crea una cuenta gratis en elevenlabs.io.",
-                "Abre «API Keys» y pulsa «Create API Key».",
-                "Cópiala y vuelve aquí: se pega sola con el botón.",
+                stringResource(R.string.dj_setup_elevenlabs_1),
+                stringResource(R.string.dj_setup_elevenlabs_2),
+                stringResource(R.string.dj_setup_how_to_free_3),
             )
         },
-        button = "Abrir $name",
+        button = stringResource(R.string.dj_setup_open_x, name),
         onOpenSite = onOpenSite,
     )
 }
@@ -541,7 +553,7 @@ private fun KeyField(
         leadingIcon = { Icon(painterResource(R.drawable.key), null) },
         trailingIcon = {
             IconButton(onClick = onPaste) {
-                Icon(painterResource(R.drawable.content_paste), contentDescription = "Pegar")
+                Icon(painterResource(R.drawable.content_paste), contentDescription = stringResource(R.string.dj_setup_paste))
             }
         },
         visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
@@ -552,7 +564,7 @@ private fun KeyField(
             checking -> {
                 CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                 Spacer(Modifier.width(8.dp))
-                Text("Comprobando…", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.dj_setup_checking), style = MaterialTheme.typography.bodySmall)
             }
             check != null -> {
                 Icon(
@@ -569,14 +581,16 @@ private fun KeyField(
                 )
             }
             else -> Text(
-                if (key.isBlank()) "Aún no has pegado ninguna clave" else "Sigue pegando la clave completa",
+                stringResource(if (key.isBlank()) R.string.dj_setup_key_missing else R.string.dj_setup_key_incomplete),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         Spacer(Modifier.weight(1f))
         if (key.isNotBlank()) {
-            TextButton(onClick = onToggleShow) { Text(if (showKey) "Ocultar" else "Ver") }
+            TextButton(onClick = onToggleShow) {
+                Text(stringResource(if (showKey) R.string.dj_setup_hide else R.string.dj_setup_show))
+            }
         }
     }
 }
@@ -634,10 +648,13 @@ private fun VoiceStep(
     onSelect: (DjVoice.Voice) -> Unit,
     onListen: (DjVoice.Voice) -> Unit,
 ) {
-    StepTitle("Elige la voz", "Toca «Escuchar» para oír cada una antes de guardar.")
+    StepTitle(
+        stringResource(R.string.dj_setup_voice_pick),
+        stringResource(R.string.dj_setup_voice_pick_desc),
+    )
     if (voices.isEmpty()) {
         Text(
-            "Tu cuenta no tiene voces disponibles. Se usará la voz predeterminada.",
+            stringResource(R.string.dj_setup_no_voices),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -661,8 +678,20 @@ private fun VoiceStep(
             RadioButton(selected = selected, onClick = { onSelect(v) })
             Column(Modifier.weight(1f)) {
                 Text(v.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                if (v.description.isNotBlank()) {
-                    Text(v.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val description = when (v.id) {
+                    "nova" -> stringResource(R.string.dj_voice_nova)
+                    "coral" -> stringResource(R.string.dj_voice_coral)
+                    "shimmer" -> stringResource(R.string.dj_voice_shimmer)
+                    "sage" -> stringResource(R.string.dj_voice_sage)
+                    "alloy" -> stringResource(R.string.dj_voice_alloy)
+                    "ash" -> stringResource(R.string.dj_voice_ash)
+                    "echo" -> stringResource(R.string.dj_voice_echo)
+                    "onyx" -> stringResource(R.string.dj_voice_onyx)
+                    "fable" -> stringResource(R.string.dj_voice_fable)
+                    else -> v.description
+                }
+                if (description.isNotBlank()) {
+                    Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             TextButton(onClick = { onListen(v) }, enabled = loadingId == null || loadingId == v.id) {
@@ -676,7 +705,7 @@ private fun VoiceStep(
                     )
                 }
                 Spacer(Modifier.width(4.dp))
-                Text(if (playingId == v.id) "Parar" else "Escuchar")
+                Text(stringResource(if (playingId == v.id) R.string.dj_setup_stop else R.string.dj_setup_listen))
             }
         }
     }

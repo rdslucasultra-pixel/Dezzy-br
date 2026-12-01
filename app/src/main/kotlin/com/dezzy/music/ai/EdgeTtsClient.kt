@@ -20,7 +20,8 @@ class EdgeTtsClient(private val client: OkHttpClient) {
     suspend fun synthesize(
         text: String,
         voiceName: String,
-        outputFile: File
+        outputFile: File,
+        language: String = "en-US",
     ): Result<File> = suspendCancellableCoroutine { continuation ->
         
         val requestId = UUID.randomUUID().toString().replace("-", "")
@@ -48,7 +49,7 @@ class EdgeTtsClient(private val client: OkHttpClient) {
                         .replace("<", "&lt;")
                         .replace(">", "&gt;")
                         
-                    val ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='es-MX'>" +
+                    val ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='$language'>" +
                             "<voice name='$voiceName'>" +
                             "<prosody pitch='+0Hz' rate='+0%' volume='+0%'>$escapedText</prosody>" +
                             "</voice></speak>"

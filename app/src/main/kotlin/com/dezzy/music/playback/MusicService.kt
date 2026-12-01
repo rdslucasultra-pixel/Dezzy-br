@@ -7549,20 +7549,40 @@ class MusicService :
                 val prefs = this@MusicService.dataStore.data.first()
                 val customName = prefs[DjNameKey] ?: ""
                 val djName = if (customName.isNotBlank()) "DJ $customName" else "DJ"
+                val language = prefs[com.dezzy.music.constants.DjLanguageKey]
+                    ?: com.dezzy.music.ai.DjLanguage.AUTO
+                val speechLanguage = com.dezzy.music.ai.DjLanguage.bcp47(language)
+                val lang = com.dezzy.music.ai.DjLanguage.promptCode(language)
 
-                val prompt = "El usuario acaba de pedir la canción o artista: $request. Reacciona con asombro y mucha emoción genuina. Habla un poco sobre este artista o canción y preséntalos al estilo de locutores legendarios. Tú eres $djName. Sé breve."
-                
+                val prompt = when (lang) {
+                    com.dezzy.music.ai.DjLanguage.ENGLISH ->
+                        "The user just asked for this song or artist: $request. React with genuine surprise and excitement. Say a little about this artist or song and introduce them like a legendary radio host. You are $djName. Keep it brief."
+                    com.dezzy.music.ai.DjLanguage.PORTUGUESE ->
+                        "O usuário acabou de pedir esta música ou artista: $request. Reaja com surpresa e empolgação genuínas. Fale um pouco sobre este artista ou música e apresente-os como um locutor lendário. Você é $djName. Seja breve."
+                    else ->
+                        "El usuario acaba de pedir la canción o artista: $request. Reacciona con asombro y mucha emoción genuina. Habla un poco sobre este artista o canción y preséntalos al estilo de locutores legendarios. Tú eres $djName. Sé breve."
+                }
+
                 val scriptResult = com.dezzy.music.ai.DjDezzyClient.generateScript(this@MusicService, prompt)
-                val script = scriptResult.getOrElse { "¡Wow! Acabas de pedir $request. ¡Me encanta tu estilo! Aquí la tienes." }
+                val script = scriptResult.getOrElse {
+                    when (lang) {
+                        com.dezzy.music.ai.DjLanguage.ENGLISH ->
+                            "Wow! You just asked for $request. I love your taste! Here it is."
+                        com.dezzy.music.ai.DjLanguage.PORTUGUESE ->
+                            "Uau! Você acabou de pedir $request. Adorei seu gosto! Aqui está."
+                        else ->
+                            "¡Wow! Acabas de pedir $request. ¡Me encanta tu estilo! Aquí la tienes."
+                    }
+                }
                 val id = "dj_inter_${System.currentTimeMillis()}"
                 
                 val djMediaItem = androidx.media3.common.MediaItem.Builder()
                         .setMediaId(id)
-                        .setUri("https://translate.google.com/translate_tts?ie=UTF-8&q=${java.net.URLEncoder.encode(script, "UTF-8")}&tl=es-MX&client=tw-ob")
+                        .setUri("https://translate.google.com/translate_tts?ie=UTF-8&q=${java.net.URLEncoder.encode(script, "UTF-8")}&tl=$speechLanguage&client=tw-ob")
                         .setMediaMetadata(
                             androidx.media3.common.MediaMetadata.Builder()
                                 .setTitle(djName)
-                                .setArtist("Mezcla Especial")
+                                .setArtist(com.dezzy.music.ai.DjMix.ARTIST)
                                 .setArtworkUri(songs.first().mediaMetadata.artworkUri)
                                 .build()
                         )

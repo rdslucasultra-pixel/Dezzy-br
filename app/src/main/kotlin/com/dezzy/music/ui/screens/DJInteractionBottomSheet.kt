@@ -47,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -57,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.dezzy.music.R
+import com.dezzy.music.ai.DjLanguage
 import com.dezzy.music.extensions.togglePlayPause
 import com.dezzy.music.models.MediaMetadata
 import com.dezzy.music.playback.PlayerConnection
@@ -67,9 +69,16 @@ import com.dezzy.music.playback.PlayerConnection
  * esta hoja (mismo aviso de privacidad de siempre).
  */
 @Composable
-fun rememberDjDictation(djName: String, onResult: (String) -> Unit): () -> Unit {
+fun rememberDjDictation(
+    djName: String,
+    languagePreference: String = DjLanguage.AUTO,
+    onResult: (String) -> Unit,
+): () -> Unit {
     val context = LocalContext.current
     val currentOnResult by rememberUpdatedState(onResult)
+    val voicePrompt = stringResource(R.string.dj_sheet_voice_prompt, djName)
+    val voiceUnavailable = stringResource(R.string.dj_sheet_voice_unavailable)
+    val languageTag = remember(languagePreference) { DjLanguage.bcp47(languagePreference) }
     val speechLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -83,13 +92,13 @@ fun rememberDjDictation(djName: String, onResult: (String) -> Unit): () -> Unit 
     return {
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "es-ES")
-            putExtra(RecognizerIntent.EXTRA_PROMPT, "Dile a $djName qué quieres escuchar...")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
+            putExtra(RecognizerIntent.EXTRA_PROMPT, voicePrompt)
         }
         try {
             speechLauncher.launch(intent)
         } catch (e: Exception) {
-            Toast.makeText(context, "Reconocimiento de voz no disponible", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, voiceUnavailable, Toast.LENGTH_SHORT).show()
         }
     }
 }
@@ -111,7 +120,10 @@ fun DJInteractionBottomSheet(
 ) {
     var inputText by remember { mutableStateOf("") }
     val (customDjName) = com.dezzy.music.utils.rememberPreference(com.dezzy.music.constants.DjNameKey, "")
+    val (djLanguage) = com.dezzy.music.utils.rememberPreference(com.dezzy.music.constants.DjLanguageKey, "auto")
     val djName = if (customDjName.isNotBlank()) "DJ $customDjName" else "DJ Dezzy"
+    val pickVibeRequest = stringResource(R.string.dj_pick_vibe_request)
+    val unknownArtist = stringResource(R.string.unknown)
 
     val dynamicCards by viewModel.dynamicVibeCards.collectAsState()
     val isPlaying by (playerConnection?.isPlaying ?: kotlinx.coroutines.flow.MutableStateFlow(false)).collectAsState()
@@ -126,7 +138,7 @@ fun DJInteractionBottomSheet(
         }
     }
 
-    val startDictation = rememberDjDictation(djName) { submitRequest(it) }
+    val startDictation = rememberDjDictation(djName, djLanguage) { submitRequest(it) }
 
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
@@ -143,7 +155,7 @@ fun DJInteractionBottomSheet(
                 .imePadding()
         ) {
             Text(
-                text = "Soy tu $djName. ¿Qué quieres escuchar?",
+                text = stringResource(R.string.dj_sheet_greeting, djName),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -159,7 +171,7 @@ fun DJInteractionBottomSheet(
             ) {
                 item(key = "pick-for-me") {
                     Surface(
-                        onClick = { submitRequest("Elige tú una vibra fresca y variada que me sorprenda") },
+                        onClick = { submitRequest(pickVibeRequest) },
                         shape = RoundedCornerShape(16.dp),
                         color = MaterialTheme.colorScheme.primaryContainer,
                         modifier = Modifier
@@ -177,7 +189,10 @@ fun DJInteractionBottomSheet(
                                 modifier = Modifier.size(24.dp)
                             )
                             Text(
-                                text = "Elige tú, ${customDjName.ifBlank { "Dezzy" }}",
+                                text = stringResource(
+                                    R.string.dj_pick_vibe_button,
+                                    customDjName.ifBlank { "Dezzy" },
+                                ),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -218,7 +233,7 @@ fun DJInteractionBottomSheet(
                 OutlinedTextField(
                     value = inputText,
                     onValueChange = { inputText = it },
-                    placeholder = { Text("Pídele algo al DJ") },
+                    placeholder = { Text(stringResource(R.string.dj_ask_placeholder)) },
                     singleLine = true,
                     shape = RoundedCornerShape(28.dp),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -238,7 +253,9 @@ fun DJInteractionBottomSheet(
                 ) {
                     Icon(
                         painter = painterResource(if (inputText.isNotBlank()) R.drawable.send else R.drawable.mic),
-                        contentDescription = if (inputText.isNotBlank()) "Enviar petición" else "Dictar petición",
+                        contentDescription = stringResource(
+                            if (inputText.isNotBlank()) R.string.dj_sheet_send else R.string.dj_dictate,
+                        ),
                     )
                 }
             }
@@ -273,7 +290,7 @@ fun DJInteractionBottomSheet(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = mediaMetadata.artists.joinToString { it.name }.ifEmpty { "Desconocido" },
+                                text = mediaMetadata.artists.joinToString { it.name }.ifEmpty { unknownArtist },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -283,7 +300,7 @@ fun DJInteractionBottomSheet(
                         IconButton(onClick = { playerConnection?.player?.togglePlayPause() }) {
                             Icon(
                                 painter = painterResource(if (isPlaying) R.drawable.pause else R.drawable.play),
-                                contentDescription = if (isPlaying) "Pausar" else "Reproducir",
+                                contentDescription = stringResource(if (isPlaying) R.string.dj_pause else R.string.play),
                                 tint = MaterialTheme.colorScheme.onSurface,
                             )
                         }
@@ -306,7 +323,7 @@ fun DJInteractionBottomSheet(
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = "No compartas datos confidenciales con nuestro DJ con IA. Tu petición se procesa para elegir la música.",
+                    text = stringResource(R.string.dj_sheet_privacy),
                     style = MaterialTheme.typography.bodySmall,
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

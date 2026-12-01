@@ -11,6 +11,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import com.dezzy.music.R
 import com.dezzy.music.ai.DjDezzyClient
+import com.dezzy.music.ai.DjLanguage
 import com.dezzy.music.ai.DjSetBuilder
 import com.dezzy.music.ai.TasteProfile
 import com.dezzy.music.ai.OmniVoiceTtsClient
@@ -61,7 +62,7 @@ class DJDezzyViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(DJUiState.IDLE)
     val uiState: StateFlow<DJUiState> = _uiState
 
-    private val _statusText = MutableStateFlow("Toca el orbe para iniciar")
+    private val _statusText = MutableStateFlow(context.getString(R.string.dj_vm_tap_orb))
     val statusText: StateFlow<String> = _statusText
 
     private val _djAudioSessionId = MutableStateFlow(0)
@@ -74,13 +75,13 @@ class DJDezzyViewModel @Inject constructor(
     private val _djScript = MutableStateFlow<String?>(null)
     val djScript: StateFlow<String?> = _djScript.asStateFlow()
 
-    private val _dynamicVibeCards = MutableStateFlow<List<String>>(
+    private val _dynamicVibeCards = MutableStateFlow(
         listOf(
-            "Ritmos de power pop para relajarme esta noche",
-            "Canciones de lo-fi house atmosférico",
-            "Alternativo intenso que tienes en tu playlist",
-            "Éxitos de trap y reggaetón para motivar"
-        )
+            R.string.dj_vibe_default_1,
+            R.string.dj_vibe_default_2,
+            R.string.dj_vibe_default_3,
+            R.string.dj_vibe_default_4,
+        ).map { context.getString(it) },
     )
     val dynamicVibeCards: StateFlow<List<String>> = _dynamicVibeCards.asStateFlow()
 
@@ -108,7 +109,7 @@ class DJDezzyViewModel @Inject constructor(
         val ok = com.dezzy.music.ai.DjVoice.geminiKey(context).isNotBlank()
         _hasBrain.value = ok
         if (!ok) {
-            _statusText.value = "Configura tus claves para que el DJ pueda mezclar"
+            _statusText.value = context.getString(R.string.dj_vm_need_keys)
             _uiState.value = DJUiState.IDLE
         }
         return ok
@@ -121,12 +122,14 @@ class DJDezzyViewModel @Inject constructor(
     private suspend fun askTaste(playerConnection: PlayerConnection, djName: String, username: String, djLanguage: String) {
         _askingTaste.value = true
         _uiState.value = DJUiState.IDLE
-        val en = djLanguage == "en"
         val shortName = djName.removePrefix("DJ ").ifBlank { "Dezzy" }
-        val fallback = if (en) {
-            "Hi${if (username.isNotBlank()) " $username" else ""}, I'm $shortName. I don't know you yet: tell me what you like (artists, genres, the mood you're in) and I'll build you a station around it."
-        } else {
-            "Hola${if (username.isNotBlank()) ", $username" else ""}, soy $shortName. Todavía no te conozco: cuéntame qué te gusta (artistas, géneros, el plan que tienes) y te pongo una estación basada en eso."
+        val fallback = when (DjLanguage.promptCode(djLanguage)) {
+            DjLanguage.ENGLISH ->
+                "Hi${if (username.isNotBlank()) " $username" else ""}, I'm $shortName. I don't know you yet: tell me what you like (artists, genres, the mood you're in) and I'll build you a station around it."
+            DjLanguage.PORTUGUESE ->
+                "Oi${if (username.isNotBlank()) ", $username" else ""}, eu sou o $shortName. Ainda não te conheço: me conte do que você gosta (artistas, gêneros, o clima que você quer) e eu monto uma estação com base nisso."
+            else ->
+                "Hola${if (username.isNotBlank()) ", $username" else ""}, soy $shortName. Todavía no te conozco: cuéntame qué te gusta (artistas, géneros, el plan que tienes) y te pongo una estación basada en eso."
         }
         _djScript.value = fallback
         val line = GeminiDjClient(httpClient, com.dezzy.music.ai.DjVoice.geminiKey(context)).generateTasteQuestion(
@@ -160,8 +163,13 @@ class DJDezzyViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val topSongs = database.songsByPlayTimeAsc().first().reversed().take(5)
-                val topContext = topSongs.joinToString(", ") { "${it.title} de ${it.artists.firstOrNull()?.name ?: "Unknown"}" }
-                val cards = GeminiDjClient(httpClient, com.dezzy.music.ai.DjVoice.geminiKey(context)).generateVibeCards(topContext)
+                val topContext = topSongs.joinToString(", ") {
+                    "${it.title} - ${it.artists.firstOrNull()?.name ?: "Unknown"}"
+                }
+                val djLanguage = context.dataStore.data.first()[com.dezzy.music.constants.DjLanguageKey]
+                    ?: DjLanguage.AUTO
+                val cards = GeminiDjClient(httpClient, com.dezzy.music.ai.DjVoice.geminiKey(context))
+                    .generateVibeCards(topContext, djLanguage)
                 if (cards.isNotEmpty()) {
                     _dynamicVibeCards.value = cards
                 }
@@ -215,16 +223,16 @@ class DJDezzyViewModel @Inject constructor(
             if (savedTaste().isBlank()) {
                 context.dataStore.edit { it[com.dezzy.music.constants.DjTasteKey] = requestText.trim().take(300) }
             }
-            _statusText.value = "Analizando el sentimiento de tu mensaje..."
+            _statusText.value = context.getString(R.string.dj_vm_analyzing)
             val sentiment = fetchSentiment(requestText)
             val contextualRequest = "$requestText (El usuario se siente $sentiment)"
             loadProfile()
 
-            _statusText.value = "Interpretando tu petición con IA..."
+            _statusText.value = context.getString(R.string.dj_vm_interpreting)
             _uiState.value = DJUiState.GENERATING
             val intelligentQuery = GeminiDjClient(httpClient, com.dezzy.music.ai.DjVoice.geminiKey(context)).generateSearchQuery(requestText, sentiment).getOrDefault(requestText)
 
-            _statusText.value = "Buscando \"$intelligentQuery\"..."
+            _statusText.value = context.getString(R.string.dj_vm_searching, intelligentQuery)
             // Playlists de ese ambiente + tu gusto; no canciones que sólo repiten las palabras.
             val current = profile
             // «Elige tu vibra» y similares no dicen nada concreto: tu sesión de siempre, no una búsqueda.
@@ -235,7 +243,7 @@ class DJDezzyViewModel @Inject constructor(
                 ?: DjSetBuilder.buildForRequest(requestText, intelligentQuery, current).takeIf { it.items.isNotEmpty() }
                 ?: current?.let { p -> runCatching { DjSetBuilder.buildSession(p) }.getOrNull() }
                 ?: DjSetBuilder.DjSet.EMPTY
-            _statusText.value = "Armando la sesión a tu gusto..."
+            _statusText.value = context.getString(R.string.dj_vm_building)
 
             val mediaItems = requestSet.items
 
@@ -249,12 +257,13 @@ class DJDezzyViewModel @Inject constructor(
                 val customName = prefs[com.dezzy.music.constants.DjNameKey] ?: ""
                 val djLanguage = prefs[com.dezzy.music.constants.DjLanguageKey] ?: "auto"
                 val djName = if (customName.isNotBlank()) "DJ $customName" else "DJ Dezzy"
-                val username = prefs[com.dezzy.music.constants.UsernameKey] ?: "Oyente"
+                val username = prefs[com.dezzy.music.constants.UsernameKey]
+                    ?: context.getString(R.string.dj_listener_default)
                 val firstSong = mediaItems.first()
                 generateAndPlayDjTrack(playerConnection, djName, username, djLanguage, firstSong.mediaMetadata.title.toString(), firstSong.mediaMetadata.artist.toString(), isFirstSong = true, customRequest = contextualRequest)
                 startMonitoringQueue(playerConnection, djName, username, djLanguage)
             } else {
-                _statusText.value = "No encontré nada para \"$requestText\""
+                _statusText.value = context.getString(R.string.dj_vm_nothing_found, requestText)
                 _uiState.value = DJUiState.IDLE
             }
         }
@@ -280,10 +289,10 @@ class DJDezzyViewModel @Inject constructor(
 
             try {
                 _uiState.value = DJUiState.GENERATING
-                _statusText.value = "Pensando..."
+                _statusText.value = context.getString(R.string.dj_vm_thinking)
 
                 if (userRequest == null) {
-                    _statusText.value = "Armando tu sesión: favoritas, recuerdos y descubrimientos..."
+                    _statusText.value = context.getString(R.string.dj_vm_building_blocks)
                     val session = loadProfile()?.let { p -> runCatching { DjSetBuilder.buildSession(p) }.getOrNull() }
                     if (session != null && session.items.size >= 5) {
                         djSet = session
@@ -298,8 +307,16 @@ class DJDezzyViewModel @Inject constructor(
                         generateAndPlayDjTrack(
                             playerConnection, djName, username, djLanguage, firstTitle, firstArtist,
                             isFirstSong = true,
-                            customRequest = block?.let { DjSetBuilder.describe(it, firstTitle, firstArtist, first = true) },
-                            fallback = DjSetBuilder.fallbackLine(block, firstTitle, firstArtist, username, djName, first = true),
+                            customRequest = block?.let {
+                                DjSetBuilder.describe(
+                                    it, firstTitle, firstArtist, first = true,
+                                    language = DjLanguage.promptCode(djLanguage),
+                                )
+                            },
+                            fallback = DjSetBuilder.fallbackLine(
+                                block, firstTitle, firstArtist, username, djName, first = true,
+                                language = DjLanguage.promptCode(djLanguage),
+                            ),
                         )
                         startMonitoringQueue(playerConnection, djName, username, djLanguage)
                         return@launch
@@ -313,10 +330,12 @@ class DJDezzyViewModel @Inject constructor(
                         .ifBlank { savedTaste() }
 
                 val geminiClient = GeminiDjClient(httpClient, com.dezzy.music.ai.DjVoice.geminiKey(context))
-                val requestText = userRequest ?: "Armame un mix para descubrir musica fresca basándote en: $topContext"
+                val requestText = userRequest ?: "Build me a mix to discover fresh music based on: $topContext"
 
-                _statusText.value = "Preparando tu mezcla..."
-                val agentResponseResult = runCatching { geminiClient.executeAgentTask(requestText, "animado", djName) }.getOrNull()
+                _statusText.value = context.getString(R.string.dj_vm_preparing)
+                val agentResponseResult = runCatching {
+                    geminiClient.executeAgentTask(requestText, "upbeat", djName, djLanguage)
+                }.getOrNull()
 
                 val agentRes = if (agentResponseResult?.isSuccess == true) {
                     agentResponseResult.getOrThrow()
@@ -326,12 +345,24 @@ class DJDezzyViewModel @Inject constructor(
                         val favArtist = topSongs.first().artists.firstOrNull()?.name ?: topSongs.first().title
                         "$favArtist mix"
                     } else {
-                        "Grandes éxitos mix"
+                        "greatest hits mix"
                     }
-                    val fallbackGreeting = if (username.isNotBlank()) {
-                        "¡Qué tal $username! Soy $djName. He preparado esta sesión especial para ti. ¡Súbele al volumen!"
-                    } else {
-                        "¡Qué tal! Soy $djName. He preparado una selección exclusiva para ti. ¡A disfrutar la música!"
+                    val fallbackGreeting = when (DjLanguage.promptCode(djLanguage)) {
+                        DjLanguage.ENGLISH -> if (username.isNotBlank()) {
+                            "Hey $username! I'm $djName. I put this special session together for you. Turn it up!"
+                        } else {
+                            "Hey! I'm $djName. I put an exclusive selection together for you. Enjoy the music!"
+                        }
+                        DjLanguage.PORTUGUESE -> if (username.isNotBlank()) {
+                            "E aí, $username! Eu sou o $djName. Preparei esta sessão especial para você. Aumenta o volume!"
+                        } else {
+                            "E aí! Eu sou o $djName. Preparei uma seleção exclusiva para você. Curta a música!"
+                        }
+                        else -> if (username.isNotBlank()) {
+                            "¡Qué tal $username! Soy $djName. He preparado esta sesión especial para ti. ¡Súbele al volumen!"
+                        } else {
+                            "¡Qué tal! Soy $djName. He preparado una selección exclusiva para ti. ¡A disfrutar la música!"
+                        }
                     }
                     com.dezzy.music.ai.GeminiDjClient.AgentResponse(
                         action = "PLAY_MUSIC",
@@ -381,7 +412,7 @@ class DJDezzyViewModel @Inject constructor(
                         }
                     }
                 } else if (agentRes.action == "PLAY_MUSIC" && agentRes.searchQuery != null) {
-                    _statusText.value = "Buscando canciones..."
+                    _statusText.value = context.getString(R.string.dj_vm_finding)
                     var agentSet = DjSetBuilder.buildForRequest(userRequest ?: agentRes.searchQuery, agentRes.searchQuery, profile)
 
                     if (agentSet.items.isEmpty()) {
@@ -425,14 +456,14 @@ class DJDezzyViewModel @Inject constructor(
                     startMonitoringQueue(playerConnection, djName, username, djLanguage)
                 } else {
                     withContext(Dispatchers.Main) {
-                        _statusText.value = "$djName al aire"
+                        _statusText.value = context.getString(R.string.dj_vm_on_air, djName)
                         _uiState.value = DJUiState.IDLE
                     }
                 }
 
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
-                    _statusText.value = "$djName al aire"
+                    _statusText.value = context.getString(R.string.dj_vm_on_air, djName)
                     _uiState.value = DJUiState.IDLE
                 }
             }
@@ -507,9 +538,12 @@ class DJDezzyViewModel @Inject constructor(
                     lastSpokenIndex = index
 
                     val contextualRequest = when {
-                        block != null -> DjSetBuilder.describe(block, songTitle, artistName, first = false)
+                        block != null -> DjSetBuilder.describe(
+                            block, songTitle, artistName, first = false,
+                            language = DjLanguage.promptCode(djLanguage),
+                        )
                         previousSongTitle.isNotEmpty() ->
-                            "Acabamos de escuchar $previousSongTitle de $previousArtistName, y ahora viene $songTitle de $artistName. Haz una transición fluida."
+                            "We just played $previousSongTitle by $previousArtistName, and now comes $songTitle by $artistName. Make a smooth transition."
                         else -> null
                     }
 
@@ -517,7 +551,12 @@ class DJDezzyViewModel @Inject constructor(
                         playerConnection, djName, username, djLanguage, songTitle, artistName,
                         isFirstSong = false,
                         customRequest = contextualRequest,
-                        fallback = block?.let { DjSetBuilder.fallbackLine(it, songTitle, artistName, username, djName, first = false) },
+                        fallback = block?.let {
+                            DjSetBuilder.fallbackLine(
+                                it, songTitle, artistName, username, djName, first = false,
+                                language = DjLanguage.promptCode(djLanguage),
+                            )
+                        },
                     )
                 }
 
@@ -594,7 +633,7 @@ class DJDezzyViewModel @Inject constructor(
         fallback: String? = null,
     ) {
         withContext(Dispatchers.IO) {
-            _statusText.value = "Escribiendo guion con Gemini..."
+            _statusText.value = context.getString(R.string.dj_vm_writing)
 
             val httpClient = OkHttpClient.Builder()
                 .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
@@ -607,19 +646,52 @@ class DJDezzyViewModel @Inject constructor(
                 recentLines = if (isFirstSong) emptyList() else recentLines.toList(),
             )
             if (isFirstSong) recentLines.clear()
+            val lang = DjLanguage.promptCode(djLanguage)
             val script = scriptResult.getOrElse {
                 fallback ?: if (isFirstSong) {
-                    listOf(
-                        "¡Hola $username! Soy $djName. Aquí viene una mezcla espectacular empezando con $songTitle. ¡Súbele al volumen!",
-                        "¿Qué tal $username? Te habla $djName. He preparado esta sesión para ti. ¡Que suene la música con $artistName!"
-                    ).random()
+                    when (lang) {
+                        DjLanguage.ENGLISH -> listOf(
+                            "Hey $username! I'm $djName. Here comes a great mix starting with $songTitle. Turn it up!",
+                            "What's up $username? This is $djName. I put this session together for you. Let's hear $artistName!",
+                        )
+                        DjLanguage.PORTUGUESE -> listOf(
+                            "Oi, $username! Eu sou o $djName. Aí vem uma mistura especial começando com $songTitle. Aumenta o volume!",
+                            "E aí, $username? Aqui é o $djName. Preparei esta sessão para você. Que venha $artistName!",
+                        )
+                        else -> listOf(
+                            "¡Hola $username! Soy $djName. Aquí viene una mezcla espectacular empezando con $songTitle. ¡Súbele al volumen!",
+                            "¿Qué tal $username? Te habla $djName. He preparado esta sesión para ti. ¡Que suene la música con $artistName!",
+                        )
+                    }.random()
                 } else {
-                    listOf(
-                        "Ahora, $artistName con «$songTitle».",
-                        "Va «$songTitle». Atento a cómo arranca.",
-                        "Cambio de aires: $artistName.",
-                        "Ésta de $artistName me encanta. «$songTitle».",
-                    ).filterNot { line -> recentLines.any { it == line } }.ifEmpty { listOf("Que suene $artistName.") }.random()
+                    when (lang) {
+                        DjLanguage.ENGLISH -> listOf(
+                            "Now, $artistName with \"$songTitle\".",
+                            "Here's \"$songTitle\". Listen to how it starts.",
+                            "Change of pace: $artistName.",
+                            "I love this one by $artistName. \"$songTitle\".",
+                        )
+                        DjLanguage.PORTUGUESE -> listOf(
+                            "Agora, $artistName com «$songTitle».",
+                            "Lá vem «$songTitle». Presta atenção em como começa.",
+                            "Mudando de ares: $artistName.",
+                            "Essa do $artistName eu adoro. «$songTitle».",
+                        )
+                        else -> listOf(
+                            "Ahora, $artistName con «$songTitle».",
+                            "Va «$songTitle». Atento a cómo arranca.",
+                            "Cambio de aires: $artistName.",
+                            "Ésta de $artistName me encanta. «$songTitle».",
+                        )
+                    }.filterNot { line -> recentLines.any { it == line } }.ifEmpty {
+                        listOf(
+                            when (lang) {
+                                DjLanguage.ENGLISH -> "Let's hear $artistName."
+                                DjLanguage.PORTUGUESE -> "Que venha $artistName."
+                                else -> "Que suene $artistName."
+                            },
+                        )
+                    }.random()
                 }
             }
 
@@ -637,11 +709,14 @@ class DJDezzyViewModel @Inject constructor(
         after: DJUiState = DJUiState.PLAYING,
     ) {
         withContext(Dispatchers.IO) {
-            _statusText.value = "Grabando locución..."
+            _statusText.value = context.getString(R.string.dj_vm_recording)
             val timestamp = System.currentTimeMillis()
             val outputFile = File(context.cacheDir, "dj_intro_$timestamp.mp3")
 
             // Voz de pago con la clave del usuario (Ajustes › DJ); sin clave, la voz gratuita.
+            val speechLanguage = DjLanguage.bcp47(
+                context.dataStore.data.first()[com.dezzy.music.constants.DjLanguageKey] ?: DjLanguage.AUTO,
+            )
             val ttsResult = com.dezzy.music.ai.DjVoice.synthesize(context, script, outputFile)
             var ttsError = ""
             val audioUri = if (ttsResult.isSuccess) {
@@ -654,12 +729,12 @@ class DJDezzyViewModel @Inject constructor(
                 } else {
                     ttsError = fallbackResult.exceptionOrNull()?.message ?: "Error desconocido"
                     val encodedScript = java.net.URLEncoder.encode(script, "UTF-8")
-                    "https://translate.google.com/translate_tts?ie=UTF-8&q=$encodedScript&tl=es-MX&client=tw-ob"
+                    "https://translate.google.com/translate_tts?ie=UTF-8&q=$encodedScript&tl=$speechLanguage&client=tw-ob"
                 }
             }
 
             _djScript.value = script
-            _statusText.value = "$djName al aire"
+            _statusText.value = context.getString(R.string.dj_vm_on_air, djName)
 
             withContext(Dispatchers.Main) {
                 playerConnection.player.volume = 0.2f
@@ -686,7 +761,7 @@ class DJDezzyViewModel @Inject constructor(
                 }
 
                 if (ttsError.isEmpty()) {
-                    _statusText.value = "$djName al aire"
+                    _statusText.value = context.getString(R.string.dj_vm_on_air, djName)
                 }
             }
         }

@@ -8,6 +8,7 @@ package com.dezzy.music.ai
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import com.dezzy.music.constants.DjGeminiKeyKey
+import com.dezzy.music.constants.DjLanguageKey
 import com.dezzy.music.constants.DjStyleKey
 import com.dezzy.music.constants.DjTtsApiKeyKey
 import com.dezzy.music.constants.DjTtsProviderKey
@@ -243,7 +244,15 @@ object DjVoice {
         val key = apiKey(context)
         if (key.isBlank()) return Result.failure(IllegalStateException("Sin clave"))
         val voice = voiceFor(provider, context.dataStore.getAsync(DjVoiceKey, ""))
-        return synthesizeWith(provider, key, voice, text, out, context.dataStore.getAsync(DjStyleKey, "radio"))
+        return synthesizeWith(
+            provider = provider,
+            key = key,
+            voice = voice,
+            text = text,
+            out = out,
+            style = context.dataStore.getAsync(DjStyleKey, "radio"),
+            language = context.dataStore.getAsync(DjLanguageKey, DjLanguage.AUTO),
+        )
     }
 
     /** Igual que [synthesize] pero con lo que se está eligiendo en el asistente (para «Probar»). */
@@ -254,6 +263,7 @@ object DjVoice {
         text: String,
         out: File,
         style: String = "radio",
+        language: String = DjLanguage.AUTO,
     ): Result<File> =
         withContext(Dispatchers.IO) {
             runCatching {
@@ -274,7 +284,7 @@ object DjVoice {
                                 .put("input", text)
                                 .put("voice", voice)
                                 .put("response_format", "mp3")
-                                .put("instructions", styleInstructions(style))
+                                .put("instructions", styleInstructions(style, language))
                                 .toString()
                                 .toRequestBody(JSON),
                         )
@@ -289,11 +299,24 @@ object DjVoice {
             }
         }
 
-    private fun styleInstructions(style: String) = when (style) {
-        "party" -> "Habla como un DJ de club: mucha energía, ritmo rápido y alegría."
-        "chill" -> "Habla tranquilo, cálido y pausado, como radio de madrugada."
-        else -> "Habla como un locutor de radio cercano y con ritmo."
-    }
+    private fun styleInstructions(style: String, language: String): String =
+        when (DjLanguage.promptCode(language)) {
+            DjLanguage.ENGLISH -> when (style) {
+                "party" -> "Speak like a club DJ: high energy, fast rhythm and joy."
+                "chill" -> "Speak calmly, warm and slow, like late-night radio."
+                else -> "Speak like a close, rhythmic radio host."
+            }
+            DjLanguage.PORTUGUESE -> when (style) {
+                "party" -> "Fale como um DJ de balada: muita energia, ritmo rápido e alegria."
+                "chill" -> "Fale com calma, de forma acolhedora e pausada, como rádio de madrugada."
+                else -> "Fale como um locutor de rádio próximo e com ritmo."
+            }
+            else -> when (style) {
+                "party" -> "Habla como un DJ de club: mucha energía, ritmo rápido y alegría."
+                "chill" -> "Habla tranquilo, cálido y pausado, como radio de madrugada."
+                else -> "Habla como un locutor de radio cercano y con ritmo."
+            }
+        }
 
     private val JSON = "application/json; charset=utf-8".toMediaType()
 }
