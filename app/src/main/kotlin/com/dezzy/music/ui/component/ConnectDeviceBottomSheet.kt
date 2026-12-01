@@ -711,7 +711,7 @@ fun ConnectDeviceBottomSheet(
                 DeviceRow(
                     icon = R.drawable.speaker,
                     title = stringResource(R.string.more_audio_outputs),
-                    subtitle = "Abrir el selector del sistema",
+                    subtitle = stringResource(R.string.hc_abrir_selector),
                     state = DeviceRowState.Idle,
                     onClick = { openSystemOutputSwitcher(context) },
                     trailing = {
@@ -759,7 +759,7 @@ fun ConnectDeviceBottomSheet(
         AlertDialog(
             onDismissRequest = { pendingCastRoute = null },
             icon = { Icon(painterResource(R.drawable.cast), contentDescription = null) },
-            title = { Text("Chromecast (Beta)") },
+            title = { Text(stringResource(R.string.hc_chromecast_beta)) },
             text = {
                 Text(
                     stringResource(R.string.cast_beta_note)
@@ -771,7 +771,7 @@ fun ConnectDeviceBottomSheet(
                     pendingCastRoute = null
                     route.select()
                     onDismissRequest()
-                }) { Text("Transmitir") }
+                }) { Text(stringResource(R.string.hc_cast)) }
             },
             dismissButton = {
                 TextButton(onClick = { pendingCastRoute = null }) { Text(stringResource(R.string.action_not_now)) }
@@ -1258,7 +1258,7 @@ private fun ConnectByIpDialog(onDismiss: () -> Unit, onConnect: (String, Int) ->
                     placeholder = { Text("192.168.1.20") },
                     isError = text.isNotBlank() && parsed == null,
                     supportingText = {
-                        if (text.isNotBlank() && parsed == null) Text("Dirección no válida")
+                        if (text.isNotBlank() && parsed == null) Text(stringResource(R.string.hc_invalid_address))
                     },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                     modifier = Modifier
@@ -1605,7 +1605,7 @@ private fun DezzyActiveCard(
             NowPlayingOnCard(
                 icon = R.drawable.smartphone,
                 title = phoneName,
-                subtitle = "Suena aquí y en ${members.joinToString(", ") { it.name }}",
+                subtitle = stringResource(R.string.hc_suena_aqui, members.joinToString(", ") { it.name }),
                 trailing = null,
                 output = output,
                 onOutputClick = onOpenOutput,
@@ -1793,7 +1793,7 @@ private fun DezzyControlSelector(controlAll: Boolean, modifier: Modifier = Modif
                 onClick = { DezzyConnectSession.setControlAll(true) },
                 shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
                 icon = { SegmentedButtonDefaults.Icon(controlAll) { Icon(painterResource(R.drawable.group), null, Modifier.size(18.dp)) } },
-            ) { Text("Todos") }
+            ) { Text(stringResource(R.string.hc_all)) }
             SegmentedButton(
                 selected = !controlAll,
                 onClick = { DezzyConnectSession.setControlAll(false) },
@@ -1825,7 +1825,7 @@ private fun DezzySyncCard(drift: Int?, modifier: Modifier = Modifier) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(16.dp)) {
             Icon(painterResource(R.drawable.sync), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(12.dp))
-            Text("Sincronía", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.hc_sync_label), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
             DriftChip(drift)
         }
     }
@@ -1865,7 +1865,7 @@ private fun DezzyOffsetCard(member: DezzyConnectSession.Member, modifier: Modifi
             var value by remember { mutableFloatStateOf(member.offset.toFloat()) }
             LaunchedEffect(member.offset) { value = member.offset.toFloat() }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Ajuste", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.hc_adjust), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Slider(
                     value = value,
                     onValueChange = { value = (it / 10f).roundToInt() * 10f },

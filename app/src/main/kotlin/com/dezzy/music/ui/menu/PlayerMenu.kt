@@ -503,7 +503,7 @@ fun ColumnScope.PlayerMenu(
             MenuGroupItem(
                 iconRes = R.drawable.graphic_eq,
                 title = "DJ Dezzy",
-                supporting = "Pídele música escribiendo o con tu voz",
+                supporting = stringResource(R.string.hc_pidele_musica),
                 onClick = { goTo("dj_dezzy") },
             )
         }
@@ -535,7 +535,7 @@ fun ColumnScope.PlayerMenu(
                 }
                 MenuGroupItem(
                     iconRes = R.drawable.mic,
-                    title = "Separación de pistas",
+                    title = stringResource(R.string.hc_separacion_pistas),
                     supporting = vocalSummary,
                     onClick = { showVocalIsolationDialog = true },
                 )
@@ -553,7 +553,7 @@ fun ColumnScope.PlayerMenu(
                 }
                 MenuGroupItem(
                     iconRes = R.drawable.auto_awesome,
-                    title = "Atmósfera (Muffled & Reverb)",
+                    title = stringResource(R.string.hc_atmosfera),
                     supporting = atmSummary,
                     onClick = { showAtmosphereDialog = true },
                 )
@@ -725,7 +725,7 @@ fun ColumnScope.PlayerMenu(
             item {
                 MenuGroupItem(
                     iconRes = R.drawable.settings,
-                    title = "Ajustes del reproductor",
+                    title = stringResource(R.string.hc_ajustes_reproductor),
                     onClick = { goTo("settings/player") },
                 )
             }

@@ -108,7 +108,7 @@ fun SpotifyLoginScreen(navController: NavController) {
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text("Iniciar sesion en Spotify") },
+            title = { Text(stringResource(R.string.hc_login_spotify)) },
             navigationIcon = {
                 IconButton(
                     onClick = navController::navigateUp,

@@ -102,7 +102,7 @@ enum class WelcomePlatform(
     YOUTUBE_MUSIC(
         id = "youtube_music",
         displayName = "YouTube Music",
-        subtitle = "Tu inicio, mixes y videoclips",
+        subtitle = stringResource(R.string.hc_tu_inicio),
         iconRes = R.drawable.ic_brand_youtube_music,
         gradient = listOf(Color(0xFF4A1010), Color(0xFF2E1414), Color(0xFF1C1A1A)),
         buttonBg = Color.White,
@@ -111,7 +111,7 @@ enum class WelcomePlatform(
     SPOTIFY(
         id = "spotify",
         displayName = "Spotify",
-        subtitle = "Playlists, me gusta y artistas",
+        subtitle = stringResource(R.string.hc_playlists_gusta_artistas),
         iconRes = R.drawable.ic_brand_spotify,
         gradient = listOf(Color(0xFF0F3D22), Color(0xFF162B1D), Color(0xFF1C1A1A)),
         buttonBg = Color(0xFF1ED760),
@@ -120,7 +120,7 @@ enum class WelcomePlatform(
     DEEZER(
         id = "deezer",
         displayName = "Deezer",
-        subtitle = "Favoritas, playlists e ISRC preciso",
+        subtitle = stringResource(R.string.hc_favoritas_isrc),
         iconRes = R.drawable.ic_brand_deezer,
         gradient = listOf(Color(0xFF3A1554), Color(0xFF241333), Color(0xFF1C1A1A)),
         buttonBg = Color(0xFFA238FF),
@@ -129,7 +129,7 @@ enum class WelcomePlatform(
     SOUNDCLOUD(
         id = "soundcloud",
         displayName = "SoundCloud",
-        subtitle = "Tus Me gusta, remixes y sets",
+        subtitle = stringResource(R.string.hc_tus_likes_remixes),
         iconRes = R.drawable.ic_brand_soundcloud,
         gradient = listOf(Color(0xFF4F2009), Color(0xFF2E180F), Color(0xFF1C1A1A)),
         buttonBg = Color(0xFFFF5500),
@@ -138,7 +138,7 @@ enum class WelcomePlatform(
     APPLE_MUSIC(
         id = "apple_music",
         displayName = "Apple Music",
-        subtitle = "Canciones y listas de tu cuenta Apple",
+        subtitle = stringResource(R.string.hc_canciones_cuenta_apple),
         iconRes = R.drawable.ic_brand_apple_music,
         gradient = listOf(Color(0xFF4E0E1D), Color(0xFF2D121A), Color(0xFF1C1A1A)),
         buttonBg = Color(0xFFFA243C),
@@ -147,7 +147,7 @@ enum class WelcomePlatform(
     TIDAL(
         id = "tidal",
         displayName = "Tidal",
-        subtitle = "Pistas favoritas, playlists y álbumes",
+        subtitle = stringResource(R.string.hc_pistas_favoritas),
         iconRes = R.drawable.ic_brand_tidal,
         gradient = listOf(Color(0xFF0D2F3B), Color(0xFF132127), Color(0xFF1C1A1A)),
         buttonBg = Color(0xFF00FFFF),
@@ -502,7 +502,7 @@ private fun WelcomeFooterBar(
                         containerColor = WelcomeAccent,
                         contentColor = Color(0xFF5F1320),
                     ),
-                ) { Text("Continuar") }
+                ) { Text(stringResource(R.string.hc_continue)) }
             } else {
                 OutlinedButton(
                     onClick = onFinish,
@@ -586,7 +586,7 @@ private fun WelcomeHero(tiles: List<WelcomeTile>, lyricLabel: String?) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text("Cada verso a su tiempo", color = Color(0xFF4D0A16), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.hc_each_verse), color = Color(0xFF4D0A16), fontSize = 14.sp, fontWeight = FontWeight.Bold)
         }
         Row(
             modifier = Modifier
@@ -732,7 +732,7 @@ private fun AccountCard(
                 if (linked) {
                     Icon(painterResource(R.drawable.check), null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.size(8.dp))
-                    Text("Conectado")
+                    Text(stringResource(R.string.hc_connected))
                 } else {
                     Icon(
                         painter = painterResource(platform.iconRes),

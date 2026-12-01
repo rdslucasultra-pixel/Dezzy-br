@@ -442,8 +442,8 @@ fun PublicRoomsScreen(
                     ) {
                         TogetherActionCard(
                             iconRes = R.drawable.add_circle,
-                            title = "Crear sala",
-                            subtitle = "Tú eliges la música",
+                            title = stringResource(R.string.hc_crear_sala),
+                            subtitle = stringResource(R.string.hc_tu_elige_musica),
                             containerColor = MaterialTheme.colorScheme.primaryContainer,
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             onClick = { navController.navigate("settings/music_together") },
@@ -451,8 +451,8 @@ fun PublicRoomsScreen(
                         )
                         TogetherActionCard(
                             iconRes = R.drawable.lock,
-                            title = "Unirse con código",
-                            subtitle = "Código de 6 caracteres o QR",
+                            title = stringResource(R.string.hc_unirse_codigo),
+                            subtitle = stringResource(R.string.hc_codigo_6),
                             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                             contentColor = MaterialTheme.colorScheme.onSurface,
                             onClick = {
@@ -495,7 +495,7 @@ fun PublicRoomsScreen(
 
                 item(key = "rooms_header") {
                     TogetherSectionHeader(
-                        title = "Salas públicas",
+                        title = stringResource(R.string.hc_salas_publicas),
                         trailing = publicRooms.size.takeIf { it > 0 }?.let { n ->
                             if (n == 1) "1 activa" else "$n activas"
                         },
@@ -581,7 +581,7 @@ fun PublicRoomsScreen(
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Spacer(Modifier.width(8.dp))
-                                Text("Crear sala pública")
+                                Text(stringResource(R.string.hc_create_public_room))
                             }
                         }
                     }
@@ -706,7 +706,7 @@ fun PublicRoomsScreen(
                             ) {
                                 Icon(painterResource(R.drawable.qr_code_scanner), null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Escanear", fontWeight = FontWeight.SemiBold)
+                                Text(stringResource(R.string.hc_scan), fontWeight = FontWeight.SemiBold)
                             }
                         }
                     },
@@ -780,7 +780,7 @@ fun PublicRoomsScreen(
                         TextButton(
                             onClick = { navController.navigate("settings/music_together") }
                         ) {
-                            Text("Crear", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.hc_create), fontWeight = FontWeight.Bold)
                         }
                     }
                 }

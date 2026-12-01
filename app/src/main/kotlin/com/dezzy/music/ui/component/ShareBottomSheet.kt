@@ -978,7 +978,7 @@ fun ShareBottomSheet(
                                         val target = cardVideo ?: rawCanvas
                                         val savedUri = ShareUtils.saveVideoToGallery(context, target, title)
                                         if (savedUri != null) {
-                                            Toast.makeText(context, "Video guardado en la galería", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, context.getString(R.string.hc_video_guardado), Toast.LENGTH_SHORT).show()
                                             onDismiss()
                                         } else {
                                             Toast.makeText(context, context.getString(R.string.share_error_save_video), Toast.LENGTH_SHORT).show()
@@ -1023,7 +1023,7 @@ fun ShareBottomSheet(
                                         )
                                         val savedUri = ShareUtils.saveImageToGallery(context, bitmap, title)
                                         if (savedUri != null) {
-                                            Toast.makeText(context, "Imagen guardada en la galería", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, context.getString(R.string.hc_imagen_guardada), Toast.LENGTH_SHORT).show()
                                             onDismiss()
                                         } else {
                                             Toast.makeText(context, context.getString(R.string.share_error_save_image), Toast.LENGTH_SHORT).show()

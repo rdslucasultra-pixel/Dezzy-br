@@ -1031,7 +1031,7 @@ private fun SpotifyMiniPreview(
                 .padding(horizontal = 6.dp),
             contentAlignment = Alignment.CenterStart,
         ) {
-            Text("Letras", fontSize = 7.sp, fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.8f))
+            Text(stringResource(R.string.hc_lyrics_label), fontSize = 7.sp, fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.8f))
         }
     }
 }

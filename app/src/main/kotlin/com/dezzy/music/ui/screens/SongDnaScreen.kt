@@ -206,7 +206,7 @@ fun SongDnaScreen(
                         }
                     }
                 }
-                snackbarHostState.showSnackbar("Guardada como «$mixTitle»")
+                snackbarHostState.showSnackbar(context.getString(R.string.hc_guardada_como, mixTitle))
             }
         }
     }
@@ -272,7 +272,7 @@ fun SongDnaScreen(
                     seed = data.seed,
                     partner = data.partner,
                     title = mixTitle,
-                    subtitle = "${data.artists.size} artistas puente, ${data.songs.size} canciones en común",
+                    subtitle = stringResource(R.string.hc_artistas_puente, data.artists.size, data.songs.size),
                     canChangePartner = data.partnerCount > 1,
                     onChangePartner = { partnerIndex = (partnerIndex + 1) % data.partnerCount.coerceAtLeast(1) },
                     onPlayMix = playMix,

@@ -302,7 +302,7 @@ private fun SuggestionsRow(
                         modifier = Modifier.fillMaxWidth(),
                         contentPadding = PaddingValues(vertical = 6.dp),
                     ) {
-                        Text("Seguir", fontSize = 13.sp)
+                        Text(stringResource(R.string.hc_follow), fontSize = 13.sp)
                     }
                 }
             }

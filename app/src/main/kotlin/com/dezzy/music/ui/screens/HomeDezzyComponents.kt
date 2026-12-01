@@ -230,7 +230,7 @@ fun DezzyToolsSection(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
-        HomeSectionHeader(title = "Herramientas Dezzy", actionLabel = "Más", onAction = onMore)
+        HomeSectionHeader(title = stringResource(R.string.hc_herramientas), actionLabel = stringResource(R.string.hc_mas), onAction = onMore)
         Column(
             modifier = Modifier
                 .fillMaxWidth()

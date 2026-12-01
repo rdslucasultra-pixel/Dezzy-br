@@ -1557,7 +1557,7 @@ private fun AboutArtistCard(page: ArtistPage, scrollState: androidx.compose.foun
                     border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.5f)),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
                 ) {
-                    Text("Seguir", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text(stringResource(R.string.hc_follow), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 }
             }
             if (listeners != null) {
@@ -1748,7 +1748,7 @@ private fun CreditsDnaCard(
                 modifier = Modifier.size(20.dp),
             )
             Spacer(Modifier.width(8.dp))
-            Text("Créditos y SongDNA", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.hc_credits_songdna), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
         Spacer(Modifier.height(12.dp))
         Row(
@@ -1781,7 +1781,7 @@ private fun CreditsDnaCard(
                     border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.5f)),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
                 ) {
-                    Text("Explorar", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text(stringResource(R.string.explore), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 }
             }
         }

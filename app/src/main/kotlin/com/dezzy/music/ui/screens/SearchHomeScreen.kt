@@ -167,8 +167,8 @@ fun SearchHomeScreen(
         if (shortSongs.isNotEmpty()) {
             item(key = "shorts_header", span = { GridItemSpan(maxLineSpan) }) {
                 SearchHomeSectionTitle(
-                    title = "Shorts para ti",
-                    subtitle = "Toca para escuchar",
+                    title = stringResource(R.string.hc_shorts_ti),
+                    subtitle = stringResource(R.string.hc_toca_escuchar),
                 )
             }
             item(key = "shorts_carousel", span = { GridItemSpan(maxLineSpan) }) {
@@ -202,7 +202,7 @@ fun SearchHomeScreen(
         if (artistCards.isNotEmpty()) {
             item(key = "artists_header", span = { GridItemSpan(maxLineSpan) }) {
                 SearchHomeSectionTitle(
-                    title = "Artistas que te gustarán",
+                    title = stringResource(R.string.hc_artistas_gustaran),
                     modifier = Modifier.padding(top = 6.dp),
                 )
             }
@@ -233,8 +233,8 @@ fun SearchHomeScreen(
         // ── 3. Tarjetas de diferentes casos (Descubre por momento) ──
         item(key = "discover_title", span = { GridItemSpan(maxLineSpan) }) {
             SearchHomeSectionTitle(
-                title = "Descubre por momento",
-                subtitle = "Explorar",
+                title = stringResource(R.string.hc_descubre_momento),
+                subtitle = stringResource(R.string.explore),
                 modifier = Modifier.padding(top = 6.dp),
             )
         }
@@ -249,7 +249,7 @@ fun SearchHomeScreen(
         // ── 4. Estados de ánimo y géneros (Spotify-style tilted covers) ──
         item(key = "genres_title", span = { GridItemSpan(maxLineSpan) }) {
             SearchHomeSectionTitle(
-                title = "Estados de ánimo y géneros",
+                title = stringResource(R.string.hc_estados_animo),
                 modifier = Modifier.padding(top = 8.dp),
                 actionLabel = stringResource(R.string.view_all),
                 onAction = { navController.navigate(Screens.MoodAndGenres.route) },

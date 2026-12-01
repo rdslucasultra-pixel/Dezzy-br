@@ -189,7 +189,7 @@ fun AboutScreen(
     val copyVersion = {
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText("Dezzy", versionLabel))
-        Toast.makeText(context, "Versión copiada", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.hc_version_copiada), Toast.LENGTH_SHORT).show()
     }
 
     CompositionLocalProvider(LocalBoardEdge provides edge) {

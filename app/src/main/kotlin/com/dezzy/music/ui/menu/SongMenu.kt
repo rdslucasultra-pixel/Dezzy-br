@@ -205,8 +205,8 @@ fun SongMenu(
         if (uri != null) {
             coroutineScope.launch {
                 com.dezzy.music.utils.SongMods.setCover(context, database, song, uri)
-                    .onSuccess { Toast.makeText(context, "Carátula personalizada", Toast.LENGTH_SHORT).show() }
-                    .onFailure { Toast.makeText(context, "No se pudo cambiar la carátula", Toast.LENGTH_SHORT).show() }
+                    .onSuccess { Toast.makeText(context, context.getString(R.string.hc_caratula_personalizada), Toast.LENGTH_SHORT).show() }
+                    .onFailure { Toast.makeText(context, context.getString(R.string.hc_no_cambiar_caratula), Toast.LENGTH_SHORT).show() }
             }
         }
     }
@@ -352,7 +352,7 @@ fun SongMenu(
         var commentText by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showCommentDialog = false },
-            title = { Text("Comentar pista") },
+            title = { Text(stringResource(R.string.hc_comment_track)) },
             text = {
                 OutlinedTextField(
                     value = commentText,
@@ -369,7 +369,7 @@ fun SongMenu(
                         val text = commentText.trim()
                         showCommentDialog = false
                         if (com.dezzy.music.p2p.P2PSocial.keys.value == null) {
-                            Toast.makeText(context, "Activa tu cuenta en la pestaña Social para comentar", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.hc_activa_cuenta_comentar), Toast.LENGTH_SHORT).show()
                         } else {
                             // Ámbito de la app: el menú se cierra antes de que termine la publicación.
                             com.dezzy.music.p2p.P2PSocial.scope.launch {
@@ -388,7 +388,7 @@ fun SongMenu(
                 ) { Text(stringResource(R.string.publish)) }
             },
             dismissButton = {
-                TextButton(onClick = { showCommentDialog = false }) { Text("Cancelar") }
+                TextButton(onClick = { showCommentDialog = false }) { Text(stringResource(R.string.cancel)) }
             },
         )
     }
@@ -533,10 +533,10 @@ fun SongMenu(
                 com.dezzy.music.utils.LocalMusicImporter
                     .updateArtwork(context, database, song.id, uri)
                     .onSuccess {
-                        Toast.makeText(context, "Carátula actualizada", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.hc_caratula_actualizada), Toast.LENGTH_SHORT).show()
                     }
                     .onFailure {
-                        Toast.makeText(context, "No se pudo actualizar la carátula", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.hc_no_actualizar_caratula), Toast.LENGTH_SHORT).show()
                     }
             }
         }

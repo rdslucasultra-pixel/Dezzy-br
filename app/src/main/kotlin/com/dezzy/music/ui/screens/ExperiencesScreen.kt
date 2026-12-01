@@ -6,6 +6,7 @@
 
 package com.dezzy.music.ui.screens
 
+import androidx.compose.ui.res.stringResource
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -128,7 +129,7 @@ fun ExperiencesScreen(navController: NavController) {
         ExperienceTile(
             key = "year",
             icon = R.drawable.auto_awesome,
-            title = "Tu año en música",
+            title = stringResource(R.string.hc_tu_anio_musica),
             subtitle = "Tu resumen ${LocalDateTime.now().year}",
             tone = ExperienceTone.Primary,
             onClick = { navController.navigate("year_in_music") },
@@ -137,21 +138,21 @@ fun ExperiencesScreen(navController: NavController) {
             key = "stats",
             icon = R.drawable.stats,
             title = formatExperienceListenTime(weekPlayTime),
-            subtitle = "Escuchado esta semana",
+            subtitle = stringResource(R.string.hc_escuchado_semana),
             onClick = { navController.navigate("stats") },
         ),
         ExperienceTile(
             key = "time_machine",
             icon = R.drawable.restore,
-            title = "Máquina del tiempo",
-            subtitle = "Viaja por décadas",
+            title = stringResource(R.string.hc_maquina_tiempo),
+            subtitle = stringResource(R.string.hc_viaja_decadas),
             onClick = { navController.navigate("time_machine") },
         ),
         ExperienceTile(
             key = "map",
             icon = R.drawable.language,
             title = "Mapa musical",
-            subtitle = "Sonidos por país",
+            subtitle = stringResource(R.string.hc_sonidos_pais),
             onClick = { navController.navigate("music_map") },
         ),
         ExperienceTile(
@@ -166,7 +167,7 @@ fun ExperiencesScreen(navController: NavController) {
             key = "lossless",
             icon = R.drawable.headphones,
             title = "Lossless",
-            subtitle = "FLAC sin pérdida",
+            subtitle = stringResource(R.string.hc_flac_sin_perdida),
             tone = ExperienceTone.Tertiary,
             onClick = { navController.navigate("lossless") },
         ),
@@ -267,7 +268,7 @@ fun ExperiencesScreen(navController: NavController) {
         }
 
         TopAppBar(
-            title = { Text("Experiencias") },
+            title = { Text(stringResource(R.string.hc_experiences)) },
             navigationIcon = {
                 IconButton(
                     onClick = navController::navigateUp,
@@ -350,7 +351,7 @@ private fun ExperienceDjCard(onClick: () -> Unit) {
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(8.dp))
-                Text("Iniciar")
+                Text(stringResource(R.string.hc_start))
             }
         }
     }

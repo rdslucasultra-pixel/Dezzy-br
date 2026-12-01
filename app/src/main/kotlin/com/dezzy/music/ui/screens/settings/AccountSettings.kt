@@ -321,7 +321,7 @@ fun AccountSettings(
 
                 SettingsClickableItem(
                     icon = painterResource(R.drawable.download),
-                    title = "Descarga lossless",
+                    title = stringResource(R.string.hc_descarga_lossless),
                     subtitle = "FLAC / Hi-Res",
                     onClick = {
                         onClose()
@@ -1164,7 +1164,7 @@ fun AccountsServicesScreen(
         Spacer(Modifier.height(8.dp))
         DezzySettingsRow(
             title = "Ajustes",
-            subtitle = "Apariencia, reproducción, descargas y privacidad",
+            subtitle = stringResource(R.string.hc_apariencia_desc),
             shape = dezzyItemShape(0, 1),
             leading = { DezzySettingsIcon(R.drawable.settings, DezzyIconTone.PRIMARY) },
             onClick = { navController.navigate("settings") },
@@ -1215,7 +1215,7 @@ fun AccountsServicesScreen(
             if (isLoggedIn) {
                 DezzySettingsSwitchRow(
                     icon = R.drawable.add_circle,
-                    title = "Usar la cuenta para explorar",
+                    title = stringResource(R.string.hc_usar_cuenta_explorar),
                     subtitle = stringResource(R.string.use_login_for_browse_desc),
                     checked = useLoginForBrowse,
                     onCheckedChange = {
@@ -1226,15 +1226,15 @@ fun AccountsServicesScreen(
                 )
                 DezzySettingsSwitchRow(
                     icon = R.drawable.cached,
-                    title = "Sincronizar biblioteca",
-                    subtitle = "Me gusta, playlists y suscripciones con YouTube Music",
+                    title = stringResource(R.string.hc_sincronizar_biblioteca),
+                    subtitle = stringResource(R.string.hc_likes_playlists_subs),
                     checked = ytmSync,
                     onCheckedChange = onYtmSyncChange,
                     shape = dezzyItemShape(2, accountRows),
                 )
                 DezzySettingsRow(
-                    title = "Playlists a sincronizar",
-                    subtitle = "Elige qué playlists se descargan a tu biblioteca",
+                    title = stringResource(R.string.hc_playlists_sincronizar),
+                    subtitle = stringResource(R.string.hc_elige_playlists),
                     shape = dezzyItemShape(3, accountRows),
                     leading = { DezzySettingsIcon(R.drawable.playlist_add, DezzyIconTone.SECONDARY) },
                     onClick = { showPlaylistDialog = true },
@@ -1283,28 +1283,28 @@ fun AccountsServicesScreen(
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             DezzySettingsRow(
                 title = "Vincular escritorio",
-                subtitle = "Pasa tus cuentas a Dezzy en el ordenador con un QR",
+                subtitle = stringResource(R.string.hc_pasa_cuentas_qr),
                 shape = dezzyItemShape(0, 4),
                 leading = { DezzySettingsIcon(R.drawable.desktop_windows, DezzyIconTone.PRIMARY) },
                 onClick = { navController.navigate("settings/desktop_link") },
             )
             DezzySettingsRow(
                 title = "Escuchar juntos",
-                subtitle = "Salas para escuchar en sincronía con amigos",
+                subtitle = stringResource(R.string.hc_salas_sincronia),
                 shape = dezzyItemShape(1, 4),
                 leading = { DezzySettingsIcon(R.drawable.fire, DezzyIconTone.TERTIARY) },
                 onClick = { navController.navigate("settings/music_together") },
             )
             DezzySettingsRow(
-                title = "Descarga lossless",
-                subtitle = "FLAC y alta resolución",
+                title = stringResource(R.string.hc_descarga_lossless),
+                subtitle = stringResource(R.string.hc_flac_alta_res),
                 shape = dezzyItemShape(2, 4),
                 leading = { DezzySettingsIcon(R.drawable.download, DezzyIconTone.TERTIARY) },
                 onClick = { navController.navigate("settings/lossless") },
             )
             DezzySettingsRow(
-                title = "Todas las integraciones",
-                subtitle = "Discord, Last.fm, ListenBrainz y otras",
+                title = stringResource(R.string.hc_todas_integraciones),
+                subtitle = stringResource(R.string.hc_integraciones_desc),
                 shape = dezzyItemShape(3, 4),
                 leading = { DezzySettingsIcon(R.drawable.integration, DezzyIconTone.NEUTRAL) },
                 onClick = { navController.navigate("settings/integration") },
@@ -1316,15 +1316,15 @@ fun AccountsServicesScreen(
         val advancedRows = if (isLoggedIn) 2 else 1
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             DezzySettingsRow(
-                title = "Inicio de sesión avanzado",
-                subtitle = "Editar cookie, visitor data y datos de la cuenta",
+                title = stringResource(R.string.hc_login_avanzado),
+                subtitle = stringResource(R.string.hc_editar_cookie),
                 shape = dezzyItemShape(0, advancedRows),
                 leading = { DezzySettingsIcon(R.drawable.token, DezzyIconTone.NEUTRAL) },
                 onClick = { showTokenEditor = true },
             )
             if (isLoggedIn) {
                 DezzySettingsRow(
-                    title = "Cerrar sesión de YouTube",
+                    title = stringResource(R.string.hc_cerrar_sesion_yt),
                     subtitle = accountEmail.ifBlank { null },
                     shape = dezzyItemShape(1, advancedRows),
                     leading = { DezzySettingsIcon(R.drawable.logout, DezzyIconTone.ERROR) },
@@ -1338,7 +1338,7 @@ fun AccountsServicesScreen(
 
     val isStyledTopBar = isCustomStyledTheme()
     TopAppBar(
-        title = { Text("Cuentas y servicios") },
+        title = { Text(stringResource(R.string.hc_accounts_services)) },
         colors = if (isStyledTopBar) {
             TopAppBarDefaults.topAppBarColors(
                 containerColor = Color.Transparent,

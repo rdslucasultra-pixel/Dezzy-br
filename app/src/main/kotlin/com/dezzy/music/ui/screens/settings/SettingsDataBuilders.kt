@@ -148,7 +148,7 @@ fun buildSettingsGroups(
                     SettingsItem(
                         icon = painterResource(R.drawable.headphones),
                         title = "DJ Dezzy",
-                        subtitle = "Cerebro (Gemini) y voz del DJ con tus claves",
+                        subtitle = stringResource(R.string.hc_cerebro_dj),
                         accentColor = MaterialTheme.colorScheme.tertiary,
                         keywords = listOf("dj", "voz", "voice", "elevenlabs", "openai", "gemini", "clave", "api", "key", "locutor"),
                         onClick = { resetSearch(); navController.navigate("settings/dj") },
@@ -275,7 +275,7 @@ fun buildSettingsGroups(
                         SettingsItem(
                             icon = painterResource(R.drawable.paypal),
                             title = "PayPal",
-                            subtitle = "Apoya el desarrollo de Dezzy",
+                            subtitle = stringResource(R.string.hc_apoya_desarrollo),
                             accentColor = Color(0xFF0070BA),
                             keywords = listOf("donate", "donar", "apoyar", "paypal", "support"),
                             onClick = {

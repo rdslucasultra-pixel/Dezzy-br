@@ -265,7 +265,7 @@ private sealed interface EditField {
         override val maxLength = 160
     }
     data class Phone(override val initial: String) : EditField {
-        override val title = "Teléfono"
+        override val title = stringResource(R.string.hc_telefono)
         override val hint = "Solo sirve para que te encuentren tus contactos"
     }
     data class Links(override val initial: String) : EditField { override val title = "Enlaces" }
@@ -304,7 +304,7 @@ private fun EditDialog(field: EditField, onDismiss: () -> Unit, onSave: (String)
                 onClick = { onSave(text.trim()) },
             ) { Text(stringResource(R.string.save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 

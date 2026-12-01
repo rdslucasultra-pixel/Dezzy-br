@@ -172,8 +172,8 @@ fun DesktopLinkScreen(navController: NavController) {
                 current == null -> InfoRow(R.drawable.smartphone, "Comprobando tus cuentas…", null, dezzyItemShape(0, 1))
                 shared.isEmpty() -> InfoRow(
                     icon = R.drawable.error,
-                    title = "No hay ninguna cuenta iniciada",
-                    subtitle = "Inicia sesión en Cuentas y servicios y vuelve aquí.",
+                    title = stringResource(R.string.hc_no_cuenta_iniciada),
+                    subtitle = stringResource(R.string.hc_inicia_sesion_cuentas),
                     shape = dezzyItemShape(0, 1),
                     tone = DezzyIconTone.ERROR,
                 )
@@ -197,7 +197,7 @@ fun DesktopLinkScreen(navController: NavController) {
                 ) {
                     Icon(painterResource(R.drawable.desktop_windows), contentDescription = null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Escanear QR")
+                    Text(stringResource(R.string.hc_scan_qr))
                 }
 
                 Spacer(Modifier.height(16.dp))
@@ -258,7 +258,7 @@ fun DesktopLinkScreen(navController: NavController) {
     }
 
     TopAppBar(
-        title = { Text("Vincular escritorio") },
+        title = { Text(stringResource(R.string.hc_link_desktop)) },
         navigationIcon = {
             com.dezzy.music.ui.component.IconButton(
                 onClick = navController::navigateUp,
@@ -356,7 +356,7 @@ private fun DoneCard(onAnother: () -> Unit) {
                 modifier = Modifier.padding(top = 8.dp),
             )
             TextButton(onClick = onAnother, modifier = Modifier.padding(top = 4.dp)) {
-                Text("Vincular otro ordenador")
+                Text(stringResource(R.string.hc_link_other_computer))
             }
         }
     }

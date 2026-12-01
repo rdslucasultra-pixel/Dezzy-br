@@ -5,6 +5,7 @@
 
 package com.dezzy.music.ui.screens.social
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -256,7 +257,7 @@ fun DezzyAuthScreen(onAuthenticated: () -> Unit) {
                     }
                 },
             ) {
-                Text("Olvidé mi contraseña")
+                Text(stringResource(R.string.hc_forgot_password))
             }
         }
     }

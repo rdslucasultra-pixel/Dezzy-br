@@ -137,7 +137,7 @@ private fun SocialHubContent(navController: NavController, initialTab: SocialTab
                     .padding(start = 16.dp, end = 8.dp, top = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Social", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.social_tab), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 IconButton(onClick = { showAddFriend = true }) {
                     Icon(painterResource(R.drawable.search), contentDescription = "Buscar personas")
                 }
@@ -256,8 +256,8 @@ private fun FriendsTab(navController: NavController, bottomPadding: PaddingValue
                         Text(user.displayName, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(user.fingerprint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    TextButton(onClick = { scope.launch { P2PMessaging.rejectFollower(request.pubkey) } }) { Text("Rechazar") }
-                    FilledTonalButton(onClick = { scope.launch { P2PMessaging.approveFollower(request.pubkey) } }) { Text("Aceptar") }
+                    TextButton(onClick = { scope.launch { P2PMessaging.rejectFollower(request.pubkey) } }) { Text(stringResource(R.string.reject)) }
+                    FilledTonalButton(onClick = { scope.launch { P2PMessaging.approveFollower(request.pubkey) } }) { Text(stringResource(R.string.accept)) }
                 }
             }
         }
@@ -465,8 +465,8 @@ private fun CommunityTab(navController: NavController, bottomPadding: PaddingVal
                     Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    FilterChip(selected = mode == P2PSocial.FeedMode.FOLLOWING, onClick = { mode = P2PSocial.FeedMode.FOLLOWING }, label = { Text("Siguiendo") })
-                    FilterChip(selected = mode == P2PSocial.FeedMode.DISCOVER, onClick = { mode = P2PSocial.FeedMode.DISCOVER }, label = { Text("Descubrir") })
+                    FilterChip(selected = mode == P2PSocial.FeedMode.FOLLOWING, onClick = { mode = P2PSocial.FeedMode.FOLLOWING }, label = { Text(stringResource(R.string.following)) })
+                    FilterChip(selected = mode == P2PSocial.FeedMode.DISCOVER, onClick = { mode = P2PSocial.FeedMode.DISCOVER }, label = { Text(stringResource(R.string.hc_discover)) })
                 }
             }
             item(key = "composer") {
@@ -515,7 +515,7 @@ private fun CommunityTab(navController: NavController, bottomPadding: PaddingVal
                             "Tu feed está tranquilo",
                             "Sigue a gente en Descubrir o añade a tus amigos para ver aquí lo que publican.",
                             Modifier.fillMaxWidth(),
-                        ) { FilledTonalButton(onClick = { mode = P2PSocial.FeedMode.DISCOVER }) { Text("Ir a Descubrir") } }
+                        ) { FilledTonalButton(onClick = { mode = P2PSocial.FeedMode.DISCOVER }) { Text(stringResource(R.string.hc_go_discover)) } }
                     } else {
                         P2PEmptyState(
                             R.drawable.social_feed,

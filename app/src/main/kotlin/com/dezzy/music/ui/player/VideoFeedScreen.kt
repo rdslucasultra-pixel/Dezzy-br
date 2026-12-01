@@ -285,11 +285,11 @@ internal fun VideoFeedScreen(
                                     },
                                     onPlayNext = {
                                         playerConnection.playNext(item.toMediaItem())
-                                        android.widget.Toast.makeText(context, "Se reproducirá a continuación", android.widget.Toast.LENGTH_SHORT).show()
+                                        android.widget.Toast.makeText(context, context.getString(R.string.hc_se_reproducira), android.widget.Toast.LENGTH_SHORT).show()
                                     },
                                     onAddToQueue = {
                                         playerConnection.addToQueue(item.toMediaItem())
-                                        android.widget.Toast.makeText(context, "Añadido a la cola", android.widget.Toast.LENGTH_SHORT).show()
+                                        android.widget.Toast.makeText(context, context.getString(R.string.hc_anadido_cola), android.widget.Toast.LENGTH_SHORT).show()
                                     },
                                     onSave = { playlistTarget = item },
                                 )
@@ -480,11 +480,11 @@ internal fun VideoFeedScreen(
                             },
                             onPlayNext = {
                                 playerConnection.playNext(item.toMediaItem())
-                                android.widget.Toast.makeText(context, "Se reproducirá a continuación", android.widget.Toast.LENGTH_SHORT).show()
+                                android.widget.Toast.makeText(context, context.getString(R.string.hc_se_reproducira), android.widget.Toast.LENGTH_SHORT).show()
                             },
                             onAddToQueue = {
                                 playerConnection.addToQueue(item.toMediaItem())
-                                android.widget.Toast.makeText(context, "Añadido a la cola", android.widget.Toast.LENGTH_SHORT).show()
+                                android.widget.Toast.makeText(context, context.getString(R.string.hc_anadido_cola), android.widget.Toast.LENGTH_SHORT).show()
                             },
                             onSave = { playlistTarget = item },
                         )

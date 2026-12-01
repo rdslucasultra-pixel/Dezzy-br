@@ -323,7 +323,7 @@ fun LyricsShareCarouselSheet(
                 SheetSectionLabel("Paleta del álbum")
 
                 ColorSelectorRow(
-                    title = "Color del fondo",
+                    title = stringResource(R.string.hc_color_fondo),
                     colors = currentBgColors,
                     selectedColor = config.customBgColor,
                     onColorSelected = { color ->
@@ -343,7 +343,7 @@ fun LyricsShareCarouselSheet(
                 )
                 Spacer(Modifier.height(14.dp))
                 ColorSelectorRow(
-                    title = "Color del texto",
+                    title = stringResource(R.string.hc_color_texto),
                     colors = currentTextColors,
                     selectedColor = config.customTextColor,
                     onColorSelected = { color ->

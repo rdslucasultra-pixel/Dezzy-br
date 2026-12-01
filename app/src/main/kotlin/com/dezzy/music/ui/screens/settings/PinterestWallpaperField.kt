@@ -150,7 +150,7 @@ fun PinterestWallpaperField(
                     Spacer(Modifier.width(8.dp))
                     Text(if (isPin) "Bajando del pin…" else "Bajando…")
                 } else {
-                    Text("Usar")
+                    Text(stringResource(R.string.hc_use))
                 }
             }
         }

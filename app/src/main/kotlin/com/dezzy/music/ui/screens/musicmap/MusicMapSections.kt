@@ -525,7 +525,7 @@ internal fun MapSearchResults(
                             FilledTonalButton(onClick = { onRadio(best.bestSong) }) {
                                 Icon(painterResource(R.drawable.radio), contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Radio")
+                                Text(stringResource(R.string.hc_radio))
                             }
                         }
                     }
@@ -722,7 +722,7 @@ private fun CountryHitRow(hit: CountryHit, detail: String, fraction: Float, onCl
                 color = scheme.primary,
                 fontWeight = FontWeight.Bold,
             )
-            Text("mejor", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+            Text(stringResource(R.string.hc_best), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
         }
     }
 }

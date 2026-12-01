@@ -188,7 +188,7 @@ fun AutoPlaylistScreen(
                     lastError?.let { append(": $it") }
                 }
             }
-            Toast.makeText(context, message.ifBlank { "Nada que importar" }, Toast.LENGTH_LONG).show()
+            Toast.makeText(context, message.ifBlank { context.getString(R.string.hc_nada_importar) }, Toast.LENGTH_LONG).show()
         }
     }
     val isPlaying by playerConnection.isPlaying.collectAsState()

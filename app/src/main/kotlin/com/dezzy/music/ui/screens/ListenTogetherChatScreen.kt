@@ -294,7 +294,7 @@ private fun ChatMessageRow(
                     modifier = Modifier.align(if (isMe) Alignment.TopEnd else Alignment.TopStart)
                 ) {
                     DropdownMenuItem(
-                        text = { Text("Responder") },
+                        text = { Text(stringResource(R.string.hc_reply)) },
                         onClick = {
                             showMenu = false
                             onReply()

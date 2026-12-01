@@ -93,7 +93,7 @@ fun MusicFeedScreen(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Comunidad", fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(R.string.hc_community), fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
                         Icon(painterResource(R.drawable.arrow_back), contentDescription = null)
@@ -164,12 +164,12 @@ fun MusicFeedScreen(navController: NavController) {
                         FilterChip(
                             selected = !showDiscover,
                             onClick = { showDiscover = false },
-                            label = { Text("Siguiendo") },
+                            label = { Text(stringResource(R.string.following)) },
                         )
                         FilterChip(
                             selected = showDiscover,
                             onClick = { showDiscover = true },
-                            label = { Text("Descubrir") },
+                            label = { Text(stringResource(R.string.hc_discover)) },
                         )
                     }
                 }
@@ -344,7 +344,7 @@ private fun ShareCurrentSongDialog(
                 Text(stringResource(R.string.publish))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -369,7 +369,7 @@ private fun CommentsSheet(post: MusicPost, onDismiss: () -> Unit) {
                 .padding(horizontal = 16.dp)
                 .padding(bottom = 12.dp),
         ) {
-            Text("Comentarios", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.comments), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             when {
                 loading -> Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {

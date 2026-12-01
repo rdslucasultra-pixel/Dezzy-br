@@ -153,7 +153,7 @@ fun SongStatsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Estadísticas") },
+                title = { Text(stringResource(R.string.hc_stats)) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
                         Icon(painterResource(R.drawable.arrow_back), contentDescription = "Atrás")
@@ -188,7 +188,7 @@ fun SongStatsScreen(
                 is SongChartStats.Result.NeverCharted -> item(key = "never") {
                     EmptyStatsCard(
                         icon = R.drawable.stats,
-                        title = "Todavía no ha entrado en ninguna lista",
+                        title = stringResource(R.string.hc_no_lista),
                         body = "Las listas recogen el top 200 de Spotify de cada país. Esta canción no ha llegado a ninguno, así que no hay puestos que enseñar.",
                     ) {
                         if (!artistId.isNullOrBlank()) {
@@ -202,7 +202,7 @@ fun SongStatsScreen(
                             FilledTonalButton(onClick = radio) {
                                 Icon(painterResource(R.drawable.radio), contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(8.dp))
-                                Text("Radio")
+                                Text(stringResource(R.string.hc_radio))
                             }
                         }
                     }
@@ -210,7 +210,7 @@ fun SongStatsScreen(
                 SongChartStats.Result.NoSpotifySession -> item(key = "login") {
                     EmptyStatsCard(
                         icon = R.drawable.login,
-                        title = "Sin sesión de Spotify",
+                        title = stringResource(R.string.hc_sin_spotify),
                         body = "Para buscar las estadísticas tengo que encontrar la canción en Spotify. Inicia sesión una vez y listo: los rankings serán los reales de cada país.",
                     ) {
                         Button(onClick = { navController.navigate("settings/spotify/login") }) {
@@ -223,14 +223,14 @@ fun SongStatsScreen(
                 SongChartStats.Result.NotFoundOnSpotify -> item(key = "notfound") {
                     EmptyStatsCard(
                         icon = R.drawable.search,
-                        title = "No encontré esta canción en Spotify",
+                        title = stringResource(R.string.hc_no_encontrada_spotify),
                         body = "Sin la canción en Spotify no hay listas que consultar. Prueba con otra versión del tema.",
                     ) {}
                 }
                 SongChartStats.Result.NetworkError -> item(key = "error") {
                     EmptyStatsCard(
                         icon = R.drawable.info,
-                        title = "No se pudieron cargar las estadísticas",
+                        title = stringResource(R.string.hc_no_cargar_stats),
                         body = "Revisa la conexión e inténtalo de nuevo.",
                     ) {
                         Button(onClick = { reload++ }) { Text(stringResource(R.string.retry)) }
@@ -486,7 +486,7 @@ private fun CountryStatRow(stats: CountryStats, fraction: Float, selected: Boole
                 fontWeight = FontWeight.Bold,
                 color = if (stats.peak <= 3) scheme.primary else scheme.onSurface,
             )
-            Text("mejor", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+            Text(stringResource(R.string.hc_best), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
         }
     }
 }
