@@ -639,7 +639,7 @@ private fun HostSectionCard(
                         .padding(horizontal = 18.dp, vertical = 8.dp)
                 ) {
                     Text(
-                        "Tipo de sala / Género",
+                        stringResource(R.string.together_room_type),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -676,7 +676,7 @@ private fun HostSectionCard(
                     androidx.compose.material3.OutlinedTextField(
                         value = customTheme,
                         onValueChange = onCustomThemeChange,
-                        placeholder = { Text("O escribe un género personalizado...", style = MaterialTheme.typography.bodySmall) },
+                        placeholder = { Text(stringResource(R.string.together_custom_genre), style = MaterialTheme.typography.bodySmall) },
                         singleLine = true,
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),

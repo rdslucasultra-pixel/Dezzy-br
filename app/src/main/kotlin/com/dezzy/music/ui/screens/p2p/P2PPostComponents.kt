@@ -356,7 +356,7 @@ fun P2PCommentsSheet(post: P2PPost, onDismiss: () -> Unit, onOpenProfile: (Strin
             )
             if (post.isPrivate) {
                 Text(
-                    "Cifrados: sólo los ves tú y quien publicó.",
+                    stringResource(R.string.p2p_encrypted_post),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp),

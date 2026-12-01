@@ -114,7 +114,7 @@ class SpotifyPreloadService : Service() {
                 builder.setProgress(0, 0, true)
             }
             else -> {
-                builder.setContentText("Buscando tus playlists y canciones…")
+                builder.setContentText(getString(R.string.preload_searching))
                 builder.setProgress(0, 0, true)
             }
         }

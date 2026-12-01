@@ -762,10 +762,7 @@ fun ConnectDeviceBottomSheet(
             title = { Text("Chromecast (Beta)") },
             text = {
                 Text(
-                    "La transmisión por Chromecast es una función en beta.\n\n" +
-                        "• Reproduce en tu TV con letras sincronizadas y fondo dinámico.\n" +
-                        "• Controla la reproducción y el volumen desde el teléfono.\n" +
-                        "• Si algo no se ve bien, detén la transmisión y vuelve a conectar."
+                    stringResource(R.string.cast_beta_note)
                 )
             },
             confirmButton = {
@@ -777,7 +774,7 @@ fun ConnectDeviceBottomSheet(
                 }) { Text("Transmitir") }
             },
             dismissButton = {
-                TextButton(onClick = { pendingCastRoute = null }) { Text("Ahora no") }
+                TextButton(onClick = { pendingCastRoute = null }) { Text(stringResource(R.string.action_not_now)) }
             },
         )
     }
@@ -868,7 +865,7 @@ private fun ErrorBanner(
                 modifier = Modifier.weight(1f),
             )
             if (onRetry != null) {
-                TextButton(onClick = onRetry) { Text("Reintentar") }
+                TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
             }
             IconButton(onClick = onDismiss) {
                 Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.video_close_notice))
@@ -1177,7 +1174,7 @@ private fun EmptyNetworkState(onRetry: () -> Unit, onConnectByIp: () -> Unit) {
                 .padding(top = 16.dp)
                 .fillMaxWidth(),
         ) {
-            Button(onClick = onRetry) { Text("Buscar de nuevo") }
+            Button(onClick = onRetry) { Text(stringResource(R.string.search_again)) }
             OutlinedButton(onClick = onConnectByIp) { Text(stringResource(R.string.connect_ip)) }
         }
     }
@@ -1230,7 +1227,7 @@ private fun ListenTogetherEntry(onClick: () -> Unit, modifier: Modifier = Modifi
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.listen_together), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium)
                 Text(
-                    "Crea una sala o únete con un código",
+                    stringResource(R.string.cast_room_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
                 )
@@ -1251,7 +1248,7 @@ private fun ConnectByIpDialog(onDismiss: () -> Unit, onConnect: (String, Int) ->
         text = {
             Column {
                 Text(
-                    "Escribe la dirección que muestra Dezzy en la PC.",
+                    stringResource(R.string.cast_ip_hint),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 OutlinedTextField(
@@ -1634,7 +1631,7 @@ private fun DezzyActiveCard(
             TextButton(
                 onClick = { DezzyConnectSession.stopHere() },
                 modifier = Modifier.padding(start = 12.dp),
-            ) { Text("Dejar de sonar en este teléfono") }
+            ) { Text(stringResource(R.string.cast_stop_phone)) }
         }
         DezzyConnectSession.Role.HOST -> {
             val output = rememberAudioOutput()
@@ -1732,7 +1729,7 @@ private fun DezzyMemberRow(member: DezzyConnectSession.Member) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (!member.host) {
                         IconButton(onClick = { showSync = !showSync }) {
-                            Icon(painterResource(R.drawable.sync), contentDescription = "Sincronía con ${member.name}")
+                            Icon(painterResource(R.drawable.sync), contentDescription = stringResource(R.string.cast_sync_with, member.name))
                         }
                     }
                     Checkbox(
@@ -1802,7 +1799,7 @@ private fun DezzyControlSelector(controlAll: Boolean, modifier: Modifier = Modif
                 onClick = { DezzyConnectSession.setControlAll(false) },
                 shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
                 icon = { SegmentedButtonDefaults.Icon(!controlAll) { Icon(painterResource(R.drawable.person), null, Modifier.size(18.dp)) } },
-            ) { Text("Sólo este teléfono") }
+            ) { Text(stringResource(R.string.cast_phone_only)) }
         }
         Text(
             if (controlAll) {
@@ -1862,7 +1859,7 @@ private fun DezzyOffsetCard(member: DezzyConnectSession.Member, modifier: Modifi
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(painterResource(R.drawable.sync), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(12.dp))
-                Text("Sincronía con ${member.name}", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.cast_sync_with, member.name), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 DriftChip(member.drift)
             }
             var value by remember { mutableFloatStateOf(member.offset.toFloat()) }
@@ -1888,7 +1885,7 @@ private fun DezzyOffsetCard(member: DezzyConnectSession.Member, modifier: Modifi
                 )
             }
             Text(
-                "Si oyes eco, mueve el ajuste hasta que desaparezca.",
+                stringResource(R.string.cast_echo_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -112,9 +112,7 @@ fun SpotifyPreloadScreen(
                 when (val s = state) {
                     is SpotifyPreloadState.Idle -> {
                         Text(
-                            "Busca tus playlists y canciones que te gustan en Spotify, " +
-                                "elige cuáles quieres precargar y guarda en caché su equivalente " +
-                                "en YouTube Music para que se reproduzcan al instante más tarde.",
+                            stringResource(R.string.preload_intro),
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -125,12 +123,12 @@ fun SpotifyPreloadScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    "Descargar para escuchar sin conexión",
+                                    stringResource(R.string.preload_download_offline),
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 Text(
-                                    "Descarga el audio de cada canción (usa más datos y almacenamiento)",
+                                    stringResource(R.string.preload_download_offline_desc),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -177,8 +175,7 @@ fun SpotifyPreloadScreen(
                         Text(stringResource(R.string.preload_progress, s.current, s.total))
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            "Puedes salir de esta pantalla: la precarga sigue en " +
-                                "segundo plano y verás el progreso en la notificación.",
+                            stringResource(R.string.preload_background_note),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -208,7 +205,7 @@ fun SpotifyPreloadScreen(
 
                     is SpotifyPreloadState.Error -> {
                         Text(
-                            "Error: ${s.message}",
+                            stringResource(R.string.preload_error, s.message),
                             color = MaterialTheme.colorScheme.error,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                         )
@@ -236,7 +233,7 @@ private fun PlaylistSelectionContent(
             .windowInsetsPadding(LocalPlayerAwareWindowInsets.current),
     ) {
         Text(
-            "Elige qué quieres precargar",
+            stringResource(R.string.preload_choose),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
         )
@@ -267,7 +264,7 @@ private fun PlaylistSelectionContent(
             }
             Spacer(Modifier.weight(1f))
             Text(
-                "${selectedIds.size} de ${playlists.size}",
+                stringResource(R.string.preload_selected, selectedIds.size, playlists.size),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(end = 8.dp),
@@ -347,12 +344,12 @@ private fun PlaylistSelectionContent(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        "Descargar para escuchar sin conexión",
+                        stringResource(R.string.preload_download_offline),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        "Descarga el audio de cada canción seleccionada",
+                        stringResource(R.string.preload_selected_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -372,7 +369,7 @@ private fun PlaylistSelectionContent(
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "¿Dónde guardar tus me gusta de Spotify?",
+                    stringResource(R.string.preload_likes_question),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )

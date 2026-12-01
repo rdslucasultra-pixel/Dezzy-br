@@ -45,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -323,10 +324,10 @@ private fun InboxEmptyState() {
             }
         }
         Spacer(Modifier.height(14.dp))
-        Text("Aún no tienes mensajes", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+        Text(stringResource(R.string.no_messages), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
         Spacer(Modifier.height(4.dp))
         Text(
-            "Abre el perfil de un amigo o toca el lápiz para empezar una conversación.",
+            stringResource(R.string.messages_inbox_hint),
             fontSize = 13.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp),

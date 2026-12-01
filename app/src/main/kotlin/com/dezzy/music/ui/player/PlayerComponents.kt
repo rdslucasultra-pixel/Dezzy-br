@@ -232,7 +232,7 @@ fun PlayerTitleSection(
                     onLongClick = {
                         val clip = ClipData.newPlainText("Copied Artist", annotatedString)
                         clipboardManager.setPrimaryClip(clip)
-                        Toast.makeText(context, "Copied Artist", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.artist_copied), Toast.LENGTH_SHORT).show()
                     }
                 )
         )

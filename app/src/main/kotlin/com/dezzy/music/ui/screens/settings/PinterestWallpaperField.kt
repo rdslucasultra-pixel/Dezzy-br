@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -102,9 +103,9 @@ fun PinterestWallpaperField(
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text("Desde un pin de Pinterest", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.pinterest_title), style = MaterialTheme.typography.titleMedium)
         Text(
-            "Pega el enlace de un pin con imagen o video. Si es vertical, será tu fondo; si es horizontal, sólo se usará al girar el móvil.",
+            stringResource(R.string.pinterest_desc),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
         )

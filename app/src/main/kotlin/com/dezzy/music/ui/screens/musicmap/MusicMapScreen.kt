@@ -305,10 +305,10 @@ fun MusicMapScreen(navController: NavController, embedded: Boolean = false) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { dismissPrompt() },
             icon = { Icon(painterResource(R.drawable.stats), contentDescription = null) },
-            title = { Text("Rankings reales con Spotify") },
+            title = { Text(stringResource(R.string.map_rankings_title)) },
             text = {
                 Text(
-                    "Busca cualquier canción y mira en qué países ha estado en el top, cuántos streams lleva y su mejor puesto. " +
+                    stringResource(R.string.map_rankings_desc) +
                         "Para eso necesito que inicies sesión con Spotify una vez.",
                 )
             },
@@ -316,10 +316,10 @@ fun MusicMapScreen(navController: NavController, embedded: Boolean = false) {
                 androidx.compose.material3.Button(onClick = {
                     dismissPrompt()
                     navController.navigate("settings/spotify/login")
-                }) { Text("Conectar Spotify") }
+                }) { Text(stringResource(R.string.map_connect_spotify)) }
             },
             dismissButton = {
-                androidx.compose.material3.TextButton(onClick = { dismissPrompt() }) { Text("Ahora no") }
+                androidx.compose.material3.TextButton(onClick = { dismissPrompt() }) { Text(stringResource(R.string.action_not_now)) }
             },
         )
     }
@@ -1028,7 +1028,7 @@ fun MusicMapScreen(navController: NavController, embedded: Boolean = false) {
                         TextField(
                             value = query,
                             onValueChange = { query = it },
-                            placeholder = { Text("Artista, canción o país", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            placeholder = { Text(stringResource(R.string.map_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             singleLine = true,
                             colors = TextFieldDefaults.colors(
                                 focusedContainerColor = ComposeColor.Transparent,
@@ -1077,7 +1077,7 @@ fun MusicMapScreen(navController: NavController, embedded: Boolean = false) {
                             focusCountry = null
                             centerOnMe(11.0)
                         },
-                        label = { Text("Cerca de mí") },
+                        label = { Text(stringResource(R.string.map_near_me)) },
                         leadingIcon = {
                             Icon(painterResource(R.drawable.near_me), contentDescription = null, modifier = Modifier.size(18.dp))
                         },
@@ -1370,7 +1370,7 @@ private fun PersonSheet(
             ) {
                 Icon(painterResource(R.drawable.headphones), contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Escuchar")
+                Text(stringResource(R.string.listen))
             }
             FilledTonalButton(
                 onClick = onProfile,
@@ -1378,7 +1378,7 @@ private fun PersonSheet(
                     .weight(1f)
                     .heightIn(min = 48.dp),
             ) {
-                Text("Ver perfil")
+                Text(stringResource(R.string.view_profile))
             }
         }
     }

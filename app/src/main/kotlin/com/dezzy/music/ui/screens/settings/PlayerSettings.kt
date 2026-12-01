@@ -331,7 +331,7 @@ fun PlayerSettings(
         )
 
         SwitchPreference(
-            title = { Text("Motor de audio Hi-Res (32-bit float)") },
+            title = { Text(stringResource(R.string.hires_audio_engine)) },
             description = "Decodifica, ecualiza y envía el audio en coma flotante de 32 bits: conserva la resolución de FLAC de 24 bits y el ecualizador no recorta. Desactiva \"Omitir silencio\". Se aplica al reiniciar la app.",
             icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
             checked = highResEngine,
@@ -386,7 +386,7 @@ fun PlayerSettings(
         )
 
         EnumListPreference(
-            title = { Text("Nivel de sonoridad") },
+            title = { Text(stringResource(R.string.loudness_level)) },
             icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
             selectedValue = loudnessLevel,
             valueText = { level ->

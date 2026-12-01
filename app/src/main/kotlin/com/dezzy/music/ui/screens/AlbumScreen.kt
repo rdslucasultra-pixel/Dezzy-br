@@ -345,7 +345,7 @@ private fun QualitySelectionDialog(
                     onDismiss()
                 }
             ) {
-                Text("Descargar")
+                Text(stringResource(R.string.action_download))
             }
         },
         dismissButton = {

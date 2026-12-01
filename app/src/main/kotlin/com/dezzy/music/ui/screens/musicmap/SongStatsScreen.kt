@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -194,7 +195,7 @@ fun SongStatsScreen(
                             OutlinedButton(onClick = { navController.navigate("artist/$artistId") }) {
                                 Icon(painterResource(R.drawable.person), contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(8.dp))
-                                Text("Ver el artista")
+                                Text(stringResource(R.string.stats_view_artist))
                             }
                         }
                         onRadio?.let { radio ->
@@ -215,7 +216,7 @@ fun SongStatsScreen(
                         Button(onClick = { navController.navigate("settings/spotify/login") }) {
                             Icon(painterResource(R.drawable.link), contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text("Conectar Spotify")
+                            Text(stringResource(R.string.map_connect_spotify))
                         }
                     }
                 }
@@ -232,7 +233,7 @@ fun SongStatsScreen(
                         title = "No se pudieron cargar las estadísticas",
                         body = "Revisa la conexión e inténtalo de nuevo.",
                     ) {
-                        Button(onClick = { reload++ }) { Text("Reintentar") }
+                        Button(onClick = { reload++ }) { Text(stringResource(R.string.retry)) }
                     }
                 }
             }
@@ -265,7 +266,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.statsItems(stats: Son
             )
             Spacer(Modifier.width(8.dp))
             Text(
-                "Datos: listas de Spotify por país (kworb.net). Streams y puestos de las semanas que la canción estuvo en el top 200. Se actualizan una vez al día.",
+                stringResource(R.string.stats_data_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -301,7 +302,7 @@ private fun SongHeader(title: String, artist: String, thumbnail: String?, stats:
             Text(artist, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (since != null) {
                 Text(
-                    "En las listas desde el ${longDate(since)}",
+                    stringResource(R.string.stats_in_charts_since, longDate(since)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = scheme.onSurfaceVariant,
                 )
@@ -434,7 +435,7 @@ private fun CountriesBlock(stats: SongStats) {
         } else if (chosen != null && chosen.weeks.size == 1) {
             SectionTitle("Semana a semana en ${chosen.name}")
             Text(
-                "Sólo estuvo una semana en la lista: #${chosen.weeks[0].position} el ${longDate(chosen.weeks[0].date)}.",
+                stringResource(R.string.stats_one_week, chosen.weeks[0].position, longDate(chosen.weeks[0].date)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 24.dp),

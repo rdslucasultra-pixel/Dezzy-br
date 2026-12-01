@@ -257,7 +257,7 @@ fun P2PChatScreen(navController: NavController, peer: String) {
                     Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Icon(painterResource(R.drawable.lock), null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onTertiaryContainer)
                         Text(
-                            "Los mensajes y canciones se cifran en tu teléfono. Ni los relés ni Dezzy pueden leerlos. Toca para verificar el código de seguridad.",
+                            stringResource(R.string.p2p_e2e_note),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onTertiaryContainer,
                         )
@@ -282,7 +282,7 @@ fun P2PChatScreen(navController: NavController, peer: String) {
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        "Compáralo con el de ${user.displayName} en persona o por llamada. Si coincide, nadie puede estar en medio de vuestra conversación.",
+                        stringResource(R.string.p2p_e2e_compare, user.displayName),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(

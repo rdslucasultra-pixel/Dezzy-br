@@ -73,6 +73,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -694,7 +695,7 @@ fun NcsVisualizerScreen(
                         ),
                     )
 
-                    Text("Paleta de color", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.visualizer_palette), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -731,7 +732,7 @@ fun NcsVisualizerScreen(
                             onClick = { permissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text("Activar respaldo para Audio Offload")
+                            Text(stringResource(R.string.visualizer_offload_backup))
                         }
                     }
                 }

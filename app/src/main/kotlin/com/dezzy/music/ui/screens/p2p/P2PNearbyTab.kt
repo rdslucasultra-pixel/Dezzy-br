@@ -201,7 +201,7 @@ internal fun NearbyTab(navController: NavController, bottomPadding: PaddingValue
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.visible_nearby), style = MaterialTheme.typography.bodyLarge)
                     Text(
-                        "Sólo se anuncia tu ID público mientras esta pestaña está abierta. Nunca tu ubicación.",
+                        stringResource(R.string.p2p_nearby_privacy),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -501,14 +501,14 @@ private fun NearbyPersonSheet(
             }
             if (failed) {
                 Text(
-                    "No hay conexión con los relés. Inténtalo de nuevo.",
+                    stringResource(R.string.p2p_relay_offline),
                     style = MaterialTheme.typography.bodySmall,
                     color = scheme.error,
                     textAlign = TextAlign.Center,
                 )
             }
             Text(
-                "Los mensajes van cifrados de extremo a extremo.",
+                stringResource(R.string.p2p_e2e_short),
                 style = MaterialTheme.typography.bodySmall,
                 color = scheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

@@ -173,14 +173,14 @@ private fun WelcomeIntro(
         }
         Spacer(Modifier.height(20.dp))
         Text(
-            "Tu cuenta vive en tu teléfono",
+            stringResource(R.string.welcome_account_local_title),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.semantics { heading() },
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            "Sin correo ni contraseña. Nadie, ni Dezzy, puede leer tus mensajes.",
+            stringResource(R.string.welcome_account_local_desc),
             style = MaterialTheme.typography.bodyLarge,
             color = scheme.onSurfaceVariant,
         )
@@ -289,13 +289,13 @@ fun P2PBackupWordsContent(words: List<String>, onConfirm: () -> Unit, confirmLab
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(
-            "Tus 12 palabras",
+            stringResource(R.string.welcome_words_title),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.semantics { heading() },
         )
         Text(
-            "Escríbelas en papel, en este orden. Con ellas recuperas tu cuenta, tus amigos y tus chats en otro teléfono. Quien las tenga puede hacerse pasar por ti: no las compartas.",
+            stringResource(R.string.welcome_words_desc),
             style = MaterialTheme.typography.bodyMedium,
             color = scheme.onSurfaceVariant,
         )
@@ -336,7 +336,7 @@ fun P2PBackupWordsContent(words: List<String>, onConfirm: () -> Unit, confirmLab
             Checkbox(checked = checked, onCheckedChange = null)
             Spacer(Modifier.size(8.dp))
             Text(
-                "Las guardé en un lugar seguro. Sé que sin ellas no se puede recuperar la cuenta.",
+                stringResource(R.string.welcome_words_confirm),
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
@@ -371,13 +371,13 @@ private fun RestoreContent(busy: Boolean, onBack: () -> Unit, onRestore: (String
             Icon(painterResource(R.drawable.arrow_back), contentDescription = stringResource(R.string.action_back))
         }
         Text(
-            "Recuperar mi cuenta",
+            stringResource(R.string.welcome_recover_title),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.semantics { heading() },
         )
         Text(
-            "Escribe tus 12 palabras separadas por espacios (o tu clave nsec). Tus amigos, publicaciones y chats vuelven solos desde los relés.",
+            stringResource(R.string.welcome_recover_desc),
             style = MaterialTheme.typography.bodyMedium,
             color = scheme.onSurfaceVariant,
         )
@@ -410,7 +410,7 @@ private fun RestoreContent(busy: Boolean, onBack: () -> Unit, onRestore: (String
         }
         OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.create_new_account)) }
         Text(
-            "Las palabras se comprueban en tu teléfono; no se envían a ningún sitio.",
+            stringResource(R.string.welcome_local_check),
             style = MaterialTheme.typography.bodySmall,
             color = scheme.onSurfaceVariant,
             textAlign = TextAlign.Center,

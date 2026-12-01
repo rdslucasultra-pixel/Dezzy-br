@@ -124,7 +124,7 @@ fun P2PAddFriendSheet(onDismiss: () -> Unit, onOpenProfile: (String) -> Unit, on
                         }
                     }
                     Text(
-                        "Comparte tu enlace: quien lo abra con Dezzy te verá y podrá escribirte cifrado.",
+                        stringResource(R.string.p2p_share_link_hint),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -172,7 +172,7 @@ fun P2PAddFriendSheet(onDismiss: () -> Unit, onOpenProfile: (String) -> Unit, on
                 ) { CircularProgressIndicator() }
 
                 list != null && list.isEmpty() -> Text(
-                    "No encontramos a nadie con «${query.trim()}». Prueba con su enlace o su ID.",
+                    stringResource(R.string.p2p_not_found, query.trim()),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -225,7 +225,7 @@ fun P2PAddFriendSheet(onDismiss: () -> Unit, onOpenProfile: (String) -> Unit, on
                 }
 
                 else -> Text(
-                    "Los perfiles se comprueban por su clave: nadie puede hacerse pasar por otra persona.",
+                    stringResource(R.string.p2p_profiles_verified),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp),

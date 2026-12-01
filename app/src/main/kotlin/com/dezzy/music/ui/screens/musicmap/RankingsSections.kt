@@ -42,6 +42,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -93,7 +94,7 @@ internal fun RankingsSearchField(query: String, onQueryChange: (String) -> Unit,
         value = query,
         onValueChange = onQueryChange,
         singleLine = true,
-        placeholder = { Text("Busca cualquier canción", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        placeholder = { Text(stringResource(R.string.rankings_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         leadingIcon = { Icon(painterResource(R.drawable.search), contentDescription = null) },
         trailingIcon = {
             if (query.isNotEmpty()) {
@@ -102,7 +103,7 @@ internal fun RankingsSearchField(query: String, onQueryChange: (String) -> Unit,
                 }
             }
         },
-        supportingText = { Text("Mira en qué países ha estado en el top y cuántos streams lleva") },
+        supportingText = { Text(stringResource(R.string.rankings_desc)) },
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
         shape = RoundedCornerShape(28.dp),
@@ -189,12 +190,12 @@ internal fun ConnectSpotifyCard(onConnect: () -> Unit) {
             Icon(painterResource(R.drawable.stats), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(12.dp))
             Text(
-                "Conecta Spotify para ver en qué listas han estado tus canciones.",
+                stringResource(R.string.rankings_connect_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
             Spacer(Modifier.width(8.dp))
-            FilledTonalButton(onClick = onConnect) { Text("Conectar") }
+            FilledTonalButton(onClick = onConnect) { Text(stringResource(R.string.action_connect)) }
         }
     }
 }

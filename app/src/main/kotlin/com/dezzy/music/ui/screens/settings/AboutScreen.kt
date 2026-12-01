@@ -502,7 +502,7 @@ fun AboutScreen(
             }
 
             Text(
-                "HECHO CON OBSESIÓN · DEZZY · NEW YORK · ESTD 2030",
+                stringResource(R.string.about_made_with),
                 style = mono(9.sp, FontWeight.Normal),
                 color = edge.copy(alpha = 0.55f),
                 modifier = Modifier.padding(top = 6.dp),

@@ -48,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -114,7 +115,7 @@ fun MyProfileScreen(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Perfil", fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(R.string.profile_title), fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
                         Icon(painterResource(R.drawable.arrow_back), contentDescription = null)
@@ -148,7 +149,7 @@ fun MyProfileScreen(navController: NavController) {
                 if (suggestions.isNotEmpty()) {
                     item {
                         Text(
-                            "Sugerencias para ti",
+                            stringResource(R.string.suggestions_for_you),
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp,
                             modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 6.dp),
@@ -248,10 +249,10 @@ private fun ProfileHeaderThreads(
         Spacer(Modifier.height(14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedButton(onClick = onEdit, modifier = Modifier.weight(1f)) {
-                Text("Editar perfil")
+                Text(stringResource(R.string.edit_profile))
             }
             OutlinedButton(onClick = onShare, modifier = Modifier.weight(1f)) {
-                Text("Compartir perfil")
+                Text(stringResource(R.string.share_profile))
             }
         }
     }
@@ -361,7 +362,7 @@ private fun shareProfile(context: android.content.Context, profile: MusicProfile
         type = "text/plain"
         putExtra(android.content.Intent.EXTRA_TEXT, text)
     }
-    context.startActivity(android.content.Intent.createChooser(intent, "Compartir perfil"))
+    context.startActivity(android.content.Intent.createChooser(intent, context.getString(R.string.share_profile)))
 }
 
 private fun playVideo(

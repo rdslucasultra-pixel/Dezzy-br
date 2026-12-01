@@ -466,13 +466,13 @@ private fun GoogleConnectBanner(onClick: () -> Unit) {
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    "Conecta con Google",
+                    stringResource(R.string.social_connect_google),
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
                 Text(
-                    "Guarda tu cuenta y úsala en todos tus dispositivos.",
+                    stringResource(R.string.social_google_desc),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                 )
@@ -555,13 +555,13 @@ private fun FriendsEmptyState() {
         }
         Spacer(Modifier.height(14.dp))
         Text(
-            "Aún no tienes amigos",
+            stringResource(R.string.social_no_friends),
             fontWeight = FontWeight.SemiBold,
             fontSize = 15.sp,
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            "Búscalos por @usuario arriba o conéctate desde tus contactos.",
+            stringResource(R.string.social_no_friends_desc),
             fontSize = 13.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp),
@@ -648,7 +648,7 @@ private fun AutoConnectView() {
         Text(stringResource(R.string.join_social), fontWeight = FontWeight.Bold, fontSize = 20.sp)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Conéctate con tu cuenta de Google para tener la misma identidad, amigos y chats en todos tus dispositivos.",
+            stringResource(R.string.social_google_long),
             fontSize = 14.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -678,7 +678,7 @@ private fun AutoConnectView() {
         if (failed) {
             Spacer(Modifier.height(8.dp))
             Text(
-                "No se pudo conectar. Revisa tu conexión e intenta de nuevo.",
+                stringResource(R.string.social_connect_failed),
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.error,
                 textAlign = TextAlign.Center,

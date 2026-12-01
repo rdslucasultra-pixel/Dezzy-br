@@ -920,7 +920,7 @@ fun EditablePreference(
         description = description ?: if (value.isEmpty()) defaultValue else value,
         icon = { Icon(painterResource(iconRes), null) },
         trailingContent = {
-            TextButton(onClick = { showDialog = true }) { Text("Edit") }
+            TextButton(onClick = { showDialog = true }) { Text(stringResource(R.string.edit)) }
         }
     )
     if (showDialog) {
@@ -931,12 +931,12 @@ fun EditablePreference(
                 TextButton(onClick = {
                     onValueChange(if (text.isBlank()) "" else text)
                     showDialog = false
-                }) { Text("Save") }
+                }) { Text(stringResource(R.string.save)) }
             },
             dismissButton = {
-                TextButton(onClick = { showDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showDialog = false }) { Text(stringResource(R.string.cancel)) }
             },
-            title = { Text("Edit $title") },
+            title = { Text(stringResource(R.string.edit_title, title)) },
             text = {
                 TextField(
                     value = text,

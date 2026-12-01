@@ -686,7 +686,7 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("Editar perfil", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.edit_profile), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 P2PProfileBanner(
                     banner,
@@ -701,7 +701,7 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.cover), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(
-                    "Elige un degradado o sube una foto o un video de hasta 15 segundos (se ve sin sonido). Los degradados no suben nada.",
+                    stringResource(R.string.p2p_edit_cover_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -762,7 +762,7 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
                 P2PAvatar(user.copy(name = name, picture = picture), size = 72.dp)
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton(onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
-                        Text("Cambiar foto")
+                        Text(stringResource(R.string.p2p_change_photo))
                     }
                     if (picture != null) TextButton(onClick = { picture = null }) { Text(stringResource(R.string.remove_photo)) }
                 }
@@ -770,7 +770,7 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it.take(40) },
-                label = { Text("Nombre") },
+                label = { Text(stringResource(R.string.label_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -805,7 +805,7 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
                 enabled = !saving && !bannerBusy && name.isNotBlank(),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                if (saving) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text("Guardar")
+                if (saving) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text(stringResource(R.string.save))
             }
         }
     }
@@ -835,13 +835,13 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
                 .padding(bottom = 8.dp),
         ) {
             Text(
-                "Tu cuenta",
+                stringResource(R.string.your_account),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
             Text(
-                "Vive sólo en este teléfono. No hay servidor con tu contraseña: tus 12 palabras son la única llave.",
+                stringResource(R.string.account_local_note),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp),
@@ -906,8 +906,8 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
         AlertDialog(
             onDismissRequest = { noWords = false },
             icon = { Icon(painterResource(R.drawable.info), null) },
-            title = { Text("Sin palabras guardadas") },
-            text = { Text("Entraste con una clave privada (nsec), así que no hay 12 palabras. Guarda esa clave en un lugar seguro.") },
+            title = { Text(stringResource(R.string.no_saved_words)) },
+            text = { Text(stringResource(R.string.nsec_note)) },
             confirmButton = { TextButton(onClick = { noWords = false }) { Text("Entendido") } },
         )
     }
@@ -915,7 +915,7 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
         AlertDialog(
             onDismissRequest = { confirmSignOut = false },
             icon = { Icon(painterResource(R.drawable.logout), null) },
-            title = { Text("¿Cerrar sesión?") },
+            title = { Text(stringResource(R.string.sign_out_q)) },
             text = {
                 Text(
                     if (backedUp) {
@@ -933,7 +933,7 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
                         P2PSocial.signOut()
                         onSignedOut()
                     }
-                }) { Text("Cerrar sesión", color = MaterialTheme.colorScheme.error) }
+                }) { Text(stringResource(R.string.sign_out), color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text("Cancelar") } },
         )

@@ -81,6 +81,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -380,7 +381,7 @@ fun LosslessScreen(
                                         ) {
                                             Icon(painterResource(R.drawable.download), null, Modifier.size(18.dp))
                                             Spacer(Modifier.width(8.dp))
-                                            Text("Descargar álbum")
+                                            Text(stringResource(R.string.download_album))
                                         }
                                     }
                                     items(tracks, key = { "albumTrack:" + album.id + ":" + it.providerTrackId }) { track ->
@@ -405,7 +406,7 @@ fun LosslessScreen(
     }
 
     TopAppBar(
-        title = { Text("Descarga lossless") },
+        title = { Text(stringResource(R.string.lossless_title)) },
         navigationIcon = {
             LongPressIconButton(
                 onClick = navController::navigateUp,
@@ -464,7 +465,7 @@ private fun LosslessSearchField(
         value = query,
         onValueChange = onQueryChange,
         singleLine = true,
-        placeholder = { Text("Canción, artista o álbum") },
+        placeholder = { Text(stringResource(R.string.lossless_search_hint)) },
         leadingIcon = { Icon(painterResource(R.drawable.search), contentDescription = null) },
         trailingIcon = {
             if (query.isNotEmpty()) {
@@ -1110,7 +1111,7 @@ private fun LosslessDownloadSheet(
             }
 
             Text(
-                "Calidad",
+                stringResource(R.string.quality_label),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier

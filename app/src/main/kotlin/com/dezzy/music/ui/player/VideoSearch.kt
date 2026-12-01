@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -176,7 +177,7 @@ internal fun VideoSearchField(
     ) {
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (query.isEmpty()) {
-                Text("Buscar videos", color = Color.White.copy(alpha = 0.5f), fontSize = 15.sp)
+                Text(stringResource(R.string.video_search), color = Color.White.copy(alpha = 0.5f), fontSize = 15.sp)
             }
             BasicTextField(
                 value = query,

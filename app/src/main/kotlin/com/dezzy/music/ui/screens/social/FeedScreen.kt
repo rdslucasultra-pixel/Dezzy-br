@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -272,7 +273,7 @@ private fun StoriesBar(stories: List<Story>, onAdd: () -> Unit, onOpen: (Story) 
                     )
                 }
                 Spacer(Modifier.height(4.dp))
-                Text("Tu historia", fontSize = 11.sp, maxLines = 1)
+                Text(stringResource(R.string.your_story), fontSize = 11.sp, maxLines = 1)
             }
         }
         items(byUser, key = { it.userId }) { story ->
@@ -367,9 +368,9 @@ private fun FeedEmptyState() {
             }
         }
         Spacer(Modifier.height(12.dp))
-        Text("Aún no hay publicaciones", fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+        Text(stringResource(R.string.no_posts), fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
         Spacer(Modifier.height(4.dp))
-        Text("Sé el primero en publicar con el botón +", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.no_posts_desc), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -389,7 +390,7 @@ private fun CreatePostSheet(
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(Modifier.padding(16.dp)) {
-            Text("Nueva publicación", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            Text(stringResource(R.string.new_post), fontWeight = FontWeight.Bold, fontSize = 16.sp)
             Spacer(Modifier.height(12.dp))
             DezzyTextField(
                 value = text,
@@ -424,7 +425,7 @@ private fun CreatePostSheet(
                 androidx.compose.material3.Button(
                     onClick = { if (text.isNotBlank() || image != null) onPublish(text, image) },
                     shape = RoundedCornerShape(14.dp),
-                ) { Text("Publicar") }
+                ) { Text(stringResource(R.string.publish)) }
             }
             Spacer(Modifier.height(12.dp))
         }

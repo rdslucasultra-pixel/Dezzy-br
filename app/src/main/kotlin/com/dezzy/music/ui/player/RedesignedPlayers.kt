@@ -96,6 +96,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -1520,9 +1521,9 @@ private fun ModernGlassPlayer(
                 modifier = Modifier.weight(1f),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("De la lista", fontSize = 12.sp, lineHeight = 15.sp, color = inkDim, maxLines = 1)
+                Text(stringResource(R.string.from_list), fontSize = 12.sp, lineHeight = 15.sp, color = inkDim, maxLines = 1)
                 Text(
-                    text = queueTitle ?: "Tu música",
+                    text = queueTitle ?: stringResource(R.string.your_music),
                     fontSize = 13.sp,
                     lineHeight = 16.sp,
                     fontWeight = FontWeight.Bold,
