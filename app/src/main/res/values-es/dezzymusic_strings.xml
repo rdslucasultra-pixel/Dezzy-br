@@ -606,7 +606,6 @@
     <string name="import_complete">Importación completada</string>
     <string name="import_total">Total procesados: %1$d</string>
     <string name="import_success">Importados correctamente: %1$d</string>
-    <string name="import_failed">Fallidos: %1$d</string>
     <string name="import_failed_items">Elementos fallidos:</string>
     <string name="song_customize">Personalizar canción</string>
     <string name="song_change_cover">Cambiar carátula</string>
