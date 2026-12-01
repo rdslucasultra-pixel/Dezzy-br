@@ -44,6 +44,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -150,11 +151,11 @@ fun FloatingUpdateProgressBanner(
                                 is InAppUpdateState.Verifying -> "Verificando paquete ${current.version}…"
                                 is InAppUpdateState.ReadyToInstall ->
                                     if (current.needsInstallPermission) {
-                                        "Permiso necesario para instalar"
+                                        stringResource(R.string.update_permission_needed)
                                     } else {
-                                        "Dezzy ${current.version} listo para instalar"
+                                        stringResource(R.string.update_ready_install, current.version)
                                     }
-                                is InAppUpdateState.Error -> "Error al descargar (${current.version})"
+                                is InAppUpdateState.Error -> stringResource(R.string.update_error_download, current.version)
                                 InAppUpdateState.Idle -> ""
                             }
                             Text(
@@ -217,7 +218,7 @@ fun FloatingUpdateProgressBanner(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.close),
-                                contentDescription = "Cancelar o cerrar",
+                                contentDescription = stringResource(R.string.update_cancel_close),
                                 modifier = Modifier.size(16.dp),
                             )
                         }
@@ -297,7 +298,7 @@ fun FloatingUpdateProgressBanner(
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text("Reintentar descarga")
+                            Text(stringResource(R.string.update_retry_download))
                         }
                     }
                     InAppUpdateState.Idle -> Unit

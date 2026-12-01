@@ -37,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -94,28 +95,28 @@ fun CastDisplayControlsCard(
             ) {
                 CastModeButton(
                     icon = R.drawable.album,
-                    label = "Música",
+                    label = stringResource(R.string.cast_music),
                     selected = mode == CastDisplayMode.NOW_PLAYING,
                     onClick = { onSelectMode(CastDisplayMode.NOW_PLAYING) },
                     modifier = Modifier.weight(1f),
                 )
                 CastModeButton(
                     icon = R.drawable.lyrics,
-                    label = "Letra",
+                    label = stringResource(R.string.cast_lyrics),
                     selected = mode == CastDisplayMode.LYRICS,
                     onClick = { onSelectMode(CastDisplayMode.LYRICS) },
                     modifier = Modifier.weight(1f),
                 )
                 CastModeButton(
                     icon = R.drawable.auto_awesome,
-                    label = "Canvas",
+                    label = stringResource(R.string.cast_canvas),
                     selected = mode == CastDisplayMode.CANVAS,
                     onClick = { onSelectMode(CastDisplayMode.CANVAS) },
                     modifier = Modifier.weight(1f),
                 )
                 CastModeButton(
                     icon = R.drawable.slow_motion_video,
-                    label = "Video",
+                    label = stringResource(R.string.cast_tab_video),
                     selected = mode == CastDisplayMode.VIDEO,
                     onClick = { onSelectMode(CastDisplayMode.VIDEO) },
                     modifier = Modifier.weight(1f),
@@ -240,7 +241,7 @@ fun WifiScreenShareCard(
                 ) {
                     Image(
                         bitmap = qrBitmap.asImageBitmap(),
-                        contentDescription = "QR de transmisión Wi-Fi",
+                        contentDescription = stringResource(R.string.cast_qr),
                         modifier = Modifier.size(40.dp),
                     )
                 }
@@ -258,7 +259,7 @@ fun WifiScreenShareCard(
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (isConnected) (connectedLabel ?: "Pantalla Wi-Fi conectada") else "Cualquier pantalla (Wi-Fi)",
+                    text = if (isConnected) (connectedLabel ?: stringResource(R.string.cast_screen_connected)) else stringResource(R.string.cast_any_screen_wifi),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -274,7 +275,7 @@ fun WifiScreenShareCard(
             }
             if (isConnected) {
                 IconButton(onClick = onDisconnect) {
-                    Icon(painterResource(R.drawable.close), contentDescription = "Desconectar pantalla Wi-Fi")
+                    Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.cast_disconnect))
                 }
             } else {
                 Text(
@@ -302,7 +303,7 @@ fun WifiScreenQrDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(painterResource(R.drawable.tv), contentDescription = null) },
-        title = { Text("Transmitir en cualquier pantalla") },
+        title = { Text(stringResource(R.string.cast_any_screen)) },
         text = {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -324,7 +325,7 @@ fun WifiScreenQrDialog(
                     ) {
                         Image(
                             bitmap = qrBitmap.asImageBitmap(),
-                            contentDescription = "QR para abrir Dezzy Cast en Wi-Fi",
+                            contentDescription = stringResource(R.string.cast_qr_open),
                             modifier = Modifier.size(168.dp),
                         )
                     }
@@ -348,10 +349,10 @@ fun WifiScreenQrDialog(
             TextButton(onClick = {
                 clipboard.setText(AnnotatedString(joinUrl))
                 onDismiss()
-            }) { Text("Copiar dirección") }
+            }) { Text(stringResource(R.string.cast_copy_address)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cerrar") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.close_dialog)) }
         },
     )
 }

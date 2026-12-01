@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -199,7 +200,7 @@ internal fun VideoFeedScreen(
                     IconButton(onClick = closeSearch) {
                         Icon(
                             painter = painterResource(R.drawable.arrow_back),
-                            contentDescription = "Cerrar búsqueda",
+                            contentDescription = stringResource(R.string.video_close_search),
                             tint = Color.White,
                         )
                     }
@@ -215,7 +216,7 @@ internal fun VideoFeedScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             painter = painterResource(R.drawable.arrow_back),
-                            contentDescription = "Volver al video",
+                            contentDescription = stringResource(R.string.video_back),
                             tint = Color.White,
                         )
                     }
@@ -229,7 +230,7 @@ internal fun VideoFeedScreen(
                     IconButton(onClick = { searchOpen = true }) {
                         Icon(
                             painter = painterResource(R.drawable.search),
-                            contentDescription = "Buscar videos",
+                            contentDescription = stringResource(R.string.video_search),
                             tint = Color.White,
                         )
                     }
@@ -237,7 +238,7 @@ internal fun VideoFeedScreen(
                     IconButton(onClick = onQueueClick) {
                         Icon(
                             painter = painterResource(R.drawable.queue_music),
-                            contentDescription = "Cola de reproducción",
+                            contentDescription = stringResource(R.string.video_queue),
                             tint = Color.White,
                         )
                     }
@@ -350,7 +351,7 @@ internal fun VideoFeedScreen(
                             }
                             FloatingWindowButton(
                                 iconRes = R.drawable.fullscreen,
-                                contentDescription = "Pantalla completa",
+                                contentDescription = stringResource(R.string.video_fullscreen),
                                 onClick = { fullscreen = true },
                                 modifier = Modifier
                                     .align(Alignment.BottomEnd)
@@ -393,7 +394,7 @@ internal fun VideoFeedScreen(
                             IconButton(onClick = { playerConnection.seekToNext() }) {
                                 Icon(
                                     painter = painterResource(R.drawable.skip_next),
-                                    contentDescription = "Siguiente",
+                                    contentDescription = stringResource(R.string.next),
                                     tint = Color.White,
                                 )
                             }
@@ -464,7 +465,7 @@ internal fun VideoFeedScreen(
                             )
                             if (recommendations.failed) {
                                 TextButton(onClick = onRetry, modifier = Modifier.padding(top = 8.dp)) {
-                                    Text("Reintentar", color = Color.White)
+                                    Text(stringResource(R.string.retry), color = Color.White)
                                 }
                             }
                         }
@@ -543,7 +544,7 @@ internal fun VideoFeedScreen(
                     )
                     FloatingWindowButton(
                         iconRes = R.drawable.close,
-                        contentDescription = "Cerrar ventana",
+                        contentDescription = stringResource(R.string.video_close_window),
                         onClick = {
                             videoPlayer?.playWhenReady = false
                             floatingDismissed = true
@@ -572,7 +573,7 @@ internal fun VideoFeedScreen(
                 onToggleFullscreen = { fullscreen = false },
                 menuItems = { close ->
                     DropdownMenuItem(
-                        text = { Text("Cola de reproducción") },
+                        text = { Text(stringResource(R.string.video_queue)) },
                         leadingIcon = { Icon(painterResource(R.drawable.queue_music), null) },
                         onClick = {
                             close()
@@ -705,23 +706,23 @@ private fun VideoFeedCard(
                 IconButton(onClick = { menuOpen = true }) {
                     Icon(
                         painter = painterResource(R.drawable.more_vert),
-                        contentDescription = "Opciones del video",
+                        contentDescription = stringResource(R.string.video_options),
                         tint = Color.White,
                     )
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(
-                        text = { Text("Reproducir siguiente") },
+                        text = { Text(stringResource(R.string.video_play_next)) },
                         leadingIcon = { Icon(painterResource(R.drawable.skip_next), null) },
                         onClick = { menuOpen = false; onPlayNext() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Añadir a la cola") },
+                        text = { Text(stringResource(R.string.add_to_queue)) },
                         leadingIcon = { Icon(painterResource(R.drawable.queue_music), null) },
                         onClick = { menuOpen = false; onAddToQueue() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Guardar en playlist") },
+                        text = { Text(stringResource(R.string.save_to_playlist)) },
                         leadingIcon = { Icon(painterResource(R.drawable.playlist_add), null) },
                         onClick = { menuOpen = false; onSave() },
                     )

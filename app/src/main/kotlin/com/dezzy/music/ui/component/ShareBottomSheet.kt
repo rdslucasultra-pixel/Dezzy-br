@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -618,7 +619,7 @@ fun ShareBottomSheet(
                     color = Color(0xFF2E2E2E),
                 ) {
                     Row(modifier = Modifier.padding(4.dp)) {
-                        SharePillTab("Canción", shareTab == TAB_SONG) { shareTab = TAB_SONG }
+                        SharePillTab(stringResource(R.string.video_tab_song), shareTab == TAB_SONG) { shareTab = TAB_SONG }
                         if (hasLyrics) {
                             SharePillTab("Letra", shareTab == TAB_LYRICS) { 
                                 shareTab = TAB_LYRICS 
@@ -652,7 +653,7 @@ fun ShareBottomSheet(
                     ) {
                         Icon(painterResource(R.drawable.text_fields), null, tint = Color.White, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Escoger letra", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        Text(stringResource(R.string.share_choose_lyrics), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                     }
                 }
                 Spacer(modifier = Modifier.height(12.dp))
@@ -792,7 +793,7 @@ fun ShareBottomSheet(
                     FilterChip(
                         selected = canvasExportMode == com.dezzy.music.utils.CanvasExportMode.FULL_BRANDING,
                         onClick = { canvasExportMode = com.dezzy.music.utils.CanvasExportMode.FULL_BRANDING },
-                        label = { Text("Con marca completa", fontSize = 12.sp) },
+                        label = { Text(stringResource(R.string.share_full_brand), fontSize = 12.sp) },
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Color.White,
                             selectedLabelColor = Color.Black,
@@ -804,7 +805,7 @@ fun ShareBottomSheet(
                     FilterChip(
                         selected = canvasExportMode == com.dezzy.music.utils.CanvasExportMode.PURE_CANVAS,
                         onClick = { canvasExportMode = com.dezzy.music.utils.CanvasExportMode.PURE_CANVAS },
-                        label = { Text("Puro Canvas (sin marco)", fontSize = 12.sp) },
+                        label = { Text(stringResource(R.string.share_pure_canvas), fontSize = 12.sp) },
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Color.White,
                             selectedLabelColor = Color.Black,
@@ -918,7 +919,7 @@ fun ShareBottomSheet(
                         } catch (e: Exception) {
                             Toast.makeText(
                                 context,
-                                "Error al preparar: ${e.message ?: e.javaClass.simpleName}",
+                                context.getString(R.string.share_error_prepare, e.message ?: e.javaClass.simpleName),
                                 Toast.LENGTH_LONG,
                             ).show()
                         } finally {
@@ -937,7 +938,7 @@ fun ShareBottomSheet(
             ) {
                 ShareIconButton(
                     iconId = R.drawable.download,
-                    label = "Guardar",
+                    label = stringResource(R.string.save),
                     onClick = {
                         if (!isProcessing) {
                             isProcessing = true
@@ -980,7 +981,7 @@ fun ShareBottomSheet(
                                             Toast.makeText(context, "Video guardado en la galería", Toast.LENGTH_SHORT).show()
                                             onDismiss()
                                         } else {
-                                            Toast.makeText(context, "Error al guardar el video", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, context.getString(R.string.share_error_save_video), Toast.LENGTH_SHORT).show()
                                         }
                                     } else {
                                         val config = LyricsCardConfig(
@@ -1025,11 +1026,11 @@ fun ShareBottomSheet(
                                             Toast.makeText(context, "Imagen guardada en la galería", Toast.LENGTH_SHORT).show()
                                             onDismiss()
                                         } else {
-                                            Toast.makeText(context, "Error al guardar la imagen", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, context.getString(R.string.share_error_save_image), Toast.LENGTH_SHORT).show()
                                         }
                                     }
                                 } catch (e: Exception) {
-                                    Toast.makeText(context, "Error al guardar: ${e.message ?: e.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+                                    Toast.makeText(context, context.getString(R.string.share_error_save, e.message ?: e.javaClass.simpleName), Toast.LENGTH_LONG).show()
                                 } finally {
                                     isProcessing = false
                                 }
@@ -1039,11 +1040,11 @@ fun ShareBottomSheet(
                 )
                 ShareIconButton(
                     iconId = R.drawable.link,
-                    label = "Copiar YT",
+                    label = stringResource(R.string.share_copy_yt),
                     onClick = {
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                         clipboard.setPrimaryClip(ClipData.newPlainText("URL", shareLink))
-                        Toast.makeText(context, "Enlace de YouTube copiado", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.share_link_copied_yt), Toast.LENGTH_SHORT).show()
                         onDismiss()
                     }
                 )
@@ -1058,14 +1059,14 @@ fun ShareBottomSheet(
                             val spLink = "https://open.spotify.com/track/${spotifyMatch.spotifyId}"
                             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                             clipboard.setPrimaryClip(ClipData.newPlainText("URL", spLink))
-                            Toast.makeText(context, "Enlace de Spotify copiado", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.share_link_copied_spotify), Toast.LENGTH_SHORT).show()
                             onDismiss()
                         }
                     )
                 }
                 ShareIconButton(
                     iconId = R.drawable.instagram,
-                    label = "Historias",
+                    label = stringResource(R.string.share_stories),
                     onClick = {
                         prepareAndShare { uri, mime ->
                             ShareUtils.shareToInstagramStory(
@@ -1086,7 +1087,7 @@ fun ShareBottomSheet(
                 )
                 ShareIconButton(
                     iconId = R.drawable.more_horiz,
-                    label = "Más",
+                    label = stringResource(R.string.share_more),
                     onClick = {
                         prepareAndShare { uri, mime ->
                             ShareUtils.shareGeneric(context, uri, shareLink, mime)
@@ -1295,7 +1296,7 @@ private fun LyricsSelectionDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = onDismiss) {
-                        Icon(painterResource(R.drawable.expand_more), contentDescription = "Close", tint = Color.White)
+                        Icon(painterResource(R.drawable.expand_more), contentDescription = stringResource(R.string.close_dialog), tint = Color.White)
                     }
                     Text(
                         text = "Selecciona hasta 5 líneas",
@@ -1359,7 +1360,7 @@ private fun LyricsSelectionDialog(
                             enabled = currentSelection.isNotEmpty(),
                             colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black)
                         ) {
-                            Text("Compartir", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.share), fontWeight = FontWeight.Bold)
                         }
                     }
                 }

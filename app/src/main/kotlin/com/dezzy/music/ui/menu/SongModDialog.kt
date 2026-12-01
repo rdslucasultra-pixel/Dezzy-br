@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -57,7 +58,7 @@ fun SongModDialog(
         icon = {
             Icon(painter = painterResource(R.drawable.palette), contentDescription = null)
         },
-        title = { Text("Personalizar canción") },
+        title = { Text(stringResource(R.string.song_customize)) },
         text = {
             Column {
                 // Carátula editable
@@ -82,7 +83,7 @@ fun SongModDialog(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.image),
-                                contentDescription = "Cambiar carátula",
+                                contentDescription = stringResource(R.string.song_change_cover),
                                 tint = Color.White,
                                 modifier = Modifier
                                     .padding(4.dp)
@@ -98,7 +99,7 @@ fun SongModDialog(
                             fontWeight = FontWeight.Bold,
                         )
                         OutlinedButton(onClick = onChangeCover) {
-                            Text("Cambiar")
+                            Text(stringResource(R.string.action_change))
                         }
                     }
                 }
@@ -108,7 +109,7 @@ fun SongModDialog(
                 OutlinedTextField(
                     value = currentTitle,
                     onValueChange = onTitleChange,
-                    label = { Text("Título") },
+                    label = { Text(stringResource(R.string.song_title)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -122,16 +123,16 @@ fun SongModDialog(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(Modifier.width(6.dp))
-                        Text("Revertir al original")
+                        Text(stringResource(R.string.song_revert_original))
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = onSave) { Text("Guardar", fontWeight = FontWeight.Bold) }
+            TextButton(onClick = onSave) { Text(stringResource(R.string.save), fontWeight = FontWeight.Bold) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancelar") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
     )
 }

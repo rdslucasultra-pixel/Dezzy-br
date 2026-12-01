@@ -88,6 +88,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -255,7 +256,7 @@ fun VideoModeOverlay(
                     } else {
                         Icon(
                             painter = painterResource(R.drawable.slow_motion_video),
-                            contentDescription = "Ver video musical",
+                            contentDescription = stringResource(R.string.video_watch),
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
                     }
@@ -456,9 +457,9 @@ private fun VideoModeScreen(
             text = {
                 Text(
                     when (repeatMode) {
-                        Player.REPEAT_MODE_ONE -> "Repetir: esta canción"
-                        Player.REPEAT_MODE_ALL -> "Repetir: toda la cola"
-                        else -> "Repetir: no"
+                        Player.REPEAT_MODE_ONE -> stringResource(R.string.video_repeat_one)
+                        Player.REPEAT_MODE_ALL -> stringResource(R.string.video_repeat_all)
+                        else -> stringResource(R.string.video_repeat_off)
                     },
                 )
             },
@@ -502,17 +503,17 @@ private fun VideoModeScreen(
             },
         )
         DropdownMenuItem(
-            text = { Text("Calidad: $qualityLabel") },
+            text = { Text(stringResource(R.string.video_quality, qualityLabel.orEmpty())) },
             leadingIcon = { Icon(painterResource(R.drawable.settings), null) },
             onClick = { close(); showQuality = true },
         )
         DropdownMenuItem(
-            text = { Text("Solo videos") },
+            text = { Text(stringResource(R.string.video_only)) },
             leadingIcon = { Icon(painterResource(R.drawable.slow_motion_video), null) },
             onClick = { close(); onOpenFeed() },
         )
         DropdownMenuItem(
-            text = { Text("Descargar video") },
+            text = { Text(stringResource(R.string.video_download)) },
             leadingIcon = { Icon(painterResource(R.drawable.download), null) },
             onClick = {
                 close()
@@ -520,7 +521,7 @@ private fun VideoModeScreen(
             },
         )
         DropdownMenuItem(
-            text = { Text("Cerrar video") },
+            text = { Text(stringResource(R.string.video_close)) },
             leadingIcon = { Icon(painterResource(R.drawable.close), null) },
             onClick = { close(); playerConnection.disableVideoMode() },
         )
@@ -616,24 +617,24 @@ private fun VideoModeScreen(
                 ) {
                     VideoActionChip(
                         iconRes = if (liked) R.drawable.favorite else R.drawable.favorite_border,
-                        label = if (liked) "Te gusta" else "Me gusta",
+                        label = stringResource(if (liked) R.string.action_liked else R.string.action_like),
                         highlighted = liked,
                         onClick = { playerConnection.toggleLike() },
                     )
                     VideoActionChip(
                         iconRes = R.drawable.playlist_add,
-                        label = "Guardar",
+                        label = stringResource(R.string.save),
                         onClick = { showPlaylistDialog = true },
                     )
                     VideoActionChip(
                         iconRes = R.drawable.chat_bubble,
-                        label = "Comentarios",
+                        label = stringResource(R.string.comments),
                         onClick = { showComments = true },
                     )
                     VideoActionChip(
                         iconRes = R.drawable.download,
                         label = null,
-                        contentDescription = "Descargar video",
+                        contentDescription = stringResource(R.string.video_download),
                         onClick = { playerConnection.downloadCurrentVideo() },
                     )
                 }
@@ -653,7 +654,7 @@ private fun VideoModeScreen(
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(onClick = onOpenFeed) {
-                        Text("Ver todos", color = Color.White.copy(alpha = 0.85f), fontSize = 14.sp)
+                        Text(stringResource(R.string.video_see_all), color = Color.White.copy(alpha = 0.85f), fontSize = 14.sp)
                     }
                 }
                 RecommendedCarousel(
@@ -760,6 +761,7 @@ internal fun VideoStage(
     qualityLabel: String? = null,
     onOpenQuality: (() -> Unit)? = null,
 ) {
+    val context = LocalContext.current
     var controlsVisible by remember { mutableStateOf(true) }
     var hideTick by remember { mutableIntStateOf(0) }
     var menuOpen by remember { mutableStateOf(false) }
@@ -800,8 +802,8 @@ internal fun VideoStage(
             // El doble toque tiene alternativa para TalkBack (y botones visibles abajo).
             .semantics {
                 customActions = listOf(
-                    CustomAccessibilityAction("Retroceder 10 segundos") { seekBy(-10_000L); true },
-                    CustomAccessibilityAction("Avanzar 10 segundos") { seekBy(10_000L); true },
+                    CustomAccessibilityAction(context.getString(R.string.video_rewind_10)) { seekBy(-10_000L); true },
+                    CustomAccessibilityAction(context.getString(R.string.video_forward_10)) { seekBy(10_000L); true },
                 )
             }
             .pointerInput(player) {
@@ -870,7 +872,7 @@ internal fun VideoStage(
                         IconButton(onClick = onCollapse) {
                             Icon(
                                 painter = painterResource(R.drawable.expand_more),
-                                contentDescription = if (fullscreen) "Salir de pantalla completa" else "Minimizar",
+                                contentDescription = stringResource(if (fullscreen) R.string.video_fullscreen_exit else R.string.video_minimize),
                                 tint = Color.White,
                             )
                         }
@@ -895,7 +897,7 @@ internal fun VideoStage(
                                 modifier = Modifier
                                     .heightIn(min = 48.dp)
                                     .padding(vertical = 6.dp)
-                                    .semantics { contentDescription = "Calidad del video: ${qualityLabel.orEmpty()}" },
+                                    .semantics { contentDescription = context.getString(R.string.video_quality_desc, qualityLabel.orEmpty()) },
                             ) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
@@ -924,7 +926,7 @@ internal fun VideoStage(
                             IconButton(onClick = { menuOpen = true }) {
                                 Icon(
                                     painter = painterResource(R.drawable.more_vert),
-                                    contentDescription = "Más opciones",
+                                    contentDescription = stringResource(R.string.more_options),
                                     tint = Color.White,
                                 )
                             }
@@ -946,7 +948,7 @@ internal fun VideoStage(
                         IconButton(onClick = { seekBy(-10_000L); poke() }) {
                             Icon(
                                 painter = painterResource(R.drawable.replay),
-                                contentDescription = "Retroceder 10 segundos",
+                                contentDescription = stringResource(R.string.video_rewind_10),
                                 tint = Color.White,
                                 modifier = Modifier.size(26.dp),
                             )
@@ -954,7 +956,7 @@ internal fun VideoStage(
                         IconButton(onClick = { onPrevious(); poke() }) {
                             Icon(
                                 painter = painterResource(R.drawable.skip_previous),
-                                contentDescription = "Anterior",
+                                contentDescription = stringResource(R.string.action_previous),
                                 tint = Color.White,
                                 modifier = Modifier.size(32.dp),
                             )
@@ -986,7 +988,7 @@ internal fun VideoStage(
                         IconButton(onClick = { onNext(); poke() }) {
                             Icon(
                                 painter = painterResource(R.drawable.skip_next),
-                                contentDescription = "Siguiente",
+                                contentDescription = stringResource(R.string.next),
                                 tint = Color.White,
                                 modifier = Modifier.size(32.dp),
                             )
@@ -994,7 +996,7 @@ internal fun VideoStage(
                         IconButton(onClick = { seekBy(10_000L); poke() }) {
                             Icon(
                                 painter = painterResource(R.drawable.fast_forward),
-                                contentDescription = "Avanzar 10 segundos",
+                                contentDescription = stringResource(R.string.video_forward_10),
                                 tint = Color.White,
                                 modifier = Modifier.size(26.dp),
                             )
@@ -1019,7 +1021,7 @@ internal fun VideoStage(
                             IconButton(onClick = onToggleFullscreen) {
                                 Icon(
                                     painter = painterResource(if (fullscreen) R.drawable.fullscreen_exit else R.drawable.fullscreen),
-                                    contentDescription = if (fullscreen) "Salir de pantalla completa" else "Pantalla completa",
+                                    contentDescription = stringResource(if (fullscreen) R.string.video_fullscreen_exit else R.string.video_fullscreen),
                                     tint = Color.White,
                                 )
                             }
@@ -1061,6 +1063,8 @@ private fun VideoSeekBar(
     onCommit: (Long) -> Unit,
 ) {
     val fraction = if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
+    val videoPositionDescription = stringResource(R.string.video_position)
+    val timeDescription = stringResource(R.string.video_time_of, makeTimeString(position), makeTimeString(duration))
     var dragFraction by remember { mutableFloatStateOf(-1f) }
     val preview by rememberUpdatedState(onPreview)
     val commit by rememberUpdatedState(onCommit)
@@ -1069,8 +1073,8 @@ private fun VideoSeekBar(
             .fillMaxWidth()
             .height(24.dp)
             .semantics {
-                contentDescription = "Posición del video"
-                stateDescription = "${makeTimeString(position)} de ${makeTimeString(duration)}"
+                contentDescription = videoPositionDescription
+                stateDescription = timeDescription
                 progressBarRangeInfo = ProgressBarRangeInfo(fraction, 0f..1f)
                 if (duration > 0) {
                     setProgress { target ->
@@ -1172,13 +1176,13 @@ private fun RecommendedCarousel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = if (recommendations.failed) "No se pudieron cargar los videos." else "No encontramos videos para esta canción.",
+                text = stringResource(if (recommendations.failed) R.string.video_load_failed else R.string.video_none_found),
                 color = Color.White.copy(alpha = 0.65f),
                 fontSize = 14.sp,
                 modifier = Modifier.weight(1f),
             )
             if (recommendations.failed) {
-                TextButton(onClick = onRetry) { Text("Reintentar", color = Color.White) }
+                TextButton(onClick = onRetry) { Text(stringResource(R.string.retry), color = Color.White) }
             }
         }
 
@@ -1299,7 +1303,7 @@ private fun UpNextBar(
                     fontSize = 12.sp,
                 )
                 Text(
-                    text = nextTitle ?: queueTitle ?: "Cola de reproducción",
+                    text = nextTitle ?: queueTitle ?: stringResource(R.string.video_queue),
                     color = Color.White,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
@@ -1318,7 +1322,7 @@ private fun UpNextBar(
             }
             Icon(
                 painter = painterResource(R.drawable.expand_less),
-                contentDescription = "Abrir la cola",
+                contentDescription = stringResource(R.string.video_open_queue),
                 tint = Color.White,
             )
         }
@@ -1499,7 +1503,7 @@ fun SongVideoToggle(
                 color = if (songSelected) Color.White else Color.Transparent,
             ) {
                 Text(
-                    text = "Canción",
+                    text = stringResource(R.string.video_tab_song),
                     color = if (songSelected) Color.Black else Color.White,
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(horizontal = 18.dp, vertical = 7.dp),
@@ -1522,7 +1526,7 @@ fun SongVideoToggle(
                         )
                     } else {
                         Text(
-                            text = "Video",
+                            text = stringResource(R.string.video_tab_video),
                             color = if (!songSelected) Color.Black else Color.White,
                             style = MaterialTheme.typography.labelLarge,
                         )
@@ -1579,24 +1583,24 @@ private fun VideoQualitySheet(
                 .selectableGroup(),
         ) {
             Text(
-                text = "Calidad del video",
+                text = stringResource(R.string.video_quality_title),
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier
                     .padding(horizontal = 24.dp, vertical = 8.dp)
                     .semantics { heading() },
             )
             Text(
-                text = "Una calidad más alta usa más datos.",
+                text = stringResource(R.string.video_quality_hint),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp),
             )
             QualityRow(
-                label = "Automática",
+                label = stringResource(R.string.video_automatic),
                 supporting = if (playingHeight != null && playingHeight > 0) {
-                    "Ahora en ${playingHeight}p · se adapta a tu conexión"
+                    stringResource(R.string.video_quality_now, playingHeight)
                 } else {
-                    "Se adapta a tu conexión"
+                    stringResource(R.string.video_quality_adaptive)
                 },
                 selected = selectedHeight == null,
                 onClick = { onSelect(null) },
@@ -1607,8 +1611,8 @@ private fun VideoQualitySheet(
                     supporting = when {
                         height >= 1080 -> "Full HD"
                         height >= 720 -> "HD"
-                        height >= 480 -> "Estándar"
-                        else -> "Ahorro de datos"
+                        height >= 480 -> stringResource(R.string.video_quality_standard)
+                        else -> stringResource(R.string.video_quality_saver)
                     },
                     selected = selectedHeight == height,
                     onClick = { onSelect(height) },
@@ -1616,7 +1620,7 @@ private fun VideoQualitySheet(
             }
             if (options.isEmpty()) {
                 Text(
-                    text = "Este video sólo tiene una calidad disponible.",
+                    text = stringResource(R.string.video_single_quality),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
@@ -1672,7 +1676,7 @@ private fun VideoDownloadStatus(state: MusicVideoDownloader.State, modifier: Mod
                 when (state) {
                     is MusicVideoDownloader.State.Running -> {
                         Text(
-                            text = state.progress?.let { "Descargando video… ${(it * 100).toInt()} %" } ?: "Preparando descarga…",
+                            text = state.progress?.let { stringResource(R.string.video_downloading, (it * 100).toInt()) } ?: stringResource(R.string.video_preparing_download),
                             color = onColor,
                             style = MaterialTheme.typography.bodyMedium,
                         )
@@ -1741,12 +1745,12 @@ private fun VideoModeErrorSnack(message: String, onRetry: () -> Unit, onDismiss:
                         .padding(vertical = 10.dp),
                 )
                 TextButton(onClick = { onDismiss(); onRetry() }) {
-                    Text("Reintentar", color = MaterialTheme.colorScheme.onErrorContainer, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.retry), color = MaterialTheme.colorScheme.onErrorContainer, fontWeight = FontWeight.SemiBold)
                 }
                 IconButton(onClick = onDismiss) {
                     Icon(
                         painter = painterResource(R.drawable.close),
-                        contentDescription = "Cerrar aviso",
+                        contentDescription = stringResource(R.string.video_close_notice),
                         tint = MaterialTheme.colorScheme.onErrorContainer,
                     )
                 }
