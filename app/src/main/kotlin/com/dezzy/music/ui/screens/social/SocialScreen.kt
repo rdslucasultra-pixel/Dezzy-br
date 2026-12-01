@@ -243,8 +243,8 @@ private fun SocialHub(navController: NavController) {
             items(contactsOnApp, key = { "c_${it.id}" }) { user ->
                 UserRow(name = user.name, subtitle = user.username?.let { "@$it" }, avatar = user.avatarUrl) {
                     when (user.relationship) {
-                        "friends" -> RelationTag("Amigo")
-                        "request_sent" -> RelationTag("Pendiente")
+                        "friends" -> RelationTag(stringResource(R.string.relation_friend))
+                        "request_sent" -> RelationTag(stringResource(R.string.relation_pending))
                         else -> AddButton {
                             scope.launch {
                                 SocialRepository.sendFriendRequest(user.id)
@@ -285,13 +285,13 @@ private fun SocialHub(navController: NavController) {
                     avatar = user.avatarUrl,
                 ) {
                     when (user.relationship) {
-                        "friends" -> RelationTag("Amigo")
-                        "request_sent" -> RelationTag("Pendiente")
-                        "request_received" -> RelationTag("Te invitó")
+                        "friends" -> RelationTag(stringResource(R.string.relation_friend))
+                        "request_sent" -> RelationTag(stringResource(R.string.relation_pending))
+                        "request_received" -> RelationTag(stringResource(R.string.relation_invited))
                         else -> AddButton {
                             scope.launch {
                                 status = when (val r = SocialRepository.sendFriendRequest(user.id)) {
-                                    is SocialResult.Success -> stringResource(R.string.social_request_sent)
+                                    is SocialResult.Success -> context.getString(R.string.social_request_sent)
                                     is SocialResult.Error -> r.message
                                 }
                                 results = SocialRepository.searchUsers(query.trim())

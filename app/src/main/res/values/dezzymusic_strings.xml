@@ -1155,4 +1155,7 @@ Failed: %3$d</string>
     <string name="loudness_level">Loudness level</string>
     <string name="edit_title">Edit %1$s</string>
     <string name="artist_copied">Artist copied</string>
+    <string name="relation_friend">Friend</string>
+    <string name="relation_pending">Pending</string>
+    <string name="relation_invited">Invited you</string>
 </resources>

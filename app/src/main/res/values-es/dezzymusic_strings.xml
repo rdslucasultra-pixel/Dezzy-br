@@ -1102,4 +1102,7 @@ Fallidos: %3$d</string>
     <string name="loudness_level">Nivel de sonoridad</string>
     <string name="edit_title">Editar %1$s</string>
     <string name="artist_copied">Artista copiado</string>
+    <string name="relation_friend">Amigo</string>
+    <string name="relation_pending">Pendiente</string>
+    <string name="relation_invited">Te invitó</string>
 </resources>

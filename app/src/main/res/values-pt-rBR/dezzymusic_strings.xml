@@ -1158,4 +1158,7 @@ Falharam: %3$d</string>
     <string name="loudness_level">Nível de sonoridade</string>
     <string name="edit_title">Editar %1$s</string>
     <string name="artist_copied">Artista copiado</string>
+    <string name="relation_friend">Amigo</string>
+    <string name="relation_pending">Pendente</string>
+    <string name="relation_invited">Te convidou</string>
 </resources>
