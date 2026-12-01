@@ -395,7 +395,7 @@ fun ColumnScope.PlayerMenu(
             ) {
                 AssistChip(
                     onClick = { showShareSheet = true },
-                    label = { Text("Compartir") },
+                    label = { Text(stringResource(R.string.share)) },
                     leadingIcon = { Icon(painterResource(R.drawable.share), null, Modifier.size(18.dp)) },
                 )
                 if (inPlayer) {
@@ -430,7 +430,7 @@ fun ColumnScope.PlayerMenu(
                 }
                 AssistChip(
                     onClick = { showChoosePlaylistDialog = true },
-                    label = { Text("Añadir") },
+                    label = { Text(stringResource(R.string.menu_add)) },
                     leadingIcon = { Icon(painterResource(R.drawable.playlist_add), null, Modifier.size(18.dp)) },
                 )
                 when (download?.state) {
@@ -683,7 +683,7 @@ fun ColumnScope.PlayerMenu(
             item {
                 MenuGroupItem(
                     iconRes = R.drawable.dark_mode,
-                    title = "Pantalla siempre activa",
+                    title = stringResource(R.string.keep_screen_on),
                     onClick = { goTo("always_on_display") },
                 )
             }
@@ -1515,7 +1515,7 @@ fun EqualizerDialog(onDismiss: () -> Unit, openSystemEqualizer: () -> Unit) {
                                     )
                                     Text(text = formatDb(band.gainDb), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.End, modifier = Modifier.width(52.dp))
                                     IconButton(onClick = { expanded = !expanded }) {
-                                        Icon(painter = painterResource(R.drawable.settings), contentDescription = "Edit", modifier = Modifier.size(20.dp))
+                                        Icon(painter = painterResource(R.drawable.settings), contentDescription = stringResource(R.string.menu_edit), modifier = Modifier.size(20.dp))
                                     }
                                 }
                                 if (expanded) {
@@ -1725,22 +1725,22 @@ fun VocalIsolationDialog(onDismiss: () -> Unit) {
                     FilterChip(
                         selected = kotlin.math.abs(vocalMix) < 0.05f,
                         onClick = { com.dezzy.music.audio.DezzyEqManager.setVocalIsolation(0f, vocalBassGuard) },
-                        label = { Text("Original") },
+                        label = { Text(stringResource(R.string.audio_original)) },
                     )
                     FilterChip(
                         selected = vocalMix <= -0.80f,
                         onClick = { com.dezzy.music.audio.DezzyEqManager.setVocalIsolation(-1f, vocalBassGuard) },
-                        label = { Text("Instrumental") },
+                        label = { Text(stringResource(R.string.audio_instrumental)) },
                     )
                     FilterChip(
                         selected = vocalMix in -0.75f..-0.35f,
                         onClick = { com.dezzy.music.audio.DezzyEqManager.setVocalIsolation(-0.55f, vocalBassGuard) },
-                        label = { Text("Voz guía") },
+                        label = { Text(stringResource(R.string.audio_guide_voice)) },
                     )
                     FilterChip(
                         selected = vocalMix >= 0.80f,
                         onClick = { com.dezzy.music.audio.DezzyEqManager.setVocalIsolation(1f, vocalBassGuard) },
-                        label = { Text("Solo voz") },
+                        label = { Text(stringResource(R.string.audio_voice_only)) },
                     )
                 }
 
@@ -1799,13 +1799,13 @@ fun VocalIsolationDialog(onDismiss: () -> Unit) {
                 TextButton(
                     onClick = { com.dezzy.music.audio.DezzyEqManager.setVocalIsolation(0f, vocalBassGuard) },
                 ) {
-                    Text("Restaurar")
+                    Text(stringResource(R.string.audio_restore))
                 }
             }
         },
         confirmButton = {
             Button(onClick = onDismiss) {
-                Text("Listo")
+                Text(stringResource(R.string.action_done))
             }
         },
     )
@@ -1849,39 +1849,39 @@ fun AtmosphereEffectsDialog(onDismiss: () -> Unit) {
                     FilterChip(
                         selected = isOriginal,
                         onClick = { com.dezzy.music.audio.DezzyEqManager.setAtmosphere(0f, 0f) },
-                        label = { Text("Original") },
+                        label = { Text(stringResource(R.string.audio_original)) },
                     )
                     FilterChip(
                         selected = isUnderwater,
                         onClick = { com.dezzy.music.audio.DezzyEqManager.setAtmosphere(0.78f, 0.42f, 0.72f, 0.58f) },
-                        label = { Text("Bajo el agua") },
+                        label = { Text(stringResource(R.string.audio_underwater)) },
                     )
                     FilterChip(
                         selected = isNextRoom,
                         onClick = { com.dezzy.music.audio.DezzyEqManager.setAtmosphere(0.56f, 0.28f, 0.52f, 0.65f) },
-                        label = { Text("Cuarto contiguo") },
+                        label = { Text(stringResource(R.string.audio_next_room)) },
                     )
                     FilterChip(
                         selected = isEtherealDrop,
                         onClick = { com.dezzy.music.audio.DezzyEqManager.setAtmosphere(0f, 0.48f, 0.85f, 0.35f) },
-                        label = { Text("Drop Etéreo") },
+                        label = { Text(stringResource(R.string.audio_drop_ethereal)) },
                     )
                     FilterChip(
                         selected = isCathedral,
                         onClick = { com.dezzy.music.audio.DezzyEqManager.setAtmosphere(0.12f, 0.58f, 0.94f, 0.42f) },
-                        label = { Text("Catedral") },
+                        label = { Text(stringResource(R.string.audio_cathedral)) },
                     )
                 }
 
                 AtmosphereSlider(
-                    title = "Muffled (Ahogado · Paso bajo)",
-                    valueLabel = if (atm.muffledAmount < 0.01f) "Apagado" else "${atm.muffledCutoffHz} Hz",
+                    title = stringResource(R.string.audio_muffled_title),
+                    valueLabel = if (atm.muffledAmount < 0.01f) stringResource(R.string.audio_off) else "${atm.muffledCutoffHz} Hz",
                     value = atm.muffledAmount,
                     onValueChange = { v -> com.dezzy.music.audio.DezzyEqManager.setAtmosphere(muffledAmount = v) },
                 )
 
                 AtmosphereSlider(
-                    title = "Cantidad de Reverb",
+                    title = stringResource(R.string.audio_reverb_amount),
                     valueLabel = "${(atm.reverbMix * 100).roundToInt()}%",
                     value = atm.reverbMix,
                     onValueChange = { v -> com.dezzy.music.audio.DezzyEqManager.setAtmosphere(reverbMix = v) },
@@ -1889,14 +1889,14 @@ fun AtmosphereEffectsDialog(onDismiss: () -> Unit) {
 
                 if (atm.reverbMix >= 0.01f) {
                     AtmosphereSlider(
-                        title = "Tamaño de sala",
+                        title = stringResource(R.string.audio_room_size),
                         valueLabel = "${(atm.reverbRoomSize * 100).roundToInt()}%",
                         value = atm.reverbRoomSize,
                         onValueChange = { v -> com.dezzy.music.audio.DezzyEqManager.setAtmosphere(reverbRoomSize = v) },
                     )
 
                     AtmosphereSlider(
-                        title = "Absorción cálida (Damping)",
+                        title = stringResource(R.string.audio_damping),
                         valueLabel = "${(atm.reverbDamping * 100).roundToInt()}%",
                         value = atm.reverbDamping,
                         onValueChange = { v -> com.dezzy.music.audio.DezzyEqManager.setAtmosphere(reverbDamping = v) },
@@ -1909,13 +1909,13 @@ fun AtmosphereEffectsDialog(onDismiss: () -> Unit) {
                 TextButton(
                     onClick = { com.dezzy.music.audio.DezzyEqManager.setAtmosphere(0f, 0f) },
                 ) {
-                    Text("Restaurar")
+                    Text(stringResource(R.string.audio_restore))
                 }
             }
         },
         confirmButton = {
             Button(onClick = onDismiss) {
-                Text("Listo")
+                Text(stringResource(R.string.action_done))
             }
         },
     )

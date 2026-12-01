@@ -6,6 +6,8 @@
 
 package com.dezzy.music.ui.component
 
+import androidx.compose.ui.res.stringResource
+import com.dezzy.music.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -84,7 +86,7 @@ fun WelcomeGuideCard(modifier: Modifier = Modifier) {
                             "límite se queda corto, las canciones pueden cortarse a media descarga.",
                     )
                     GuideSection(
-                        title = "Comentarios",
+                        title = stringResource(R.string.comments),
                         body = "En el reproductor hay un botón de comentarios: tócalo para leer lo que dice la " +
                             "gente sobre la canción que está sonando.",
                     )
@@ -113,11 +115,11 @@ fun WelcomeGuideCard(modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TextButton(onClick = { expanded = !expanded }) {
-                    Text(if (expanded) "Ocultar guía" else "Ver guía")
+                    Text(stringResource(if (expanded) R.string.guide_hide else R.string.guide_show))
                 }
                 Spacer(Modifier.width(8.dp))
                 TextButton(onClick = { onDismissedChange(true) }) {
-                    Text("Entendido, no volver a mostrar")
+                    Text(stringResource(R.string.welcome_got_it))
                 }
             }
         }

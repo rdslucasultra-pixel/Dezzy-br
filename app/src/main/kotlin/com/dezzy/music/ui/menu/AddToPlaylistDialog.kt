@@ -65,6 +65,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -289,7 +290,7 @@ fun AddToPlaylistDialog(
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(
-                            text = "Guardar en…",
+                            text = stringResource(R.string.playlist_save_to),
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -314,7 +315,7 @@ fun AddToPlaylistDialog(
                     }) {
                         Icon(
                             painter = painterResource(if (searching) R.drawable.close else R.drawable.search),
-                            contentDescription = if (searching) "Cerrar búsqueda" else "Buscar playlist",
+                            contentDescription = stringResource(if (searching) R.string.playlist_close_search else R.string.playlist_search_desc),
                         )
                     }
                 }
@@ -324,7 +325,7 @@ fun AddToPlaylistDialog(
                         value = query,
                         onValueChange = { query = it },
                         singleLine = true,
-                        placeholder = { Text("Buscar en tus playlists") },
+                        placeholder = { Text(stringResource(R.string.playlist_search_hint)) },
                         leadingIcon = { Icon(painterResource(R.drawable.search), null) },
                         shape = CircleShape,
                         modifier = Modifier
@@ -408,7 +409,7 @@ fun AddToPlaylistDialog(
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(onClick = onDismiss, enabled = !saving) {
-                        Text("Cancelar")
+                        Text(stringResource(R.string.cancel))
                     }
                     Spacer(Modifier.width(8.dp))
                     Button(
@@ -422,7 +423,7 @@ fun AddToPlaylistDialog(
                                 color = MaterialTheme.colorScheme.onPrimary,
                             )
                         } else {
-                            Text("Guardar")
+                            Text(stringResource(R.string.save))
                         }
                     }
                 }
@@ -434,7 +435,7 @@ fun AddToPlaylistDialog(
         val total = songIds?.size ?: 0
         AlertDialog(
             onDismissRequest = { confirmAgain = null },
-            title = { Text("¿Añadirla otra vez?") },
+            title = { Text(stringResource(R.string.playlist_add_again_title)) },
             text = {
                 Text(
                     if (total == 1) {
@@ -449,10 +450,10 @@ fun AddToPlaylistDialog(
                     selectedIds = selectedIds + playlist.id
                     addAgainIds = addAgainIds + playlist.id
                     confirmAgain = null
-                }) { Text("Añadir otra vez") }
+                }) { Text(stringResource(R.string.playlist_add_again_action)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmAgain = null }) { Text("Cancelar") }
+                TextButton(onClick = { confirmAgain = null }) { Text(stringResource(R.string.cancel)) }
             },
         )
     }

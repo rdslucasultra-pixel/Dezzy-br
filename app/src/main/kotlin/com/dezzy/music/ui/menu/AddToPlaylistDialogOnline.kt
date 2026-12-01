@@ -34,6 +34,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
@@ -76,6 +77,7 @@ fun AddToPlaylistDialogOnline(
     onStatusChange: (String) -> Unit = {}
 ) {
     val database = LocalDatabase.current
+    val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     var allPlaylists by remember { mutableStateOf(emptyList<Playlist>()) }
     val playlists = remember(allPlaylists) { playlistsForAddToPlaylist(allPlaylists).asReversed() }
@@ -121,7 +123,7 @@ fun AddToPlaylistDialogOnline(
                 withContext(Dispatchers.Main) {
                     onProgressStart(true)
                     onPercentageChange(0)
-                    onStatusChange("Preparing import...")
+                    onStatusChange(context.getString(R.string.import_preparing))
                     onDismiss()
                 }
 
@@ -201,7 +203,7 @@ fun AddToPlaylistDialogOnline(
 
                                 withContext(Dispatchers.Main) {
                                     onPercentageChange(percent)
-                                    onStatusChange("Importing: $currentProcessed/$total\nFailed: ${failCount.get()}")
+                                    onStatusChange(context.getString(R.string.import_progress, currentProcessed, total, failCount.get()))
                                 }
                             }
                         }
@@ -301,21 +303,21 @@ fun AddToPlaylistDialogOnline(
     if (showResultDialog && processingSummary != null) {
         val summary = processingSummary!!
         DefaultDialog(
-            title = { Text("Import Complete") },
+            title = { Text(stringResource(R.string.import_complete)) },
             onDismiss = { showResultDialog = false },
             buttons = {
                 TextButton(onClick = { showResultDialog = false }) {
-                    Text("OK")
+                    Text(stringResource(R.string.ok_button))
                 }
             }
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Total Processed: ${summary.total}")
-                Text("Successfully Imported: ${summary.success}", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.import_total, summary.total))
+                Text(stringResource(R.string.import_success, summary.success), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                 if (summary.failed > 0) {
-                    Text("Failed: ${summary.failed}", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.import_failed, summary.failed), color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                     HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-                    Text("Failed Items:", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.import_failed_items), style = MaterialTheme.typography.labelLarge)
                     LazyColumn(
                         modifier = Modifier
                             .fillMaxWidth()
