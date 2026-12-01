@@ -7,6 +7,7 @@
 package com.dezzy.music.ui.component
 
 import androidx.compose.ui.res.stringResource
+import com.dezzy.music.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
