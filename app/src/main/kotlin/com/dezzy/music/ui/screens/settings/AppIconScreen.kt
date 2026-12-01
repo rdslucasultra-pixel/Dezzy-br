@@ -132,11 +132,12 @@ fun AppIconScreen(
         Spacer(Modifier.windowInsetsPadding(LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Top)))
 
         // ── Vista previa ──
+        val currentIconDescription = stringResource(R.string.appicon_current)
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(vertical = 12.dp),
         ) {
-            DezzyAppIcon(Modifier.size(84.dp).semantics { contentDescription = stringResource(R.string.appicon_current) }, style, corner = 0.5f)
+            DezzyAppIcon(Modifier.size(84.dp).semantics { contentDescription = currentIconDescription }, style, corner = 0.5f)
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 val pal = style.paletteIndex
