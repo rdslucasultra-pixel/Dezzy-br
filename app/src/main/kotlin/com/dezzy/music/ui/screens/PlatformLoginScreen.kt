@@ -304,7 +304,7 @@ fun PlatformLoginScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text("Iniciar sesión en ${platform.displayName}") },
+            title = { Text(stringResource(R.string.hc_login_platform, platform.displayName)) },
             navigationIcon = {
                 IconButton(
                     onClick = navController::navigateUp,
@@ -487,7 +487,7 @@ fun PlatformLoginScreen(
                                     loadAttempt++
                                     webViewRef?.loadUrl(platform.loginUrl)
                                 },
-                            ) { Text("Volver a intentar") }
+                            ) { Text(stringResource(R.string.hc_try_again)) }
                         }
                     }
                 }

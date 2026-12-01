@@ -625,7 +625,7 @@ fun HomeScreen(
                         if (spotifyTopTracks.isNotEmpty()) {
                             item(key = "spotify_top_tracks") {
                                 SpotifyTrackShelf(
-                                    title = "Tus favoritas en Spotify",
+                                    title = stringResource(R.string.hc_tus_favoritas_spotify),
                                     tracks = spotifyTopTracks,
                                     player = spotifyPlayer,
                                     modifier = Modifier.animateItem(),
@@ -635,7 +635,7 @@ fun HomeScreen(
                         if (spotifyRecentLikes.isNotEmpty()) {
                             item(key = "spotify_recent_likes") {
                                 SpotifyTrackShelf(
-                                    title = "Tus Me gusta recientes",
+                                    title = stringResource(R.string.hc_tus_likes_recientes),
                                     tracks = spotifyRecentLikes,
                                     player = spotifyPlayer,
                                     modifier = Modifier.animateItem(),

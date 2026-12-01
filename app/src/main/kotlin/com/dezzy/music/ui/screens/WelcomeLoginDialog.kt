@@ -1,5 +1,6 @@
 package com.dezzy.music.ui.screens
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -61,7 +62,7 @@ fun WelcomeLoginDialog(
                     onClick = onDismiss,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Omitir todo")
+                    Text(stringResource(R.string.hc_skip_all))
                 }
                 
                 Row(

@@ -356,7 +356,7 @@ internal fun TogetherRoomCodeCard(
                     ) {
                         Icon(painterResource(R.drawable.content_copy), null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("Código", fontWeight = FontWeight.SemiBold, maxLines = 1)
+                        Text(stringResource(R.string.hc_code_label), fontWeight = FontWeight.SemiBold, maxLines = 1)
                     }
                 }
                 OutlinedButton(
@@ -366,7 +366,7 @@ internal fun TogetherRoomCodeCard(
                 ) {
                     Icon(painterResource(R.drawable.link), null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Enlace", fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text(stringResource(R.string.hc_link_label), fontWeight = FontWeight.SemiBold, maxLines = 1)
                 }
                 OutlinedButton(
                     onClick = onShare,

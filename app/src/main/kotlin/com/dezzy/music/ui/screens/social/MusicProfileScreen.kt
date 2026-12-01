@@ -5,6 +5,7 @@
 
 package com.dezzy.music.ui.screens.social
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -88,7 +89,7 @@ fun MusicProfileScreen(navController: NavController, userId: String) {
 
             profile == null -> SocialEmptyState(
                 iconRes = R.drawable.social_profile,
-                title = "Perfil no disponible",
+                title = stringResource(R.string.hc_perfil_no_disponible),
                 description = "No se pudo cargar este perfil. Comprueba tu conexión.",
                 modifier = Modifier.padding(padding),
             )
@@ -180,7 +181,7 @@ fun MusicProfileScreen(navController: NavController, userId: String) {
                         item {
                             SocialEmptyState(
                                 iconRes = R.drawable.music_note,
-                                title = "Sin historial todavía",
+                                title = stringResource(R.string.hc_sin_historial),
                                 description = "Cuando escuche música, su top aparecerá aquí.",
                             )
                         }
@@ -233,9 +234,9 @@ private fun ProfileHeader(profile: MusicProfile, onFollowChange: (Boolean) -> Un
 
         Spacer(Modifier.height(16.dp))
         if (profile.iFollow) {
-            OutlinedButton(onClick = { onFollowChange(false) }) { Text("Siguiendo") }
+            OutlinedButton(onClick = { onFollowChange(false) }) { Text(stringResource(R.string.following)) }
         } else {
-            Button(onClick = { onFollowChange(true) }) { Text("Seguir") }
+            Button(onClick = { onFollowChange(true) }) { Text(stringResource(R.string.hc_follow)) }
         }
     }
 }

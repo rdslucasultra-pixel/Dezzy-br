@@ -663,7 +663,7 @@ fun NcsVisualizerScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Text("Sensibilidad", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.hc_sensitivity), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         Text(String.format("%.1fx", sensitivity), color = activeColor, fontSize = 13.sp)
                     }
                     Slider(
@@ -681,7 +681,7 @@ fun NcsVisualizerScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Text("Suavizado", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.hc_smoothing), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         Text("${(smoothing * 100).toInt()}%", color = activeColor, fontSize = 13.sp)
                     }
                     Slider(

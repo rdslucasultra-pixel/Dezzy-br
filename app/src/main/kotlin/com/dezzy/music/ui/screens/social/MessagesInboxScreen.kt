@@ -103,7 +103,7 @@ fun MessagesInboxScreen(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Mensajes", fontWeight = FontWeight.Bold, fontSize = 26.sp) },
+                title = { Text(stringResource(R.string.messages), fontWeight = FontWeight.Bold, fontSize = 26.sp) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
                         Icon(painterResource(R.drawable.arrow_back), contentDescription = null)

@@ -501,7 +501,7 @@ private fun PlatformImportPickerDialog(
                                 FilterChip(
                                     selected = !likedAsPlaylistOnly,
                                     onClick = { onToggleLikedAsPlaylistOnly(false) },
-                                    label = { Text("También Me gusta", maxLines = 1) },
+                                    label = { Text(stringResource(R.string.hc_also_like), maxLines = 1) },
                                     modifier = Modifier.weight(1f),
                                 )
                             }

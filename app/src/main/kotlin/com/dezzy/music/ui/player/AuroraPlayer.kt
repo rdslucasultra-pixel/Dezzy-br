@@ -6,6 +6,7 @@
 
 package com.dezzy.music.ui.player
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.LinearEasing
@@ -655,8 +656,8 @@ private fun AuroraSettingsSheet(
 
             // Modo dinámico.
             AuroraModeRow(
-                title = "Dinámica",
-                subtitle = "Los colores salen de la carátula de cada canción",
+                title = stringResource(R.string.hc_dinamica),
+                subtitle = stringResource(R.string.hc_colores_caratula),
                 isSelected = auroraMode == AuroraMode.DYNAMIC,
                 onClick = { onAuroraModeChange(AuroraMode.DYNAMIC) },
             )
@@ -664,7 +665,7 @@ private fun AuroraSettingsSheet(
             // Modo personalizado.
             AuroraModeRow(
                 title = "Personalizada",
-                subtitle = "Tú eliges los 3 colores de la aurora",
+                subtitle = stringResource(R.string.hc_tu_elige_colores),
                 isSelected = auroraMode == AuroraMode.CUSTOM,
                 onClick = { onAuroraModeChange(AuroraMode.CUSTOM) },
             )

@@ -498,7 +498,7 @@ if (intervalSelection == "Custom") {
                     }
                 }
             },
-            label = { Text("Value") },
+            label = { Text(stringResource(R.string.hc_value)) },
             modifier = Modifier.weight(1f).padding(end = 8.dp),
             singleLine = true
         )
@@ -514,7 +514,7 @@ if (intervalSelection == "Custom") {
                 },
                 onValueChange = {},
                 readOnly = true,
-                label = { Text("Unit") },
+                label = { Text(stringResource(R.string.hc_unit)) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = unitExpanded) },
                 modifier = Modifier
                     .menuAnchor()

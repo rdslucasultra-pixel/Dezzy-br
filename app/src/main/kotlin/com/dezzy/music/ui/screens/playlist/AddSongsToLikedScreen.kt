@@ -308,7 +308,7 @@ fun AddSongsToLikedScreen(
             if (!ok) {
                 pendingRemove = pendingRemove - songId
                 snackbarHostState.currentSnackbarData?.dismiss()
-                snackbarHostState.showSnackbar("No se pudo quitar la canción")
+                snackbarHostState.showSnackbar(context.getString(R.string.hc_no_quitar_cancion))
             }
         }
     }

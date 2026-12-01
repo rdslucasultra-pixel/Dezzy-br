@@ -331,7 +331,7 @@ fun StatsScreen(
 
             item(key = "mostPlayedSongsHeader") {
                 NavigationTitle(
-                    title = "Canciones más escuchadas",
+                    title = stringResource(R.string.hc_canciones_mas),
                     modifier = Modifier.animateItem(),
                 )
             }
@@ -401,7 +401,7 @@ fun StatsScreen(
 
             item(key = "mostPlayedArtists") {
                 NavigationTitle(
-                    title = "Artistas más escuchados",
+                    title = stringResource(R.string.hc_artistas_mas),
                     modifier = Modifier.animateItem(),
                 )
             }
@@ -455,7 +455,7 @@ fun StatsScreen(
 
             item(key = "mostPlayedAlbums") {
                 NavigationTitle(
-                    title = "Álbumes más escuchados",
+                    title = stringResource(R.string.hc_albumes_mas),
                     modifier = Modifier.animateItem(),
                 )
 

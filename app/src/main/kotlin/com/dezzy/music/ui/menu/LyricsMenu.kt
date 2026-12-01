@@ -632,7 +632,7 @@ fun LyricsMenu(
                         LyricsSelectionState.isSelectingForShare = true
                         onDismiss()
                     } else {
-                        Toast.makeText(context, "No hay letra disponible para compartir", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.hc_no_letra_compartir), Toast.LENGTH_SHORT).show()
                     }
                 },
             )
@@ -698,13 +698,13 @@ fun LyricsMenu(
                     if (clean.isNotBlank()) {
                         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                         cm.setPrimaryClip(ClipData.newPlainText(mediaMetadataProvider().title, clean))
-                        Toast.makeText(context, "Letra copiada", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.hc_letra_copiada), Toast.LENGTH_SHORT).show()
                         onDismiss()
                     }
                 },
                 onClearCache = {
                     viewModel.clearAndRefetchLyrics(mediaMetadataProvider(), currentLyrics)
-                    Toast.makeText(context, "Caché de letra limpiado", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.hc_cache_letra_limpo), Toast.LENGTH_SHORT).show()
                     onDismiss()
                 },
             )
@@ -939,15 +939,15 @@ private fun LyricsStudioPrimaryGrid(
         ) {
             LyricsStudioActionTile(
                 iconRes = R.drawable.edit,
-                title = "Editar letra",
-                subtitle = "Texto y tiempos",
+                title = stringResource(R.string.hc_editar_letra),
+                subtitle = stringResource(R.string.hc_texto_tiempos),
                 modifier = Modifier.weight(1f),
                 onClick = onEdit,
             )
             LyricsStudioActionTile(
                 iconRes = R.drawable.cached,
-                title = "Rebuscar letra",
-                subtitle = "Nueva descarga",
+                title = stringResource(R.string.hc_rebuscar_letra),
+                subtitle = stringResource(R.string.hc_nueva_descarga),
                 modifier = Modifier.weight(1f),
                 onClick = onRefetch,
             )
@@ -958,15 +958,15 @@ private fun LyricsStudioPrimaryGrid(
         ) {
             LyricsStudioActionTile(
                 iconRes = R.drawable.search,
-                title = "Buscar manual",
-                subtitle = "Título o artista",
+                title = stringResource(R.string.hc_buscar_manual),
+                subtitle = stringResource(R.string.hc_titulo_o_artista),
                 modifier = Modifier.weight(1f),
                 onClick = onSearchManual,
             )
             LyricsStudioActionTile(
                 iconRes = R.drawable.auto_awesome,
-                title = "Traducir con IA",
-                subtitle = "Automática · ${translateLang.uppercase(Locale.US)}",
+                title = stringResource(R.string.hc_traducir_ia),
+                subtitle = stringResource(R.string.hc_automatica_lang, translateLang.uppercase(Locale.US)),
                 accented = true,
                 modifier = Modifier.weight(1f),
                 onClick = onAiTranslate,

@@ -1662,7 +1662,7 @@ fun SpotifyMenuDrawerSheet(
 
             SpotifyMenuItemRow(
                 title = "Novedades y Lanzamientos",
-                subtitle = "Lo más nuevo de los artistas que sigues",
+                subtitle = stringResource(R.string.hc_lo_mas_nuevo),
                 iconRes = R.drawable.notifications,
                 onClick = {
                     hideThen { navController.navigate("new_release") }
@@ -1670,8 +1670,8 @@ fun SpotifyMenuDrawerSheet(
             )
 
             SpotifyMenuItemRow(
-                title = "Historial de Reproducción",
-                subtitle = "Revisa las pistas que has escuchado recientemente",
+                title = stringResource(R.string.hc_historial),
+                subtitle = stringResource(R.string.hc_revisa_pistas),
                 iconRes = R.drawable.history,
                 onClick = {
                     hideThen { navController.navigate("history") }
@@ -1679,8 +1679,8 @@ fun SpotifyMenuDrawerSheet(
             )
 
             SpotifyMenuItemRow(
-                title = "Estadísticas de Escucha",
-                subtitle = "Tus artistas top, canciones más repetidas y minutos",
+                title = stringResource(R.string.hc_estadisticas_escucha),
+                subtitle = stringResource(R.string.hc_tus_top),
                 iconRes = R.drawable.stats,
                 onClick = {
                     hideThen { navController.navigate("stats") }
@@ -1688,8 +1688,8 @@ fun SpotifyMenuDrawerSheet(
             )
 
             SpotifyMenuItemRow(
-                title = "Mis Descargas",
-                subtitle = "Canciones descargadas y cola de descargas",
+                title = stringResource(R.string.hc_mis_descargas),
+                subtitle = stringResource(R.string.hc_canciones_descargadas),
                 iconRes = R.drawable.download,
                 onClick = {
                     hideThen { navController.navigate(Screens.DownloadQueue.route) }
@@ -1717,7 +1717,7 @@ fun SpotifyMenuDrawerSheet(
 
             SpotifyMenuItemRow(
                 title = "Escuchar Juntos",
-                subtitle = "Salas públicas y privadas en tiempo real",
+                subtitle = stringResource(R.string.hc_salas_tiempo_real),
                 iconRes = R.drawable.group,
                 onClick = {
                     hideThen { navController.navigate("public_rooms") }
@@ -1725,8 +1725,8 @@ fun SpotifyMenuDrawerSheet(
             )
 
             SpotifyMenuItemRow(
-                title = "Listas de Éxitos",
-                subtitle = "Lo más viral y charts mundiales",
+                title = stringResource(R.string.hc_listas_exitos),
+                subtitle = stringResource(R.string.hc_lo_mas_viral),
                 iconRes = R.drawable.star,
                 onClick = {
                     hideThen { navController.navigate("charts_screen") }
@@ -1735,7 +1735,7 @@ fun SpotifyMenuDrawerSheet(
 
             SpotifyMenuItemRow(
                 title = "Mapa Musical",
-                subtitle = "Explora sonidos y tendencias por país",
+                subtitle = stringResource(R.string.hc_explora_sonidos),
                 iconRes = R.drawable.language,
                 onClick = {
                     hideThen { navController.navigate("music_map") }
@@ -1743,8 +1743,8 @@ fun SpotifyMenuDrawerSheet(
             )
 
             SpotifyMenuItemRow(
-                title = "Resumen del Año",
-                subtitle = "Revive tu Year in Music personalizado",
+                title = stringResource(R.string.hc_resumen_anio),
+                subtitle = stringResource(R.string.hc_revive_yim),
                 iconRes = R.drawable.star,
                 onClick = {
                     hideThen { navController.navigate("year_in_music") }
@@ -1752,8 +1752,8 @@ fun SpotifyMenuDrawerSheet(
             )
 
             SpotifyMenuItemRow(
-                title = "Reconocer Música",
-                subtitle = "Descubre qué canción está sonando",
+                title = stringResource(R.string.hc_reconocer_musica),
+                subtitle = stringResource(R.string.hc_descubre_cancion),
                 iconRes = R.drawable.mic,
                 onClick = {
                     hideThen { navController.navigate(MusicRecognitionRoute) }
@@ -1764,7 +1764,7 @@ fun SpotifyMenuDrawerSheet(
 
             SpotifyMenuItemRow(
                 title = "Ajustes",
-                subtitle = "Apariencia, reproducción, cuentas y más",
+                subtitle = stringResource(R.string.hc_apariencia_mas),
                 iconRes = R.drawable.settings,
                 onClick = {
                     hideThen { navController.navigate("settings") }

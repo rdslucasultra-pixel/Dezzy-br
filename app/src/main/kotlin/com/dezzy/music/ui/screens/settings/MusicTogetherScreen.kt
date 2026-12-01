@@ -263,7 +263,7 @@ fun MusicTogetherScreen(
 
     if (showServerUrlDialog) {
         TextFieldDialog(
-            title = { Text("Server URL") },
+            title = { Text(stringResource(R.string.hc_server_url)) },
             placeholder = { Text("https://huggingface.co/spaces/Dezzyyyy/listen-together") },
             isInputValid = { it.trim().isNotBlank() },
             initialTextFieldValue = androidx.compose.ui.text.input.TextFieldValue(serverUrl),
@@ -495,7 +495,7 @@ fun MusicTogetherScreen(
         ) {
             Icon(painterResource(R.drawable.language), null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Explorar salas públicas", fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.hc_explore_public_rooms), fontWeight = FontWeight.SemiBold)
         }
     }
 
@@ -1263,7 +1263,7 @@ private fun StatusCard(
                         ) {
                             Icon(painterResource(R.drawable.lyrics), null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Chat", fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.chat), fontWeight = FontWeight.SemiBold)
                         }
                         OutlinedButton(
                             onClick = onLeave,

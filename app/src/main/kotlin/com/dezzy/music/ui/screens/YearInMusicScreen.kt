@@ -174,7 +174,7 @@ private val PersonalityExplorer = InsightPersonality(
 )
 private val PersonalityAudiophile = InsightPersonality(
     icon = R.drawable.headphones,
-    title = "Audiófilo",
+    title = stringResource(R.string.hc_audiofilo),
     description = "Las horas se te pasan volando cuando estás en tu zona. La música no es ruido de fondo para ti: lo es todo.",
 )
 private val PersonalityCasual = InsightPersonality(
@@ -385,7 +385,7 @@ fun YearInMusicScreen(
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
                 isShareCaptureMode = false
-                snackbarHostState.showSnackbar("No se pudo crear la imagen")
+                snackbarHostState.showSnackbar(context.getString(R.string.hc_no_crear_imagen))
             } finally {
                 isShareCaptureMode = false
                 isGeneratingImage  = false
@@ -641,7 +641,7 @@ private fun InsightPageContent(
         InsightPage.Minutes -> MinutesPage(listeningTime, totalSongsPlayed, monthly, animateNumbers)
         InsightPage.TopSongsList -> RankingPage(
             overline = "Tus canciones más escuchadas",
-            title = "Top canciones",
+            title = stringResource(R.string.hc_top_canciones),
             rows = topSongsStats.take(5).map { RankRow(it.thumbnailUrl, it.title, timesLabel(it.songCountListened)) },
             tone = tone,
         )
@@ -653,7 +653,7 @@ private fun InsightPageContent(
         InsightPage.ArtistSpotlight -> ArtistSpotlightPage(topArtists.firstOrNull(), onArtistOptions)
         InsightPage.TopAlbumsList -> RankingPage(
             overline = "Los discos que no soltaste",
-            title = "Top álbumes",
+            title = stringResource(R.string.hc_top_albumes),
             rows = topAlbums.take(5).map { album ->
                 RankRow(album.thumbnailUrl, album.album.title, album.artists.take(2).joinToString { it.name })
             },

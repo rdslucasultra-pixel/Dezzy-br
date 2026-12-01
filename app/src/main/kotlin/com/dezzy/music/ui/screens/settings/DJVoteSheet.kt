@@ -6,6 +6,7 @@
 
 package com.dezzy.music.ui.screens.settings
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -215,7 +216,7 @@ fun DJVoteSheet(
                     ) {
                         androidx.compose.material3.Icon(painter = androidx.compose.ui.res.painterResource(com.dezzy.music.R.drawable.thumbup), contentDescription = null, tint = androidx.compose.material3.LocalContentColor.current, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Sí ($upvotes)", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.hc_yes_votes, upvotes), fontWeight = FontWeight.Bold)
                     }
                     OutlinedButton(
                         onClick = {
@@ -227,7 +228,7 @@ fun DJVoteSheet(
                     ) {
                         androidx.compose.material3.Icon(painter = androidx.compose.ui.res.painterResource(com.dezzy.music.R.drawable.thumbdown), contentDescription = null, tint = androidx.compose.material3.LocalContentColor.current, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("No ($downvotes)")
+                        Text(stringResource(R.string.hc_no_votes, downvotes))
                     }
                 }
             } else {
@@ -250,10 +251,10 @@ fun DJVoteSheet(
                 ) {
                     Text(
                         text = when {
-                            vote.resolved && vote.accepted -> "Canción aceptada: se añade a la cola"
-                            vote.resolved && !vote.accepted -> "La sala rechazó esta canción"
-                            selfVote == true -> "Votaste a favor ($upvotes vs $downvotes)"
-                            else -> "Votaste en contra ($downvotes vs $upvotes)"
+                            vote.resolved && vote.accepted -> stringResource(R.string.hc_cancion_aceptada)
+                            vote.resolved && !vote.accepted -> stringResource(R.string.hc_sala_rechazo)
+                            selfVote == true -> stringResource(R.string.hc_votaste_favor, upvotes, downvotes)
+                            else -> stringResource(R.string.hc_votaste_contra, downvotes, upvotes)
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,

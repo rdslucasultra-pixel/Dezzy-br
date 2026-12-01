@@ -1,5 +1,6 @@
 package com.dezzy.music.ui.screens
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -89,7 +90,7 @@ private fun handleAction(
             if (picks.isNotEmpty()) {
                 playerConnection.playQueue(
                     ListQueue(
-                        title = "Sorpréndeme",
+                        title = stringResource(R.string.hc_sorprendeme),
                         items = picks.map { it.toMediaItem() },
                         startIndex = 0
                     )

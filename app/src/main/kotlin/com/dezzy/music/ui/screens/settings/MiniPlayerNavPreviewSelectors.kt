@@ -187,7 +187,7 @@ fun MiniPlayerStylePreviewSelector(
             .padding(vertical = 14.dp),
     ) {
         SelectorHeaderRow(
-            title = "Estilo del mini reproductor",
+            title = stringResource(R.string.hc_estilo_mini_reproductor),
             subtitle = "${track.title} · ${track.artist}",
             counterText = "${pagerState.currentPage + 1}/${presets.size}",
             isNothing = isNothing,

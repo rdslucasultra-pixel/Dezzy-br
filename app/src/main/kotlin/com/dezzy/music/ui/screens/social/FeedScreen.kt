@@ -137,7 +137,7 @@ fun FeedScreen(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Feed", fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(R.string.hc_feed), fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
                         Icon(painterResource(R.drawable.arrow_back), contentDescription = null)

@@ -121,7 +121,7 @@ fun P2PChatScreen(navController: NavController, peer: String) {
     fun send(text: String, song: P2PSong?, juntos: String?) {
         scope.launch {
             val ok = P2PMessaging.sendMessage(peer, text, song, juntos)
-            if (!ok) snackbar.showSnackbar("No se pudo entregar. Se reintentará al reconectar con los relés.")
+            if (!ok) snackbar.showSnackbar(context.getString(R.string.hc_no_entregar))
         }
     }
 
@@ -158,7 +158,7 @@ fun P2PChatScreen(navController: NavController, peer: String) {
                         if (code != null) {
                             send("", null, "dezzy://together?code=$code")
                         } else {
-                            scope.launch { snackbar.showSnackbar("Crea o entra en una sala y vuelve a tocar para invitar.") }
+                            scope.launch { snackbar.showSnackbar(context.getString(R.string.hc_crea_sala_invitar)) }
                             navController.navigate(Screens.Together.route)
                         }
                     }) {

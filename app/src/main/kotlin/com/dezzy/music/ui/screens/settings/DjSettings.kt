@@ -297,7 +297,7 @@ fun DjSettings(
     }
 
     TopAppBar(
-        title = { Text("DJ Dezzy") },
+        title = { Text(stringResource(R.string.dj_dezzy_title)) },
         navigationIcon = {
             IconButton(onClick = navController::navigateUp, onLongClick = navController::backToMain) {
                 Icon(painterResource(R.drawable.arrow_back), contentDescription = null)

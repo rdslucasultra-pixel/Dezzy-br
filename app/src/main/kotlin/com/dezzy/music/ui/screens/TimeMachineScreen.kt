@@ -250,7 +250,7 @@ fun TimeMachineScreen(
                     }
                 }
             }
-            snackbarHostState.showSnackbar("Guardada como «Sonaba en $year»")
+            snackbarHostState.showSnackbar(context.getString(R.string.hc_guardada_como, "Sonaba en $year"))
         }
     }
 
@@ -517,7 +517,7 @@ private fun DestinationPanel(
         ) {
             Icon(painterResource(R.drawable.rocket_launch), contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Viajar a $year", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.hc_travel_to_year, year), style = MaterialTheme.typography.titleMedium)
         }
         Text(
             text = "Buscaremos los éxitos de ese año y armaremos una cola a tu gusto.",

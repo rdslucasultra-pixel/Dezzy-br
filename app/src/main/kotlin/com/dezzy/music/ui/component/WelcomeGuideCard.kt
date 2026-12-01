@@ -69,7 +69,7 @@ fun WelcomeGuideCard(modifier: Modifier = Modifier) {
             AnimatedVisibility(visible = expanded) {
                 Column {
                     GuideSection(
-                        title = "Canvas vs. Video — no son lo mismo",
+                        title = stringResource(R.string.hc_canvas_vs_video),
                         body = "Al activar un Canvas, verás una miniatura animada en bucle sobre la carátula " +
                             "de la canción (como en Spotify). En cambio, el botón de \"Cambiar a video\" " +
                             "reproduce el video oficial de YouTube de la canción que estás escuchando. " +
@@ -78,7 +78,7 @@ fun WelcomeGuideCard(modifier: Modifier = Modifier) {
                             "la carátula para elegir la fuente del Canvas.",
                     )
                     GuideSection(
-                        title = "Descargas y almacenamiento",
+                        title = stringResource(R.string.hc_descargas_almacen),
                         body = "Puedes elegir dónde se guardan tus canciones descargadas: en el almacenamiento " +
                             "local del dispositivo (se exportan a tu carpeta de Música) o en la caché interna " +
                             "de la app. Lo configuras en Ajustes → Almacenamiento. Muy recomendado: aumenta " +
@@ -91,18 +91,18 @@ fun WelcomeGuideCard(modifier: Modifier = Modifier) {
                             "gente sobre la canción que está sonando.",
                     )
                     GuideSection(
-                        title = "Letras V2 (experimental)",
+                        title = stringResource(R.string.hc_letras_v2),
                         body = "El modo de letras V2 (estilos animados como Chromatic, Spotlight, etc.) todavía " +
                             "es experimental: puede tener fallos visuales en algunas canciones. Si algo se ve " +
                             "raro, vuelve a las letras clásicas en Ajustes → Apariencia.",
                     )
                     GuideSection(
-                        title = "Fondo de pantalla de inicio",
+                        title = stringResource(R.string.hc_fondo_pantalla),
                         body = "Puedes ponerle tu propio fondo (imagen o incluso video) a la pantalla de inicio " +
                             "desde Ajustes → Apariencia → Fondo de pantalla.",
                     )
                     GuideSection(
-                        title = "Traducción de letras por IA (recomendada)",
+                        title = stringResource(R.string.hc_traduccion_ia),
                         body = "Activa la traducción por IA para ver las letras en tu idioma en tiempo real. " +
                             "Funciona especialmente bien con canciones en inglés, coreano o japonés.",
                     )

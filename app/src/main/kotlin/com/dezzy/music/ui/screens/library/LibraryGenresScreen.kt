@@ -131,7 +131,7 @@ fun LibraryGenresScreen(
 
                     songs.isNotEmpty() -> {
                         TextButton(onClick = viewModel::reclassify) {
-                            Text("Reclasificar biblioteca")
+                            Text(stringResource(R.string.hc_reclassify_library))
                         }
                     }
 
@@ -208,7 +208,7 @@ fun LibraryGenresScreen(
                             modifier = Modifier.width(18.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Aleatorio")
+                        Text(stringResource(R.string.hc_shuffle))
                     }
                 }
             }

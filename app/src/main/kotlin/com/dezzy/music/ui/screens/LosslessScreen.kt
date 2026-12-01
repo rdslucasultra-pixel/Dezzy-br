@@ -270,12 +270,12 @@ fun LosslessScreen(
             FilterChip(
                 selected = mode == LosslessSearchMode.TRACKS,
                 onClick = { viewModel.onModeChange(LosslessSearchMode.TRACKS) },
-                label = { Text("Canciones") },
+                label = { Text(stringResource(R.string.hc_songs)) },
             )
             FilterChip(
                 selected = mode == LosslessSearchMode.ALBUMS,
                 onClick = { viewModel.onModeChange(LosslessSearchMode.ALBUMS) },
-                label = { Text("Álbumes") },
+                label = { Text(stringResource(R.string.hc_albums)) },
             )
         }
 
@@ -296,7 +296,7 @@ fun LosslessScreen(
         }
         val onCancel: (LosslessTrack, LosslessDownloadState) -> Unit = { track, state ->
             viewModel.cancel(track.copy(provider = state.provider))
-            Toast.makeText(context, "Descarga parada", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.hc_descarga_parada), Toast.LENGTH_SHORT).show()
         }
 
         LazyColumn(
@@ -565,7 +565,7 @@ private fun LazyListScope.losslessEmptyState(
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
                     Spacer(Modifier.height(10.dp))
-                    Button(onClick = onConfigure) { Text("Configurar") }
+                    Button(onClick = onConfigure) { Text(stringResource(R.string.hc_configure)) }
                 }
             }
         }
@@ -573,7 +573,7 @@ private fun LazyListScope.losslessEmptyState(
 
     if (recents.items.isNotEmpty()) {
         item(key = "recentsHeader") {
-            SectionHeader(title = "Búsquedas recientes", action = "Borrar", onAction = recents::clear)
+            SectionHeader(title = stringResource(R.string.hc_busquedas_recientes), action = stringResource(R.string.hc_borrar), onAction = recents::clear)
         }
         item(key = "recents") {
             FlowRow(
@@ -595,7 +595,7 @@ private fun LazyListScope.losslessEmptyState(
     val latest = downloads.values.toList().asReversed().take(5)
     if (latest.isNotEmpty()) {
         item(key = "latestHeader") {
-            SectionHeader(title = "Últimas descargas", action = "Ver todas", onAction = onSeeDownloads)
+            SectionHeader(title = stringResource(R.string.hc_ultimas_descargas), action = stringResource(R.string.hc_ver_todas), onAction = onSeeDownloads)
         }
         items(latest, key = { "latest:" + it.trackKey }) { state ->
             LatestDownloadRow(state)
@@ -776,12 +776,12 @@ private fun playLosslessStream(
     track: LosslessTrack,
 ) {
     scope.launch {
-        Toast.makeText(context, "Reproduciendo en FLAC…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.hc_reproduciendo_flac), Toast.LENGTH_SHORT).show()
         val dzr = track.copy(provider = LosslessProvider.DEEZER)
         val quality = LosslessProvider.DEEZER.qualities.first() // FLAC
         val url = downloadManager.resolveStreamUrl(dzr, quality)
         if (url.isNullOrBlank()) {
-            Toast.makeText(context, "No se pudo reproducir esta canción", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.hc_no_reproducir), Toast.LENGTH_SHORT).show()
             return@launch
         }
         val metadata = MediaMetadata(
@@ -1158,7 +1158,7 @@ private fun LosslessDownloadSheet(
                     .padding(horizontal = 12.dp),
             ) {
                 Checkbox(checked = rememberChoice, onCheckedChange = null, modifier = Modifier.padding(horizontal = 12.dp))
-                Text("Recordar como predeterminada", style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.hc_remember_default), style = MaterialTheme.typography.bodyLarge)
             }
 
             HorizontalDivider(
@@ -1172,7 +1172,7 @@ private fun LosslessDownloadSheet(
                     .fillMaxWidth()
                     .padding(start = 24.dp, end = 16.dp, top = 10.dp),
             ) {
-                TextButton(onClick = onDismiss) { Text("Cancelar") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
                 Spacer(Modifier.width(8.dp))
                 Button(onClick = { onConfirm(provider, quality, rememberChoice) }) {
                     Icon(painterResource(R.drawable.download), null, Modifier.size(18.dp))
@@ -1261,7 +1261,7 @@ fun LosslessSearchScreen(
                             },
                             onCancel = { state ->
                                 viewModel.cancel(track.copy(provider = state.provider))
-                                Toast.makeText(context, "Descarga parada", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(R.string.hc_descarga_parada), Toast.LENGTH_SHORT).show()
                             },
                         )
                     }

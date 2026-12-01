@@ -312,7 +312,7 @@ private fun ProfileContent(navController: NavController, target: String, isMe: B
                             scope.launch {
                                 val follow = followState == FollowState.NONE
                                 val ok = runCatching { P2PSocial.setFollowing(target, follow) }.getOrDefault(false)
-                                if (!ok) snackbar.showSnackbar("No hay conexión con los relés. Inténtalo de nuevo.")
+                                if (!ok) snackbar.showSnackbar(context.getString(R.string.hc_no_conexion_reles))
                                 followState = P2PSocial.followState(target)
                                 busyFollow = false
                                 version++
@@ -777,7 +777,7 @@ private fun EditProfileSheet(user: P2PUser, onDismiss: () -> Unit, onSaved: (Boo
             OutlinedTextField(
                 value = about,
                 onValueChange = { about = it.take(160) },
-                label = { Text("Sobre ti") },
+                label = { Text(stringResource(R.string.hc_about_you)) },
                 supportingText = { Text("${about.length}/160") },
                 maxLines = 4,
                 modifier = Modifier.fillMaxWidth(),
@@ -849,7 +849,7 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
             P2PSectionTitle("Privacidad", Modifier.padding(top = 8.dp))
             P2PSettingRow(
                 icon = R.drawable.headphones,
-                title = "Mostrar lo que escucho",
+                title = stringResource(R.string.hc_mostrar_escuchando),
                 subtitle = if (listeningPublic) "Tus amigos ven tu canción en «Escuchando ahora»." else "Nadie ve lo que escuchas.",
                 onClick = {
                     listeningPublic = !listeningPublic
@@ -860,8 +860,8 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
             )
             P2PSettingRow(
                 icon = R.drawable.bluetooth,
-                title = "Que me vean cerca",
-                subtitle = "Aparecer en el radar de quien tenga Dezzy a tu lado.",
+                title = stringResource(R.string.hc_que_me_vean),
+                subtitle = stringResource(R.string.hc_radar_cerca),
                 onClick = {
                     nearbyVisible = !nearbyVisible
                     P2PSocial.nearbyVisible = nearbyVisible
@@ -871,7 +871,7 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
             P2PSectionTitle("Copia de seguridad", Modifier.padding(top = 8.dp))
             P2PSettingRow(
                 icon = R.drawable.backup,
-                title = "Ver mis 12 palabras",
+                title = stringResource(R.string.hc_ver_palabras),
                 subtitle = if (backedUp) "Guárdalas en papel. Con ellas recuperas tu cuenta." else "Aún no confirmaste que las guardaste.",
                 onClick = {
                     val list = P2PIdentity.backupWords(context)
@@ -889,14 +889,14 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
             )
             P2PSettingRow(
                 icon = R.drawable.share,
-                title = "Compartir mi enlace",
+                title = stringResource(R.string.hc_compartir_enlace),
                 onClick = { P2PSocial.myInviteLink()?.let { shareText(context, context.getString(R.string.p2p_add_me, it), context.getString(R.string.p2p_share_my_link)) } },
             )
             P2PSectionTitle("Sesión", Modifier.padding(top = 8.dp))
             P2PSettingRow(
                 icon = R.drawable.logout,
-                title = "Cerrar sesión en este teléfono",
-                subtitle = "Borra tu cuenta, tus chats y tus claves de este dispositivo.",
+                title = stringResource(R.string.hc_cerrar_sesion_tel),
+                subtitle = stringResource(R.string.hc_borra_cuenta),
                 onClick = { confirmSignOut = true },
             )
         }
@@ -908,7 +908,7 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
             icon = { Icon(painterResource(R.drawable.info), null) },
             title = { Text(stringResource(R.string.no_saved_words)) },
             text = { Text(stringResource(R.string.nsec_note)) },
-            confirmButton = { TextButton(onClick = { noWords = false }) { Text("Entendido") } },
+            confirmButton = { TextButton(onClick = { noWords = false }) { Text(stringResource(R.string.tips_got_it)) } },
         )
     }
     if (confirmSignOut) {
@@ -935,7 +935,7 @@ private fun AccountSettingsSheet(user: P2PUser, onDismiss: () -> Unit, onShowWor
                     }
                 }) { Text(stringResource(R.string.sign_out), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text("Cancelar") } },
+            dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

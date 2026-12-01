@@ -9,6 +9,7 @@
 
 package com.dezzy.music.ui.screens
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -199,7 +200,7 @@ private fun ResumeCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Reanudar")
+                    Text(stringResource(R.string.hc_resume))
                 }
             }
         }
@@ -223,7 +224,7 @@ fun DezzyMixesCarousel(
     if (genreMixes.isEmpty()) return
 
     Column(modifier = modifier.fillMaxWidth()) {
-        HomeSectionHeader(title = "Tus mixes")
+        HomeSectionHeader(title = stringResource(R.string.hc_tus_mixes))
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
