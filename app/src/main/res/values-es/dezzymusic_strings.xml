@@ -609,7 +609,6 @@
     <string name="import_failed_items">Elementos fallidos:</string>
     <string name="song_customize">Personalizar canción</string>
     <string name="song_change_cover">Cambiar carátula</string>
-    <string name="song_title">Título</string>
     <string name="song_revert_original">Revertir al original</string>
     <string name="share_choose_lyrics">Escoger letra</string>
     <string name="share_full_brand">Con marca completa</string>

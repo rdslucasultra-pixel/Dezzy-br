@@ -662,7 +662,6 @@
     <string name="import_failed_items">Failed Items:</string>
     <string name="song_customize">Customize song</string>
     <string name="song_change_cover">Change cover</string>
-    <string name="song_title">Title</string>
     <string name="song_revert_original">Revert to original</string>
     <string name="share_choose_lyrics">Choose lyrics</string>
     <string name="share_full_brand">With full branding</string>
